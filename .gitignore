@@ -1,0 +1,17 @@
+# macOS / OS
+.DS_Store
+Thumbs.db
+
+# Dependencies & Build Output
+node_modules/
+dist/
+
+# Logs & Temporary files
+*.log
+npm-debug.log*
+*.tmp
+.cache/
+coverage/
+
+# Reversa personal/local config
+.reversa/config.user.toml

@@ -1,0 +1,104 @@
+import fs from "node:fs";
+import path from "node:path";
+import { JSDOM } from "jsdom";
+import { describe, expect, it } from "vitest";
+import { WINDOW_ACTIONS } from "../src/ui/window-actions";
+
+describe("Integridade do Bundle Offline Single-File e Ponte UI", () => {
+  const root = process.cwd();
+  const distHtmlPath = path.resolve(root, "dist", "pentatonica.html");
+
+  it("todos os handlers inline de index.html e src/ estão registrados em WINDOW_ACTIONS", () => {
+    const filesToScan = [
+      path.resolve(root, "index.html"),
+      path.resolve(root, "src/modules/pentatonica/index.ts"),
+      path.resolve(root, "src/modules/matrizes-caged-triades/index.ts"),
+      path.resolve(root, "src/modules/worship-studio/index.ts"),
+      path.resolve(root, "src/modules/montador-cifra/index.ts"),
+    ];
+
+    const referencedFns = new Set<string>();
+    const attrRe = /\bon(?:click|input|change)\s*=\s*"([^"]+)"/g;
+    const callRe = /\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/g;
+
+    for (const filePath of filesToScan) {
+      const content = fs.readFileSync(filePath, "utf-8");
+      let m: RegExpExecArray | null;
+      while ((m = attrRe.exec(content)) !== null) {
+        const expr = m[1];
+        let cm: RegExpExecArray | null;
+        while ((cm = callRe.exec(expr)) !== null) {
+          const fnName = cm[1];
+          if (fnName !== "stopPropagation") {
+            referencedFns.add(fnName);
+          }
+        }
+      }
+    }
+
+    const registeredKeys = new Set(Object.keys(WINDOW_ACTIONS));
+    const missing = Array.from(referencedFns).filter((fn) => !registeredKeys.has(fn));
+    expect(missing).toEqual([]);
+    expect(referencedFns.size).toBeGreaterThanOrEqual(75);
+  });
+
+  it("dist/pentatonica.html existe, é autocontido (0 CDNs externas, 0 fetch) e contém CSS + JS inline", () => {
+    expect(fs.existsSync(distHtmlPath)).toBe(true);
+    const html = fs.readFileSync(distHtmlPath, "utf-8");
+
+    expect(html.length).toBeGreaterThan(150_000);
+    expect(html).toContain("<style");
+    expect(html).toContain("<script");
+    expect(html).toContain("id=\"fretboardSvg\"");
+    expect(html).toContain("id=\"mcMainVerticalSvg\"");
+    expect(html).toContain("id=\"wsMainVerticalSvg\"");
+    expect(html).toContain("id=\"cfVerticalSvg\"");
+
+    // Zero referências externas em runtime (RF-02 / RN-05)
+    expect(html).not.toMatch(/<script[^>]+src\s*=/i);
+    expect(html).not.toMatch(/<link[^>]+href\s*=\s*["']https?:/i);
+    expect(html).not.toMatch(/\bfetch\s*\(/);
+  });
+
+  it("dist/pentatonica.html inicializa as 4 abas e expõe a ponte UI no runtime", async () => {
+    const html = fs.readFileSync(distHtmlPath, "utf-8");
+    const scriptMatch = html.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
+    expect(scriptMatch).not.toBeNull();
+
+    // Executa o HTML compilado em DOM limpo simulando abertura via file://
+    const htmlWithoutModuleScript = html.replace(/<script[^>]*>[\s\S]*?<\/script>/i, "");
+    const dom = new JSDOM(htmlWithoutModuleScript, { url: "file:///pentatonica.html", runScripts: "dangerously" });
+    const win = dom.window as unknown as Record<string, unknown>;
+
+    dom.window.eval(scriptMatch![1]);
+
+    if (dom.window.document.readyState === "loading") {
+      await new Promise<void>((resolve) => {
+        dom.window.document.addEventListener("DOMContentLoaded", () => resolve(), { once: true });
+      });
+    }
+
+    // Verifica que todas as 81 funções da ponte UI foram expostas em window
+    for (const key of Object.keys(WINDOW_ACTIONS)) {
+      expect(typeof win[key]).toBe("function");
+    }
+
+    // Verifica bootstrap das 4 abas
+    expect(dom.window.document.querySelectorAll("#keyButtons .key-btn").length).toBe(12);
+    expect(dom.window.document.querySelectorAll("#mcKeyButtons .key-btn").length).toBe(12);
+    expect(dom.window.document.querySelectorAll("#wsKeyButtons .key-btn").length).toBe(12);
+    expect(dom.window.document.querySelectorAll("#fretboardSvg .note-group").length).toBeGreaterThan(10);
+    expect(dom.window.document.querySelectorAll("#cfChordsCards .prog-chord-card").length).toBeGreaterThan(0);
+
+    // Verifica navegação entre abas sem erros
+    const switchFn = win.switchMainTab as (tab: string) => void;
+    switchFn("chords");
+    expect(dom.window.document.getElementById("viewChords")?.classList.contains("hidden")).toBe(false);
+    switchFn("worship");
+    expect(dom.window.document.getElementById("viewWorship")?.classList.contains("hidden")).toBe(false);
+    switchFn("cifra");
+    expect(dom.window.document.getElementById("viewCifra")?.classList.contains("hidden")).toBe(false);
+    switchFn("penta");
+    expect(dom.window.document.getElementById("viewPenta")?.classList.contains("hidden")).toBe(false);
+  });
+});

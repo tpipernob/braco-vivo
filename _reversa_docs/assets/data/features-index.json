@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T02:38:43.801601+00:00",
+  "sddRoot": "_reversa_sdd",
+  "specs": [
+    {
+      "id": "core-audio-theme",
+      "slug": "core-audio-theme",
+      "path": "_reversa_sdd/core-audio-theme",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "title": "Core: Áudio, Tema e Base SVG",
+      "tldr": "Fornece a fundação transversal do Estúdio Pentatonica: constantes musicais da guitarra (12 notas, afinação padrão de 6 cordas, 19 casas), gerenciamento de tema claro/escuro com persistência local, navegação entre as 4 abas principais, motor de síntese de áudio via Web Audio API, renderização base do braço horizontal em SVG e utilitário de tablatura ASCII (🟢 CONFIRMADO)."
+    },
+    {
+      "id": "matrizes-caged-triades",
+      "slug": "matrizes-caged-triades",
+      "path": "_reversa_sdd/matrizes-caged-triades",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "title": "Aba 2: Matrizes CAGED e Tríades",
+      "tldr": "Permite estudar todo o campo harmônico (7 graus, Maior e Menor) de duas formas complementares: por **5 Matrizes CAGED verticais fechadas** (todos os acordes dentro da mesma caixa de 4 casas, com 4 a 5 variações por grau) ou pelo **Explorador de Tríades e 3 Inversões** (fechadas e *spread triads* em 4 conjuntos de cordas), integrados a um sequenciador de progressões musicais com tablatura e reprodução em arpejo ou batida (🟢 CONFIRMADO)."
+    },
+    {
+      "id": "montador-cifra",
+      "slug": "montador-cifra",
+      "path": "_reversa_sdd/montador-cifra",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "title": "Aba 4: Montador de Cifra CAGED",
+      "tldr": "Recebe cifras musicais em texto livre (incluindo cifras misturadas com letras em português), identifica automaticamente acordes, qualidades e baixos invertidos (*slash chords*), monta voicings precisos sobre **60 templates CAGED verificados** adaptados a 5 estilos musicais com *voice-leading* automático, e exibe diagramas verticais, mapa no braço horizontal, grade completa, tablatura ASCII e reprodução sequencial (🟢 CONFIRMADO)."
+    },
+    {
+      "id": "pentatonica",
+      "slug": "pentatonica",
+      "path": "_reversa_sdd/pentatonica",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "title": "Aba 1: Pentatônica e Células Geométricas",
+      "tldr": "Estúdio interativo para estudo e improviso na escala pentatônica (Maior e Menor) ao longo de todo o braço da guitarra, reunindo os 5 shapes CAGED, modo pivô na 5ª corda (A), 7 células geométricas combináveis/sobreponíveis, Blue Note, Mapa Fantasma e gerador automático de padrões de digitação e licks com tablatura e áudio sincronizado (🟢 CONFIRMADO)."
+    },
+    {
+      "id": "worship-studio",
+      "slug": "worship-studio",
+      "path": "_reversa_sdd/worship-studio",
+      "files": {
+        "requirements": true,
+        "design": true,
+        "tasks": true
+      },
+      "title": "Aba 3: Worship Studio e Ambient Pad",
+      "tldr": "Estúdio dedicado à guitarra Worship moderna, oferecendo 5 categorias de voicings (4 estilos livres + 5 caixas CAGED Worship), detecção automática de dedos pivô compartilhados entre os 7 graus do campo harmônico, comparador visual e sonoro de transições A→B, sintetizador de Ambient Pad contínuo e sequenciador de progressões Worship (🟢 CONFIRMADO)."
+    }
+  ]
+}

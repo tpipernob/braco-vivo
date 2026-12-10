@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Estúdio Interativo — Escala Pentatônica na Guitarra</title>
+  <style>
+    :root {
+      --bg-page: #0b1120;
+      --bg-page-grad: #131c31;
+      --bg-card: #111827;
+      --bg-panel: #1e293b;
+      --bg-hover: #334155;
+      --bg-tab: #090e1a;
+      --border: #293548;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --text-tab: #e2e8f0;
+      --accent-root: #ef4444;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #10b981;
+      --accent-blue-note: #f59e0b;
+      --fretboard-wood: #1c1917;
+      --fretboard-border: #332d29;
+      --open-col-bg: #141210;
+      --fret-wire: #9ca3af;
+      --nut-color: #f1f5f9;
+      --inlay-color: rgba(248, 250, 252, 0.16);
+      --fret-num: #64748b;
+      --fret-num-inlay: #e2e8f0;
+      --string-label: #cbd5e1;
+      --string-wire: #a8a29e;
+      --note-stroke: #0b1120;
+      --box-highlight-fill: rgba(56, 189, 248, 0.08);
+      --box-highlight-stroke: rgba(56, 189, 248, 0.35);
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg-page: #f1f5f9;
+      --bg-page-grad: #e2e8f0;
+      --bg-card: #ffffff;
+      --bg-panel: #f8fafc;
+      --bg-hover: #e2e8f0;
+      --bg-tab: #f8fafc;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --text-tab: #1e293b;
+      --accent-root: #dc2626;
+      --accent-primary: #0284c7;
+      --accent-secondary: #059669;
+      --accent-blue-note: #d97706;
+      --fretboard-wood: #f5ebe0;
+      --fretboard-border: #cbd5e1;
+      --open-col-bg: #e3d5ca;
+      --fret-wire: #94a3b8;
+      --nut-color: #1e293b;
+      --inlay-color: rgba(15, 23, 42, 0.16);
+      --fret-num: #64748b;
+      --fret-num-inlay: #0f172a;
+      --string-label: #334155;
+      --string-wire: #64748b;
+      --note-stroke: #ffffff;
+      --box-highlight-fill: rgba(2, 132, 199, 0.09);
+      --box-highlight-stroke: rgba(2, 132, 199, 0.45);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-page-grad) 0%, var(--bg-page) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 16px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .title-group h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .title-group p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-info {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-info strong {
+      color: var(--text-main);
+    }
+
+    .btn-theme {
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .control-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .col-keys { grid-column: span 7; }
+    .col-mode { grid-column: span 5; }
+    .col-shapes { grid-column: span 8; }
+    .col-tools { grid-column: span 4; }
+
+    @media (max-width: 960px) {
+      .col-keys, .col-mode, .col-shapes, .col-tools {
+        grid-column: span 12;
+      }
+    }
+
+    .control-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: #64748b;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    :root:not([data-theme="light"]) button.active {
+      color: #09111e;
+    }
+
+    button.active-mode {
+      background: var(--accent-secondary);
+      color: #ffffff;
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+    }
+
+    :root:not([data-theme="light"]) button.active-mode {
+      color: #051b11;
+    }
+
+    button.active-blue {
+      background: var(--accent-blue-note);
+      color: #ffffff;
+      border-color: var(--accent-blue-note);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+    }
+
+    :root:not([data-theme="light"]) button.active-blue {
+      color: #1c1002;
+    }
+
+    button.btn-play {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    button.btn-play:hover {
+      filter: brightness(1.08);
+    }
+
+    button.btn-stop {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #ef4444;
+    }
+
+    .key-btn {
+      min-width: 38px;
+      text-align: center;
+      padding: 7px 6px;
+    }
+
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bpm-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .bpm-control input[type="range"] {
+      width: 82px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    /* Fretboard Card */
+    .fretboard-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fretboard-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-sample {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-root {
+      background: var(--accent-root);
+      box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--accent-root);
+    }
+
+    .dot-scale {
+      background: var(--accent-primary);
+    }
+
+    .dot-blue {
+      background: var(--accent-blue-note);
+      border-radius: 3px;
+      transform: rotate(45deg);
+      width: 12px;
+      height: 12px;
+    }
+
+    .hover-readout {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 12px;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fretboard-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #64748b var(--bg-card);
+    }
+
+    .fretboard-wrapper {
+      min-width: 1020px;
+      position: relative;
+      user-select: none;
+    }
+
+    svg#fretboardSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: var(--fretboard-wood);
+      border: 1px solid var(--fretboard-border);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .note-group {
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.18s ease;
+    }
+
+    .note-group:hover .note-circle {
+      stroke: var(--text-main);
+      stroke-width: 2.5;
+    }
+
+    .note-group.playing .note-circle {
+      stroke: #eab308;
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 8px rgba(234, 179, 8, 0.9));
+    }
+
+    .note-group.unison-highlight .note-circle {
+      stroke: #10b981;
+      stroke-width: 3;
+    }
+
+    /* Diagnostic & Info Bar */
+    .diagnostic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .diagnostic-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .diag-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .diag-box h3 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .diag-box p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .scale-notes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .note-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .note-chip.is-root {
+      border-color: var(--accent-root);
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--accent-root);
+    }
+
+    .note-chip span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Practice Module (Patterns & Licks) */
+    .practice-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .practice-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .practice-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .practice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-box {
+      background: var(--bg-tab);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    .tab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .tab-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    pre.tab-pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-tab);
+      white-space: pre;
+    }
+
+    .tab-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      padding: 6px 0 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>
+          Estúdio Pentatônica CAGED
+          <span class="title-badge">Offline &amp; Multi-Dispositivo</span>
+        </h1>
+        <p>Mapeamento completo dos 5 shapes, modos Menor/Maior, Blue Note, áudio sintetizado e padrões transpostos.</p>
+      </div>
+      <div class="header-status">
+        <div class="pill-info" id="activeScalePill">Escala: <strong>Lá Menor (Am)</strong></div>
+        <div class="pill-info" id="relativeScalePill">Relativa: <strong>Dó Maior (C)</strong></div>
+        <button id="btnThemeToggle" class="btn-theme" onclick="toggleTheme()" aria-label="Alternar tema claro ou escuro">
+          &#9728;&#65039; Tema Claro
+        </button>
+      </div>
+    </header>
+
+    <section class="controls-grid" aria-label="Controles da Escala">
+      <!-- 12 Keys -->
+      <div class="control-block col-keys">
+        <div class="control-label">
+          <span>1. Tonalidade</span>
+          <span id="keyHint" style="color: var(--accent-primary); font-weight: 600;">Tônica = A</span>
+        </div>
+        <div class="btn-group" id="keyButtons"></div>
+      </div>
+
+      <!-- Mode -->
+      <div class="control-block col-mode">
+        <div class="control-label">
+          <span>2. Modo da Pentatônica</span>
+        </div>
+        <div class="btn-group">
+          <button id="btnModeMinor" class="active-mode" onclick="setMode('minor')">Pentatônica Menor</button>
+          <button id="btnModeMajor" onclick="setMode('major')">Pentatônica Maior</button>
+        </div>
+      </div>
+
+      <!-- Shapes -->
+      <div class="control-block col-shapes">
+        <div class="control-label">
+          <span>3. Desenho (Sistema CAGED) / Visão</span>
+        </div>
+        <div class="btn-group" id="shapeButtons">
+          <button data-shape="all" class="active" onclick="setShape('all')">Braço Completo (5 Shapes)</button>
+          <button data-shape="1" onclick="setShape('1')">Shape 1 (Em / G)</button>
+          <button data-shape="2" onclick="setShape('2')">Shape 2 (Dm / E)</button>
+          <button data-shape="3" onclick="setShape('3')">Shape 3 (Cm / D)</button>
+          <button data-shape="4" onclick="setShape('4')">Shape 4 (Am / C)</button>
+          <button data-shape="5" onclick="setShape('5')">Shape 5 (Gm / A)</button>
+          <button data-shape="diag" onclick="setShape('diag')">Conexão Diagonal</button>
+        </div>
+      </div>
+
+      <!-- Tools & Audio -->
+      <div class="control-block col-tools">
+        <div class="control-label">
+          <span>4. Exibição &amp; Áudio</span>
+        </div>
+        <div class="btn-group">
+          <button id="btnLabelToggle" onclick="toggleLabelMode()">Rótulo: Intervalos</button>
+          <button id="btnBlueNote" onclick="toggleBlueNote()">Blue Note: OFF</button>
+          <button id="btnOctaveToggle" onclick="toggleOctaveBox()" title="Alternar posição de oitava quando disponível no braço">Oitava: Padrão</button>
+        </div>
+        <div class="audio-bar" style="margin-top: 2px;">
+          <button class="btn-play" onclick="playCurrentShape()">&#9654; Ouvir Shape</button>
+          <button class="btn-stop" onclick="stopAudio()">&#9632; Parar</button>
+          <div class="bpm-control">
+            <span>BPM: <strong id="bpmVal">95</strong></span>
+            <input type="range" id="bpmSlider" min="55" max="170" value="95" oninput="updateBpm(this.value)" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fretboard Visualization -->
+    <section class="fretboard-card">
+      <div class="fretboard-topbar">
+        <div class="legend">
+          <div class="legend-item"><span class="dot-sample dot-root"></span> Tônica (T)</div>
+          <div class="legend-item"><span class="dot-sample dot-scale"></span> Nota da Escala</div>
+          <div class="legend-item"><span class="dot-sample dot-blue"></span> Blue Note (b5 / b3)</div>
+        </div>
+        <div class="hover-readout" id="hoverReadout">
+          Clique em qualquer nota no braço para ouvir e destacar oitavas.
+        </div>
+      </div>
+
+      <div class="fretboard-scroll">
+        <div class="fretboard-wrapper">
+          <svg id="fretboardSvg" viewBox="0 0 1200 270" role="img" aria-label="Braço da guitarra interativo"></svg>
+        </div>
+      </div>
+
+      <div class="diagnostic-grid">
+        <div class="diag-box">
+          <h3>Notas da Escala Ativa</h3>
+          <div class="scale-notes-row" id="scaleNotesRow"></div>
+        </div>
+        <div class="diag-box">
+          <h3>Localização das Tônicas no Desenho</h3>
+          <p id="rootStringsInfo">—</p>
+        </div>
+        <div class="diag-box">
+          <h3>Dica Prática de Aplicação</h3>
+          <p id="shapeTipInfo">—</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practice Module: Patterns & Licks -->
+    <section class="practice-card">
+      <div class="practice-header">
+        <h2>5. Padrões de Digitação &amp; Licks Transpostos para <span id="practiceKeyTitle" style="color: var(--accent-primary);">Lá Menor (Am)</span></h2>
+        <div class="btn-group" id="patternButtons">
+          <button class="active" data-pat="seq3" onclick="setPattern('seq3')">Sequência 3 Notas</button>
+          <button data-pat="seq4" onclick="setPattern('seq4')">Sequência 4 Notas</button>
+          <button data-pat="skip" onclick="setPattern('skip')">Salto de Cordas</button>
+        </div>
+      </div>
+
+      <div class="practice-grid">
+        <div class="tab-box">
+          <div class="tab-header">
+            <span class="tab-title" id="patternTitle">Sequência de 3 Notas (Tercinas) — Shape 1</span>
+            <button style="padding: 4px 10px; font-size: 0.76rem;" onclick="playPracticeSequence('pattern')">&#9654; Ouvir Padrão</button>
+          </div>
+          <pre class="tab-pre" id="patternTab"></pre>
+          <p class="tab-desc" id="patternDesc"></p>
+        </div>
+
+        <div class="tab-box">
+          <div class="tab-header">
+            <span class="tab-title" id="lickTitle">Lick Característico — Shape 1</span>
+            <button style="padding: 4px 10px; font-size: 0.76rem;" onclick="playPracticeSequence('lick')">&#9654; Ouvir Lick</button>
+          </div>
+          <pre class="tab-pre" id="lickTab"></pre>
+          <p class="tab-desc" id="lickDesc"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Arquivo autônomo HTML5 + Web Audio API • Funciona offline em computadores, tablets e smartphones.
+    </footer>
+  </div>
+
+  <script>
+    // --- MUSICAL CONSTANTS ---
+    const NOTES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+    const NOTE_NAMES_PT = {
+      "C": "Dó", "C#": "Dó#", "D": "Ré", "Eb": "Mib", "E": "Mi", "F": "Fá",
+      "F#": "Fá#", "G": "Sol", "Ab": "Láb", "A": "Lá", "Bb": "Sib", "B": "Si"
+    };
+
+    // Standard tuning: index 0 = 1st string (e), index 5 = 6th string (E)
+    const STRINGS = [
+      { num: 1, name: "e", midi: 64, pc: 4 },
+      { num: 2, name: "B", midi: 59, pc: 11 },
+      { num: 3, name: "G", midi: 55, pc: 7 },
+      { num: 4, name: "D", midi: 50, pc: 2 },
+      { num: 5, name: "A", midi: 45, pc: 9 },
+      { num: 6, name: "E", midi: 40, pc: 4 }
+    ];
+
+    const MAX_FRET = 18;
+    const INLAY_FRETS = [3, 5, 7, 9, 12, 15, 17];
+
+    // Relative fret offsets from minorRoot fret on 6th string (E)
+    // Array order matches STRINGS: [1st(e), 2nd(B), 3rd(G), 4th(D), 5th(A), 6th(E)]
+    const SHAPE_OFFSETS = {
+      "1": {
+        name: "Shape 1 (Modelo Em / G)",
+        offsets: [[0, 3], [0, 3], [0, 2], [0, 2], [0, 2], [0, 3]],
+        minorRoots: "6ª corda (E), 4ª corda (D) e 1ª corda (e)",
+        majorRoots: "6ª corda (E), 3ª corda (G) e 1ª corda (e)",
+        tip: "Box principal para solos e bends de 1 tom na 3ª e 2ª cordas. No modo maior, repouse na 3ª corda (dedo 1)."
+      },
+      "2": {
+        name: "Shape 2 (Modelo Dm / E)",
+        offsets: [[3, 5], [3, 5], [2, 4], [2, 5], [2, 5], [3, 5]],
+        minorRoots: "4ª corda (D) e 2ª corda (B)",
+        majorRoots: "6ª corda (E), 4ª corda (D) e 1ª corda (e)",
+        tip: "Conhecido como 'Box B.B. King'. Excelente para fraseados melódicos e pentatônica maior com tônica na 6ª corda."
+      },
+      "3": {
+        name: "Shape 3 (Modelo Cm / D)",
+        offsets: [[5, 7], [5, 8], [4, 7], [5, 7], [5, 7], [5, 7]],
+        minorRoots: "5ª corda (A) e 2ª corda (B)",
+        majorRoots: "4ª corda (D) e 2ª corda (B)",
+        tip: "Região de transição entre os centros da 6ª e da 5ª corda. Ótimo para double-stops nas cordas D e G."
+      },
+      "4": {
+        name: "Shape 4 (Modelo Am / C)",
+        offsets: [[7, 10], [8, 10], [7, 9], [7, 9], [7, 10], [7, 10]],
+        minorRoots: "5ª corda (A) e 3ª corda (G)",
+        majorRoots: "5ª corda (A) e 2ª corda (B)",
+        tip: "Box principal quando a referência está na 5ª corda (corda A). Muito confortável para ligados (hammer-ons)."
+      },
+      "5": {
+        name: "Shape 5 (Modelo Gm / A)",
+        offsets: [[10, 12], [10, 13], [9, 12], [9, 12], [10, 12], [10, 12]],
+        minorRoots: "6ª corda (E), 3ª corda (G) e 1ª corda (e)",
+        majorRoots: "5ª corda (A) e 3ª corda (G)",
+        tip: "Conecta a parte superior do braço de volta ao Shape 1 uma oitava acima."
+      }
+    };
+
+    const SHAPE_COLORS = {
+      "1": "#38bdf8",
+      "2": "#34d399",
+      "3": "#a78bfa",
+      "4": "#fb923c",
+      "5": "#f472b6"
+    };
+
+    // --- APPLICATION STATE ---
+    let state = {
+      key: 9,                 // 0=C ... 9=A
+      mode: "minor",          // "minor" | "major"
+      shape: "all",           // "all" | "1" | "2" | "3" | "4" | "5" | "diag"
+      labelMode: "intervals", // "intervals" | "notes"
+      blueNote: false,
+      octaveIndex: 0,         // 0 = primary complete box, 1 = upper complete octave box (when available)
+      bpm: 95,
+      patternType: "seq3",
+      theme: "dark"
+    };
+
+    // --- THEME MANAGEMENT ---
+    function applyTheme(themeName) {
+      state.theme = themeName;
+      if (themeName === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.getElementById("btnThemeToggle").innerHTML = "&#127769; Tema Escuro";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        document.getElementById("btnThemeToggle").innerHTML = "&#9728;&#65039; Tema Claro";
+      }
+      try {
+        localStorage.setItem("pentatonica_theme", themeName);
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+    }
+
+    // --- AUDIO ENGINE (WEB AUDIO API) ---
+    let audioCtx = null;
+    let playbackTimers = [];
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playMidiNote(midi, duration = 0.55) {
+      ensureAudio();
+      const now = audioCtx.currentTime;
+      const freq = 440 * Math.pow(2, (midi - 69) / 12);
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc1.type = "triangle";
+      osc2.type = "sawtooth";
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 1.0015, now);
+
+      const osc2Gain = audioCtx.createGain();
+      osc2Gain.gain.setValueAtTime(0.28, now);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(Math.min(freq * 6.5, 3600), now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.6, 420), now + duration * 0.85);
+      filter.Q.setValueAtTime(1.8, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.28, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+      osc1.connect(filter);
+      osc2.connect(osc2Gain);
+      osc2Gain.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration + 0.04);
+      osc2.stop(now + duration + 0.04);
+    }
+
+    function stopAudio() {
+      playbackTimers.forEach(t => clearTimeout(t));
+      playbackTimers = [];
+      document.querySelectorAll(".note-group.playing").forEach(el => el.classList.remove("playing"));
+    }
+
+    // --- SCALE & GEOMETRY CALCULATIONS ---
+    function getRoots() {
+      if (state.mode === "minor") {
+        return {
+          minorRoot: state.key,
+          majorRoot: (state.key + 3) % 12,
+          activeRoot: state.key
+        };
+      } else {
+        return {
+          majorRoot: state.key,
+          minorRoot: (state.key + 9) % 12,
+          activeRoot: state.key
+        };
+      }
+    }
+
+    function getIntervalInfo(pc) {
+      const { minorRoot, activeRoot } = getRoots();
+      const relMinor = (pc - minorRoot + 12) % 12;
+      const isBlue = relMinor === 6;
+
+      if (state.mode === "minor") {
+        const map = { 0: "T", 3: "3m", 5: "4J", 7: "5J", 10: "7m", 6: "b5" };
+        return {
+          inScale: map[relMinor] !== undefined && (!isBlue || state.blueNote),
+          isBlue,
+          isRoot: pc === activeRoot,
+          interval: map[relMinor] || ""
+        };
+      } else {
+        const relMajor = (pc - activeRoot + 12) % 12;
+        const map = { 0: "T", 2: "2M", 4: "3M", 7: "5J", 9: "6M", 3: "b3" };
+        return {
+          inScale: map[relMajor] !== undefined && (!isBlue || state.blueNote),
+          isBlue,
+          isRoot: pc === activeRoot,
+          interval: map[relMajor] || ""
+        };
+      }
+    }
+
+    // Returns ALL 100%-complete, unclipped octave placements of a shape inside 0..MAX_FRET
+    function getCompleteShapePlacements(shapeId) {
+      const { minorRoot } = getRoots();
+      const baseR6 = (minorRoot - 4 + 12) % 12;
+      const shapeDef = SHAPE_OFFSETS[shapeId];
+      const valid = [];
+
+      [-12, 0, 12].forEach(shift => {
+        const fretsPerString = shapeDef.offsets.map(pair => pair.map(off => baseR6 + off + shift));
+        const minF = Math.min(...fretsPerString.flat());
+        const maxF = Math.max(...fretsPerString.flat());
+        // Strict rule: ONLY include placements where the ENTIRE 6-string box fits inside [0, MAX_FRET]
+        if (minF >= 0 && maxF <= MAX_FRET) {
+          valid.push({ shift, minF, maxF, fretsPerString });
+        }
+      });
+
+      // Sort ascending by starting fret
+      valid.sort((a, b) => a.minF - b.minF);
+      return valid;
+    }
+
+    function getSelectedShapePlacement(shapeId) {
+      const placements = getCompleteShapePlacements(shapeId);
+      if (placements.length === 0) return null;
+      const idx = Math.min(state.octaveIndex, placements.length - 1);
+      return placements[idx];
+    }
+
+    function updateOctaveButton() {
+      const btn = document.getElementById("btnOctaveToggle");
+      if (!["1", "2", "3", "4", "5"].includes(state.shape)) {
+        btn.disabled = true;
+        btn.textContent = "Oitava: Padrão";
+        btn.classList.remove("active");
+        return;
+      }
+
+      const placements = getCompleteShapePlacements(state.shape);
+      if (placements.length <= 1) {
+        state.octaveIndex = 0;
+        btn.disabled = true;
+        const p = placements[0];
+        btn.textContent = p ? `Casas ${p.minF}–${p.maxF}` : "Oitava Única";
+        btn.classList.remove("active");
+      } else {
+        btn.disabled = false;
+        const currentIdx = Math.min(state.octaveIndex, placements.length - 1);
+        const p = placements[currentIdx];
+        btn.textContent = `Posição ${currentIdx + 1}/${placements.length} (c.${p.minF}–${p.maxF})`;
+        btn.classList.toggle("active", currentIdx > 0);
+      }
+    }
+
+    function toggleOctaveBox() {
+      if (!["1", "2", "3", "4", "5"].includes(state.shape)) return;
+      const placements = getCompleteShapePlacements(state.shape);
+      if (placements.length > 1) {
+        state.octaveIndex = (state.octaveIndex + 1) % placements.length;
+        refreshAll();
+      }
+    }
+
+    function getShapeNotes(shapeId) {
+      const { minorRoot } = getRoots();
+      const baseR6 = (minorRoot - 4 + 12) % 12;
+      const result = [];
+
+      if (shapeId === "all") {
+        for (let s = 0; s < 6; s++) {
+          for (let f = 0; f <= MAX_FRET; f++) {
+            const pc = (STRINGS[s].pc + f) % 12;
+            const info = getIntervalInfo(pc);
+            if (info.inScale) {
+              result.push({ stringIdx: s, fret: f, pc, midi: STRINGS[s].midi + f, ...info, shapeTag: "all" });
+            }
+          }
+        }
+        return result;
+      }
+
+      if (shapeId === "diag") {
+        const startFret = baseR6 >= 2 ? baseR6 - 2 : baseR6;
+        const diagOffsets = [
+          [startFret + 7, startFret + 9],                     // 1st (e)
+          [startFret + 5, startFret + 7, startFret + 10],    // 2nd (B)
+          [startFret + 4, startFret + 6],                     // 3rd (G)
+          [startFret + 2, startFret + 4, startFret + 7],     // 4th (D)
+          [startFret + 2, startFret + 4],                     // 5th (A)
+          [startFret, startFret + 2]                          // 6th (E)
+        ];
+        for (let s = 0; s < 6; s++) {
+          diagOffsets[s].forEach(f => {
+            if (f >= 0 && f <= MAX_FRET) {
+              const pc = (STRINGS[s].pc + f) % 12;
+              const info = getIntervalInfo(pc);
+              if (info.inScale) {
+                result.push({ stringIdx: s, fret: f, pc, midi: STRINGS[s].midi + f, ...info, shapeTag: "diag" });
+              }
+            }
+          });
+        }
+        return result;
+      }
+
+      // Single complete CAGED box (no partial edge fragments, no overlapping octave boxes)
+      const placement = getSelectedShapePlacement(shapeId);
+      if (!placement) return result;
+
+      for (let s = 0; s < 6; s++) {
+        const [fLow, fHigh] = placement.fretsPerString[s];
+        for (let f = fLow; f <= fHigh; f++) {
+          const pc = (STRINGS[s].pc + f) % 12;
+          const info = getIntervalInfo(pc);
+          if (info.inScale) {
+            result.push({ stringIdx: s, fret: f, pc, midi: STRINGS[s].midi + f, ...info, shapeTag: shapeId });
+          }
+        }
+      }
+
+      return result;
+    }
+
+    // --- RENDERING FRETBOARD SVG ---
+    function renderFretboard() {
+      const svg = document.getElementById("fretboardSvg");
+      svg.innerHTML = "";
+
+      const width = 1200;
+      const height = 270;
+      const leftMargin = 56;
+      const rightMargin = 24;
+      const topMargin = 28;
+      const bottomMargin = 34;
+
+      const boardWidth = width - leftMargin - rightMargin;
+      const boardHeight = height - topMargin - bottomMargin;
+      const numFrets = MAX_FRET + 1; // 0 to 18
+      const fretWidth = boardWidth / numFrets;
+      const stringSpacing = boardHeight / 5;
+
+      const createSvgEl = (tag, attrs = {}) => {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        return el;
+      };
+
+      // Open string column background
+      svg.appendChild(createSvgEl("rect", {
+        x: leftMargin,
+        y: topMargin - 10,
+        width: fretWidth,
+        height: boardHeight + 20,
+        fill: "var(--open-col-bg)"
+      }));
+
+      // Active Shape subtle bounding highlight frame (for Shapes 1..5)
+      if (["1", "2", "3", "4", "5"].includes(state.shape)) {
+        const placement = getSelectedShapePlacement(state.shape);
+        if (placement) {
+          const boxX = leftMargin + placement.minF * fretWidth + 3;
+          const boxW = (placement.maxF - placement.minF + 1) * fretWidth - 6;
+          svg.appendChild(createSvgEl("rect", {
+            x: boxX,
+            y: topMargin - 16,
+            width: boxW,
+            height: boardHeight + 32,
+            rx: 8,
+            fill: "var(--box-highlight-fill)",
+            stroke: "var(--box-highlight-stroke)",
+            "stroke-width": "1.5",
+            "stroke-dasharray": "4 3"
+          }));
+        }
+      }
+
+      // Fret numbers & fret wires
+      for (let f = 0; f <= MAX_FRET; f++) {
+        const xLeft = leftMargin + f * fretWidth;
+        const xCenter = xLeft + fretWidth / 2;
+
+        const numText = createSvgEl("text", {
+          x: xCenter,
+          y: height - 10,
+          fill: INLAY_FRETS.includes(f) ? "var(--fret-num-inlay)" : "var(--fret-num)",
+          "font-size": "12",
+          "font-weight": INLAY_FRETS.includes(f) ? "700" : "500",
+          "text-anchor": "middle"
+        });
+        numText.textContent = f === 0 ? "Solta" : f;
+        svg.appendChild(numText);
+
+        if (INLAY_FRETS.includes(f)) {
+          if (f === 12) {
+            svg.appendChild(createSvgEl("circle", {
+              cx: xCenter, cy: topMargin + stringSpacing * 1.5, r: 6, fill: "var(--inlay-color)"
+            }));
+            svg.appendChild(createSvgEl("circle", {
+              cx: xCenter, cy: topMargin + stringSpacing * 3.5, r: 6, fill: "var(--inlay-color)"
+            }));
+          } else {
+            svg.appendChild(createSvgEl("circle", {
+              cx: xCenter, cy: topMargin + stringSpacing * 2.5, r: 6, fill: "var(--inlay-color)"
+            }));
+          }
+        }
+
+        if (f < MAX_FRET) {
+          const wireX = xLeft + fretWidth;
+          svg.appendChild(createSvgEl("line", {
+            x1: wireX,
+            y1: topMargin - 10,
+            x2: wireX,
+            y2: topMargin + boardHeight + 10,
+            stroke: f === 0 ? "var(--nut-color)" : "var(--fret-wire)",
+            "stroke-width": f === 0 ? "5" : "2"
+          }));
+        }
+      }
+
+      // Strings
+      STRINGS.forEach((st, idx) => {
+        const y = topMargin + idx * stringSpacing;
+        const label = createSvgEl("text", {
+          x: 26,
+          y: y + 4,
+          fill: "var(--string-label)",
+          "font-size": "13",
+          "font-weight": "700",
+          "text-anchor": "middle"
+        });
+        label.textContent = `${st.num}ª (${st.name})`;
+        svg.appendChild(label);
+
+        svg.appendChild(createSvgEl("line", {
+          x1: leftMargin,
+          y1: y,
+          x2: width - rightMargin,
+          y2: y,
+          stroke: "var(--string-wire)",
+          "stroke-width": (1.1 + idx * 0.35).toFixed(2),
+          opacity: "0.8"
+        }));
+      });
+
+      // Render Notes
+      const notes = getShapeNotes(state.shape);
+      notes.forEach(n => {
+        const cx = leftMargin + n.fret * fretWidth + fretWidth / 2;
+        const cy = topMargin + n.stringIdx * stringSpacing;
+
+        const g = createSvgEl("g", {
+          class: "note-group",
+          "data-string": n.stringIdx,
+          "data-fret": n.fret,
+          "data-midi": n.midi,
+          "data-pc": n.pc
+        });
+
+        let fillColor = SHAPE_COLORS[state.shape] || "#38bdf8";
+        if (state.shape === "all") {
+          fillColor = "#38bdf8";
+        } else if (state.shape === "diag") {
+          fillColor = "#10b981";
+        }
+        if (n.isRoot) fillColor = "#ef4444";
+        if (n.isBlue) fillColor = "#f59e0b";
+
+        if (n.isRoot) {
+          g.appendChild(createSvgEl("circle", {
+            cx, cy, r: 16.5,
+            fill: "none",
+            stroke: "#ef4444",
+            "stroke-width": "1.6",
+            opacity: "0.8"
+          }));
+        }
+
+        if (n.isBlue) {
+          g.appendChild(createSvgEl("rect", {
+            x: cx - 11.5,
+            y: cy - 11.5,
+            width: 23,
+            height: 23,
+            rx: 4,
+            transform: `rotate(45 ${cx} ${cy})`,
+            fill: fillColor,
+            stroke: "var(--note-stroke)",
+            "stroke-width": "1.5",
+            class: "note-circle"
+          }));
+        } else {
+          g.appendChild(createSvgEl("circle", {
+            cx, cy,
+            r: n.isRoot ? 13 : 12,
+            fill: fillColor,
+            stroke: "var(--note-stroke)",
+            "stroke-width": "1.5",
+            class: "note-circle"
+          }));
+        }
+
+        const txt = createSvgEl("text", {
+          x: cx,
+          y: cy + 4,
+          fill: n.isRoot ? "#ffffff" : "#09111e",
+          "font-size": "11",
+          "font-weight": "800",
+          "text-anchor": "middle"
+        });
+        txt.textContent = state.labelMode === "intervals" ? n.interval : NOTES[n.pc];
+        g.appendChild(txt);
+
+        g.addEventListener("mouseenter", () => handleNoteHover(n));
+        g.addEventListener("click", () => handleNoteClick(n, g));
+
+        svg.appendChild(g);
+      });
+    }
+
+    function handleNoteHover(n) {
+      const readout = document.getElementById("hoverReadout");
+      const noteName = `${NOTES[n.pc]} (${NOTE_NAMES_PT[NOTES[n.pc]]})`;
+      const stringLabel = `${STRINGS[n.stringIdx].num}ª corda (${STRINGS[n.stringIdx].name})`;
+      const fretLabel = n.fret === 0 ? "corda solta" : `casa ${n.fret}`;
+      readout.innerHTML = `<strong>${noteName}</strong> • Intervalo: <strong>${n.interval}</strong> • ${stringLabel}, ${fretLabel}`;
+    }
+
+    function handleNoteClick(n, groupEl) {
+      playMidiNote(n.midi, 0.75);
+      handleNoteHover(n);
+
+      document.querySelectorAll(".note-group").forEach(el => {
+        el.classList.remove("unison-highlight", "playing");
+        if (parseInt(el.getAttribute("data-pc"), 10) === n.pc) {
+          el.classList.add("unison-highlight");
+        }
+      });
+      groupEl.classList.add("playing");
+      setTimeout(() => groupEl.classList.remove("playing"), 450);
+    }
+
+    // --- PLAY CURRENT SHAPE AUDIO ---
+    function playCurrentShape() {
+      stopAudio();
+      let notes = getShapeNotes(state.shape);
+      if (state.shape === "all") {
+        notes = getShapeNotes("1");
+      }
+
+      notes.sort((a, b) => a.midi - b.midi || b.stringIdx - a.stringIdx);
+      const uniqueAsc = [];
+      const usedMidi = new Set();
+      notes.forEach(n => {
+        if (!usedMidi.has(n.midi)) {
+          usedMidi.add(n.midi);
+          uniqueAsc.push(n);
+        }
+      });
+
+      const sequence = [...uniqueAsc, ...uniqueAsc.slice(0, -1).reverse()];
+      const stepMs = (60 / state.bpm) * 1000 * 0.5;
+
+      sequence.forEach((n, idx) => {
+        const timer = setTimeout(() => {
+          playMidiNote(n.midi, (stepMs / 1000) * 1.25);
+          document.querySelectorAll(".note-group.playing").forEach(el => el.classList.remove("playing"));
+          const target = document.querySelector(`.note-group[data-string="${n.stringIdx}"][data-fret="${n.fret}"]`);
+          if (target) target.classList.add("playing");
+          handleNoteHover(n);
+        }, idx * stepMs);
+        playbackTimers.push(timer);
+      });
+
+      const endTimer = setTimeout(() => {
+        document.querySelectorAll(".note-group.playing").forEach(el => el.classList.remove("playing"));
+      }, sequence.length * stepMs + 100);
+      playbackTimers.push(endTimer);
+    }
+
+    // --- PRACTICE PATTERNS & LICKS (SYNCHRONIZED WITH ACTIVE BOX) ---
+    function getActiveShapeForPractice() {
+      return ["1", "2", "3", "4", "5"].includes(state.shape) ? state.shape : "1";
+    }
+
+    function getPrimaryBoxFrets(shapeId) {
+      const placement = getSelectedShapePlacement(shapeId);
+      if (placement) return placement.fretsPerString;
+      const { minorRoot } = getRoots();
+      const baseR6 = (minorRoot - 4 + 12) % 12;
+      return SHAPE_OFFSETS[shapeId].offsets.map(pair => pair.map(o => baseR6 + o));
+    }
+
+    function formatTabLine(stringName, events, totalCols = 38) {
+      const arr = new Array(totalCols).fill("-");
+      events.forEach(({ col, text }) => {
+        for (let i = 0; i < text.length && col + i < totalCols; i++) {
+          arr[col + i] = text[i];
+        }
+      });
+      return `${stringName} |${arr.join("")}|`;
+    }
+
+    let currentPracticeAudio = { pattern: [], lick: [] };
+
+    function renderPracticeModule() {
+      const shapeId = getActiveShapeForPractice();
+      const box = getPrimaryBoxFrets(shapeId);
+      const { activeRoot } = getRoots();
+      const keyLabel = `${NOTE_NAMES_PT[NOTES[activeRoot]]} ${state.mode === "minor" ? "Menor" : "Maior"} (${NOTES[activeRoot]}${state.mode === "minor" ? "m" : ""})`;
+      document.getElementById("practiceKeyTitle").textContent = keyLabel;
+
+      const scaleSeq = [];
+      for (let s = 5; s >= 0; s--) {
+        box[s].forEach(fret => {
+          scaleSeq.push({ stringIdx: s, fret, midi: STRINGS[s].midi + fret });
+        });
+      }
+
+      // 1. Pattern Tab
+      const patLines = [[], [], [], [], [], []];
+      const patAudio = [];
+      let col = 2;
+
+      if (state.patternType === "seq3") {
+        document.getElementById("patternTitle").textContent = `Sequência de 3 Notas (Descendente) — Shape ${shapeId}`;
+        document.getElementById("patternDesc").textContent = "Toque grupos de 3 notas descendentes (1-2-3, 2-3-4) com palhetada alternada estrita para ganhar fluência e quebrar o hábito de subir/descer em linha reta.";
+        const desc = [...scaleSeq].reverse();
+        for (let i = 0; i <= desc.length - 3; i++) {
+          [desc[i], desc[i + 1], desc[i + 2]].forEach(n => {
+            const txt = String(n.fret);
+            patLines[n.stringIdx].push({ col, text: txt });
+            patAudio.push(n);
+            col += txt.length + 1;
+          });
+        }
+      } else if (state.patternType === "seq4") {
+        document.getElementById("patternTitle").textContent = `Sequência de 4 Notas (Ascendente) — Shape ${shapeId}`;
+        document.getElementById("patternDesc").textContent = "Agrupamento em semicolcheias (1-2-3-4, 2-3-4-5). Excelente para sincronizar mão esquerda e palhetada em compasso 4/4.";
+        for (let i = 0; i <= scaleSeq.length - 4; i++) {
+          [scaleSeq[i], scaleSeq[i + 1], scaleSeq[i + 2], scaleSeq[i + 3]].forEach(n => {
+            const txt = String(n.fret);
+            patLines[n.stringIdx].push({ col, text: txt });
+            patAudio.push(n);
+            col += txt.length + 1;
+          });
+        }
+      } else {
+        document.getElementById("patternTitle").textContent = `Salto de Cordas (String Skipping) — Shape ${shapeId}`;
+        document.getElementById("patternDesc").textContent = "Pula uma corda intermediária a cada par de notas, criando intervalos modernos e abertos dentro do mesmo desenho.";
+        const pairs = [[5, 3], [4, 2], [3, 1], [2, 0]];
+        pairs.forEach(([sLow, sHigh]) => {
+          [sLow, sHigh].forEach(s => {
+            box[s].forEach(fret => {
+              const txt = String(fret);
+              patLines[s].push({ col, text: txt });
+              patAudio.push({ stringIdx: s, fret, midi: STRINGS[s].midi + fret });
+              col += txt.length + 2;
+            });
+          });
+        });
+      }
+
+      const patTotalCols = Math.max(col + 2, 36);
+      document.getElementById("patternTab").textContent = STRINGS.map((st, idx) =>
+        formatTabLine(st.name, patLines[idx], patTotalCols)
+      ).join("\n");
+      currentPracticeAudio.pattern = patAudio;
+
+      // 2. Characteristic Lick Tab
+      const lickLines = [[], [], [], [], [], []];
+      const lickAudio = [];
+      let lickTitle = "";
+      let lickDesc = "";
+
+      if (shapeId === "1") {
+        const [e1, e2] = box[0];
+        const [b1, b2] = box[1];
+        const [g1, g2] = box[2];
+        const [d1, d2] = box[3];
+        if (state.mode === "minor") {
+          lickTitle = "Lick Blues/Rock Clássico — Shape 1 (Menor)";
+          lickDesc = `Bend de 1 tom na 3ª corda (${g2}b${g2 + 2}), pestana rápida nas duas primeiras cordas e repouso na tônica menor (${d2} da 4ª corda).`;
+          lickLines[2].push({ col: 2, text: `${g2}b${g2 + 2}` }, { col: 16, text: `${g2}` }, { col: 19, text: `${g1}` });
+          lickLines[1].push({ col: 8, text: `${b1}` }, { col: 12, text: `${b2}p${b1}` });
+          lickLines[0].push({ col: 10, text: `${e1}` });
+          lickLines[3].push({ col: 22, text: `${d2}` });
+          lickAudio.push(
+            { stringIdx: 2, fret: g2, midi: STRINGS[2].midi + g2 + 2 },
+            { stringIdx: 1, fret: b1, midi: STRINGS[1].midi + b1 },
+            { stringIdx: 0, fret: e1, midi: STRINGS[0].midi + e1 },
+            { stringIdx: 1, fret: b2, midi: STRINGS[1].midi + b2 },
+            { stringIdx: 1, fret: b1, midi: STRINGS[1].midi + b1 },
+            { stringIdx: 2, fret: g2, midi: STRINGS[2].midi + g2 },
+            { stringIdx: 2, fret: g1, midi: STRINGS[2].midi + g1 },
+            { stringIdx: 3, fret: d2, midi: STRINGS[3].midi + d2 }
+          );
+        } else {
+          lickTitle = "Lick Melódico Country/Pop — Shape 1 (Maior)";
+          lickDesc = `Resolve diretamente na tônica maior (${g1} da 3ª corda e ${e2} da 1ª corda), destacando a terça maior (${d1}).`;
+          lickLines[3].push({ col: 2, text: `${d1}h${d2}` });
+          lickLines[2].push({ col: 7, text: `${g1}` }, { col: 10, text: `${g2}` }, { col: 21, text: `${g1}` });
+          lickLines[1].push({ col: 13, text: `${b1}` });
+          lickLines[0].push({ col: 16, text: `${e2}` });
+          lickAudio.push(
+            { stringIdx: 3, fret: d1, midi: STRINGS[3].midi + d1 },
+            { stringIdx: 3, fret: d2, midi: STRINGS[3].midi + d2 },
+            { stringIdx: 2, fret: g1, midi: STRINGS[2].midi + g1 },
+            { stringIdx: 2, fret: g2, midi: STRINGS[2].midi + g2 },
+            { stringIdx: 1, fret: b1, midi: STRINGS[1].midi + b1 },
+            { stringIdx: 0, fret: e2, midi: STRINGS[0].midi + e2 },
+            { stringIdx: 2, fret: g1, midi: STRINGS[2].midi + g1 }
+          );
+        }
+      } else if (shapeId === "2") {
+        const [e1] = box[0];
+        const [b1, b2] = box[1];
+        const [g1, g2] = box[2];
+        const [, d2] = box[3];
+        lickTitle = "Lick 'Box B.B. King' — Shape 2";
+        lickDesc = `Slide expressivo na 3ª corda (${g1}/${g2}) abrindo para a 1ª corda (${e1}) e resolvendo na 4ª corda (${d2}).`;
+        lickLines[2].push({ col: 2, text: `${g1}/${g2}` });
+        lickLines[1].push({ col: 7, text: `${b1}` }, { col: 14, text: `${b2}` }, { col: 18, text: `${b1}` });
+        lickLines[0].push({ col: 10, text: `${e1}` });
+        lickLines[3].push({ col: 22, text: `${d2}` });
+        lickAudio.push(
+          { stringIdx: 2, fret: g1, midi: STRINGS[2].midi + g1 },
+          { stringIdx: 2, fret: g2, midi: STRINGS[2].midi + g2 },
+          { stringIdx: 1, fret: b1, midi: STRINGS[1].midi + b1 },
+          { stringIdx: 0, fret: e1, midi: STRINGS[0].midi + e1 },
+          { stringIdx: 1, fret: b2, midi: STRINGS[1].midi + b2 },
+          { stringIdx: 1, fret: b1, midi: STRINGS[1].midi + b1 },
+          { stringIdx: 3, fret: d2, midi: STRINGS[3].midi + d2 }
+        );
+      } else if (shapeId === "3") {
+        const [b1] = box[1];
+        const [g1, g2] = box[2];
+        const [d1, d2] = box[3];
+        const [, a2] = box[4];
+        lickTitle = "Lick Double-Stop (R&B / Neo-Soul) — Shape 3";
+        lickDesc = "Intervalos simultâneos nas cordas D e G deslizando dentro do Shape 3 e resolvendo na 5ª corda.";
+        lickLines[2].push({ col: 2, text: `${g1}/${g2}\\${g1}` });
+        lickLines[3].push({ col: 2, text: `${d1}/${d2}\\${d1}` }, { col: 13, text: `${d1}` });
+        lickLines[1].push({ col: 17, text: `${b1}` });
+        lickLines[4].push({ col: 21, text: `${a2}` });
+        lickAudio.push(
+          { stringIdx: 2, fret: g1, midi: STRINGS[2].midi + g1 },
+          { stringIdx: 2, fret: g2, midi: STRINGS[2].midi + g2 },
+          { stringIdx: 2, fret: g1, midi: STRINGS[2].midi + g1 },
+          { stringIdx: 3, fret: d1, midi: STRINGS[3].midi + d1 },
+          { stringIdx: 1, fret: b1, midi: STRINGS[1].midi + b1 },
+          { stringIdx: 4, fret: a2, midi: STRINGS[4].midi + a2 }
+        );
+      } else if (shapeId === "4") {
+        const [b1] = box[1];
+        const [g1, g2] = box[2];
+        const [d1, d2] = box[3];
+        const [a1] = box[4];
+        lickTitle = "Lick com Ligados & Tônica na Corda A — Shape 4";
+        lickDesc = `Parte da tônica menor na 5ª corda (${a1}) com hammer-ons até a oitava na 3ª corda (${g2}) e tônica maior na 2ª corda (${b1}).`;
+        lickLines[4].push({ col: 2, text: `${a1}` });
+        lickLines[3].push({ col: 6, text: `${d1}h${d2}` }, { col: 22, text: `${d2}` });
+        lickLines[2].push({ col: 12, text: `${g1}h${g2}` }, { col: 18, text: `${g2}p${g1}` });
+        lickLines[1].push({ col: 15, text: `${b1}` });
+        lickAudio.push(
+          { stringIdx: 4, fret: a1, midi: STRINGS[4].midi + a1 },
+          { stringIdx: 3, fret: d1, midi: STRINGS[3].midi + d1 },
+          { stringIdx: 3, fret: d2, midi: STRINGS[3].midi + d2 },
+          { stringIdx: 2, fret: g1, midi: STRINGS[2].midi + g1 },
+          { stringIdx: 2, fret: g2, midi: STRINGS[2].midi + g2 },
+          { stringIdx: 1, fret: b1, midi: STRINGS[1].midi + b1 },
+          { stringIdx: 2, fret: g2, midi: STRINGS[2].midi + g2 },
+          { stringIdx: 2, fret: g1, midi: STRINGS[2].midi + g1 },
+          { stringIdx: 3, fret: d2, midi: STRINGS[3].midi + d2 }
+        );
+      } else {
+        const [e1, e2] = box[0];
+        const [b1, b2] = box[1];
+        const [g1, g2] = box[2];
+        lickTitle = "Lick Agudo de Clímax — Shape 5";
+        lickDesc = `Explora o topo do desenho conectando ao Shape 1 uma oitava acima, resolvendo na 3ª corda (${g1}).`;
+        lickLines[1].push({ col: 2, text: `${b1}b${b1 + 2}` }, { col: 16, text: `${b2}` }, { col: 20, text: `${b1}` });
+        lickLines[0].push({ col: 9, text: `${e1}` }, { col: 12, text: `${e2}` });
+        lickLines[2].push({ col: 24, text: `${g2}` }, { col: 28, text: `${g1}` });
+        lickAudio.push(
+          { stringIdx: 1, fret: b1, midi: STRINGS[1].midi + b1 + 2 },
+          { stringIdx: 0, fret: e1, midi: STRINGS[0].midi + e1 },
+          { stringIdx: 0, fret: e2, midi: STRINGS[0].midi + e2 },
+          { stringIdx: 1, fret: b2, midi: STRINGS[1].midi + b2 },
+          { stringIdx: 1, fret: b1, midi: STRINGS[1].midi + b1 },
+          { stringIdx: 2, fret: g2, midi: STRINGS[2].midi + g2 },
+          { stringIdx: 2, fret: g1, midi: STRINGS[2].midi + g1 }
+        );
+      }
+
+      document.getElementById("lickTitle").textContent = lickTitle;
+      document.getElementById("lickDesc").textContent = lickDesc;
+      document.getElementById("lickTab").textContent = STRINGS.map((st, idx) =>
+        formatTabLine(st.name, lickLines[idx], 34)
+      ).join("\n");
+      currentPracticeAudio.lick = lickAudio;
+    }
+
+    function playPracticeSequence(type) {
+      stopAudio();
+      const seq = currentPracticeAudio[type] || [];
+      const stepMs = (60 / state.bpm) * 1000 * (type === "pattern" ? 0.45 : 0.65);
+
+      seq.forEach((n, idx) => {
+        const timer = setTimeout(() => {
+          playMidiNote(n.midi, (stepMs / 1000) * 1.3);
+          document.querySelectorAll(".note-group.playing").forEach(el => el.classList.remove("playing"));
+          const target = document.querySelector(`.note-group[data-string="${n.stringIdx}"][data-fret="${n.fret}"]`);
+          if (target) target.classList.add("playing");
+        }, idx * stepMs);
+        playbackTimers.push(timer);
+      });
+
+      const endTimer = setTimeout(() => {
+        document.querySelectorAll(".note-group.playing").forEach(el => el.classList.remove("playing"));
+      }, seq.length * stepMs + 120);
+      playbackTimers.push(endTimer);
+    }
+
+    // --- UI STATE UPDATES ---
+    function updateDiagnostics() {
+      const { minorRoot, majorRoot, activeRoot } = getRoots();
+      const activeName = `${NOTE_NAMES_PT[NOTES[activeRoot]]} ${state.mode === "minor" ? "Menor" : "Maior"} (${NOTES[activeRoot]}${state.mode === "minor" ? "m" : ""})`;
+      const relName = state.mode === "minor"
+        ? `${NOTE_NAMES_PT[NOTES[majorRoot]]} Maior (${NOTES[majorRoot]})`
+        : `${NOTE_NAMES_PT[NOTES[minorRoot]]} Menor (${NOTES[minorRoot]}m)`;
+
+      document.getElementById("activeScalePill").innerHTML = `Escala: <strong>${activeName}</strong>`;
+      document.getElementById("relativeScalePill").innerHTML = `Relativa: <strong>${relName}</strong>`;
+      document.getElementById("keyHint").textContent = `Tônica = ${NOTES[activeRoot]}`;
+
+      const intervals = state.mode === "minor"
+        ? [{ off: 0, lbl: "T" }, { off: 3, lbl: "3m" }, { off: 5, lbl: "4J" }, { off: 7, lbl: "5J" }, { off: 10, lbl: "7m" }]
+        : [{ off: 0, lbl: "T" }, { off: 2, lbl: "2M" }, { off: 4, lbl: "3M" }, { off: 7, lbl: "5J" }, { off: 9, lbl: "6M" }];
+
+      const row = document.getElementById("scaleNotesRow");
+      row.innerHTML = intervals.map(item => {
+        const note = NOTES[(activeRoot + item.off) % 12];
+        return `<div class="note-chip ${item.off === 0 ? "is-root" : ""}">${note} <span>(${item.lbl})</span></div>`;
+      }).join("");
+
+      if (state.blueNote) {
+        const bluePc = (minorRoot + 6) % 12;
+        const blueLbl = state.mode === "minor" ? "b5" : "b3";
+        row.innerHTML += `<div class="note-chip" style="border-color: var(--accent-blue-note); color: var(--accent-blue-note);">${NOTES[bluePc]} <span>(${blueLbl})</span></div>`;
+      }
+
+      if (SHAPE_OFFSETS[state.shape]) {
+        const def = SHAPE_OFFSETS[state.shape];
+        document.getElementById("rootStringsInfo").textContent = state.mode === "minor" ? def.minorRoots : def.majorRoots;
+        document.getElementById("shapeTipInfo").textContent = def.tip;
+      } else if (state.shape === "diag") {
+        document.getElementById("rootStringsInfo").textContent = "Atravessa 6ª, 4ª, 3ª e 1ª cordas ao longo de duas oitavas.";
+        document.getElementById("shapeTipInfo").textContent = "Use slides com o dedo 3 nas cordas D e B para conectar os shapes horizontalmente sem saltos bruscos.";
+      } else {
+        document.getElementById("rootStringsInfo").textContent = `Todas as ocorrências da nota ${NOTES[activeRoot]} destacadas em vermelho ao longo das 18 casas.`;
+        document.getElementById("shapeTipInfo").textContent = "Selecione um dos 5 shapes individuais para isolar uma região ou treinar os padrões e licks daquela posição.";
+      }
+    }
+
+    function setKey(k) {
+      state.key = k;
+      document.querySelectorAll(".key-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === k);
+      });
+      refreshAll();
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      document.getElementById("btnModeMinor").classList.toggle("active-mode", m === "minor");
+      document.getElementById("btnModeMajor").classList.toggle("active-mode", m === "major");
+      refreshAll();
+    }
+
+    function setShape(s) {
+      state.shape = s;
+      state.octaveIndex = 0;
+      document.querySelectorAll("#shapeButtons button").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-shape") === s);
+      });
+      refreshAll();
+    }
+
+    function toggleLabelMode() {
+      state.labelMode = state.labelMode === "intervals" ? "notes" : "intervals";
+      document.getElementById("btnLabelToggle").textContent =
+        state.labelMode === "intervals" ? "Rótulo: Intervalos" : "Rótulo: Notas";
+      renderFretboard();
+    }
+
+    function toggleBlueNote() {
+      state.blueNote = !state.blueNote;
+      const btn = document.getElementById("btnBlueNote");
+      btn.textContent = state.blueNote ? "Blue Note: ON" : "Blue Note: OFF";
+      btn.classList.toggle("active-blue", state.blueNote);
+      refreshAll();
+    }
+
+    function updateBpm(val) {
+      state.bpm = parseInt(val, 10);
+      document.getElementById("bpmVal").textContent = state.bpm;
+    }
+
+    function setPattern(pat) {
+      state.patternType = pat;
+      document.querySelectorAll("#patternButtons button").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-pat") === pat);
+      });
+      renderPracticeModule();
+    }
+
+    function refreshAll() {
+      stopAudio();
+      updateOctaveButton();
+      updateDiagnostics();
+      renderFretboard();
+      renderPracticeModule();
+    }
+
+    // --- INIT ---
+    function init() {
+      let savedTheme = "dark";
+      try {
+        savedTheme = localStorage.getItem("pentatonica_theme") || "dark";
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      const keyContainer = document.getElementById("keyButtons");
+      NOTES.forEach((note, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "key-btn" + (idx === state.key ? " active" : "");
+        btn.textContent = note;
+        btn.onclick = () => setKey(idx);
+        keyContainer.appendChild(btn);
+      });
+      refreshAll();
+    }
+
+    init();
+  </script>
+</body>
+</html>

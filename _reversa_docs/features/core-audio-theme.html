@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core: Áudio, Tema e Base SVG | Pentatonica</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="feature">
+    <meta name="reversa-source-md" content="../../_reversa_sdd/core-audio-theme/requirements.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+    <meta name="reversa-generated-at" content="2026-12-10T02:52:17.630713+00:00">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+</head>
+<body data-style="sober" data-page="feature-core-audio-theme">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="../index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg class="seal-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="28" height="28" role="img" aria-label="Selo generativo Pentatonica">
+<rect width="800" height="800" rx="160" fill="#1e293b"/>
+<circle cx="400" cy="400" r="330" fill="none" stroke="#0f766e" stroke-width="16" opacity="0.55"/>
+<circle cx="400" cy="400" r="130" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.28" transform="rotate(301.5 400 400)"/>
+<circle cx="400" cy="400" r="230" fill="none" stroke="#f1f5f9" stroke-width="18" stroke-dasharray="none" opacity="0.36" transform="rotate(197.8 400 400)"/>
+<circle cx="400" cy="400" r="320" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.44" transform="rotate(331.3 400 400)"/>
+<polygon points="407.6,255.2 540.1,362.4 479.0,521.6 308.8,512.7 264.6,348.1" fill="#0f766e" fill-opacity="0.32" stroke="#f1f5f9" stroke-width="20" stroke-linejoin="round"/>
+<circle cx="328.8" cy="712.0" r="22.0" fill="#c2785c" opacity="0.95"/>
+<circle cx="113.1" cy="541.7" r="22.0" fill="#f1f5f9" opacity="0.75"/>
+<circle cx="418.7" cy="629.2" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="707.2" cy="310.4" r="22.0" fill="#f1f5f9" opacity="0.95"/>
+<circle cx="626.2" cy="358.5" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="618.2" cy="634.1" r="22.0" fill="#c2785c" opacity="0.75"/>
+<circle cx="653.4" cy="595.4" r="22.0" fill="#38bdf8" opacity="0.95"/>
+<circle cx="400" cy="400" r="44" fill="#c2785c"/>
+<circle cx="400" cy="400" r="18" fill="#f1f5f9"/>
+</svg></span>
+            <span class="project-name">Pentatonica</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="../index.html" data-page-id="index">Visão geral</a>
+            <a href="../arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a>
+            <a href="../modulos.html" data-page-id="modulos">Módulos</a>
+            <a href="../topologia.html" data-page-id="topologia">Topologia</a>
+            <a href="../metricas.html" data-page-id="metricas">Métricas</a>
+            <a href="../glossario.html" data-page-id="glossario">Glossário</a>
+            <a href="../deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Core: Áudio, Tema e Base SVG</h1>
+            <article class="reversa-doc-feature">
+    <section class="reversa-doc-feature-tldr" style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:16px;margin-bottom:18px;background:rgba(37,99,235,0.04);">
+        <h2 style="margin-top:0;">TL;DR</h2>
+        <p style="margin-bottom:0;">Fornece a fundação transversal do Estúdio Pentatonica: constantes musicais da guitarra (12 notas, afinação padrão de 6 cordas, 19 casas), gerenciamento de tema claro/escuro com persistência local, navegação entre as 4 abas principais, motor de síntese de áudio via Web Audio API, renderização base do braço horizontal em SVG e utilitário de tablatura ASCII (🟢 CONFIRMADO).</p>
+    </section>
+
+    <section class="reversa-doc-feature-accordion" style="display:flex;flex-direction:column;gap:12px;">
+        <details open style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Requisitos e Critérios de Aceitação (requirements.md)</summary>
+            <div data-section="requirements" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Especificação de requisitos da unit <code>core-audio-theme</code> (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Visão Geral</h3>
+<p>Fornece a fundação transversal do Estúdio Pentatonica: constantes musicais da guitarra (12 notas, afinação padrão de 6 cordas, 19 casas), gerenciamento de tema claro/escuro com persistência local, navegação entre as 4 abas principais, motor de síntese de áudio via Web Audio API, renderização base do braço horizontal em SVG e utilitário de tablatura ASCII (🟢 CONFIRMADO).</p>
+<h3>Responsabilidades</h3>
+<ul>
+<li>Manter constantes globais de teoria musical (<code>NOTES</code>, <code>NOTE_NAMES_PT</code>, <code>STRINGS</code>, <code>MAX_FRET</code>, <code>INLAY_FRETS</code>) consumidas pelas 4 abas (🟢 CONFIRMADO).</li>
+<li>Gerenciar a troca entre tema escuro e tema claro persistindo a escolha em <code>localStorage[&quot;pentatonica_theme&quot;]</code> (🟢 CONFIRMADO).</li>
+<li>Orquestrar a navegação entre as 4 abas (<code>penta</code>, <code>chords</code>, <code>worship</code>, <code>cifra</code>), interrompendo timers de reprodução ativos ao trocar de aba (🟢 CONFIRMADO).</li>
+<li>Sintetizar notas MIDI de guitarra em tempo real via Web Audio API respeitando o estado de mudo da aba ativa (🟢 CONFIRMADO).</li>
+<li>Renderizar a grade base do braço horizontal de 6 cordas × 19 casas em SVG com marcações de casas, nut e destaque opcional de corda âncora (🟢 CONFIRMADO).</li>
+<li>Formatar linhas de tablatura ASCII alinhadas por coluna para todos os módulos de prática e sequenciadores (🟢 CONFIRMADO).</li>
+<li>Inicializar o estúdio (<code>init()</code>) criando os seletores de tonalidade e disparando a primeira renderização das 4 abas (🟢 CONFIRMADO).</li>
+</ul>
+<h3>Regras de Negócio</h3>
+<ul>
+<li><strong>RN-01:</strong> Todo cálculo musical utiliza afinação padrão <code>E–A–D–G–B–e</code> (<code>STRINGS</code>: corda 1 = <code>e</code> MIDI 64 até corda 6 = <code>E</code> MIDI 40) e extensão fixa de <code>0</code> a <code>19</code> casas (<code>MAX_FRET = 19</code>) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:2107-2117</code>).</li>
+<li><strong>RN-02:</strong> O tema padrão é <code>&quot;dark&quot;</code>; falhas de acesso ao <code>localStorage</code> (ex.: modo privado restrito) devem ser ignoradas silenciosamente mantendo o aplicativo funcional (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:2133-2135, 7830-7833</code>).</li>
+<li><strong>RN-03:</strong> <code>isAudioMuted()</code> consulta a flag de mudo específica da aba ativa (<code>state.pentaMute</code>, <code>mcState.muteEnabled</code>, <code>wsState.muteEnabled</code>, <code>cfState.muteEnabled</code>); quando verdadeiro, <code>playMidiNote()</code> retorna sem agendar som (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:2192-2210</code>).</li>
+<li><strong>RN-04:</strong> No legado, <code>switchMainTab()</code> chama apenas <code>stopAudio()</code> sem encerrar o Ambient Pad (<code>L2142</code>); porém, conforme decisão validada pelo usuário (<code>questions.md#pergunta-1</code>), o comportamento esperado é <strong>desligar o Ambient Pad automaticamente ao sair da Aba 3</strong> (🟢 CONFIRMADO [Validado pelo usuário]).</li>
+<li><strong>RN-05:</strong> Casas marcadas por inlays são fixas em <code>[3, 5, 7, 9, 12, 15, 17, 19]</code>, com marcação dupla exclusivamente na casa <code>12</code> (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:2117, 2305-2318</code>).</li>
+</ul>
+<h3>Requisitos Funcionais</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">ID</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Prioridade</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Critério de Aceite</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-01</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Aplicar e alternar tema claro/escuro persistindo em <code>localStorage</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alterar tema atualiza atributo <code>data-theme</code>, texto do botão e grava <code>&quot;pentatonica_theme&quot;</code> (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-02</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alternar entre as 4 abas principais exibindo apenas a view ativa</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Ao clicar em uma aba, <code>stopAudio()</code> executa, as outras 3 views recebem <code>.hidden</code> e a aba alvo é re-renderizada (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-03</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Sintetizar nota MIDI em frequência temperada (<code>A4 = 440 Hz</code>) com timbre de corda pinçada</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>playMidiNote(69)</code> gera onda em 440 Hz via <code>AudioContext</code> com filtro <code>lowpass</code> e envelope, respeitando <code>isAudioMuted()</code> (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-04</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cancelar qualquer sequência de áudio e animação em curso (<code>stopAudio</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Todos os <code>setTimeout</code> em <code>playbackTimers</code> são limpos e classes <code>.playing</code> / <code>.playing-chord</code> removidas do DOM (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-05</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Renderizar a base SVG do braço horizontal (<code>1240×270</code>, 6 cordas × 20 posições)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">SVG gerado contém colunas <code>Solta</code> + <code>1..19</code>, inlays corretos, nut espesso e 6 cordas, retornando funções <code>getCx</code>/<code>getCy</code> (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-06</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Formatar linha de tablatura ASCII (<code>formatTabLine</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Retorna `&quot;&lt;corda&gt;</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">&lt;tracos_e_eventos&gt;</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">&quot;<code> com largura </code>totalCols<code> (padrão 38) e eventos posicionados em </code>col` (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-07</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Inicializar botões das 12 tonalidades e estado inicial das 4 abas (<code>init</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Ao carregar a página, 12 botões são populados em <code>#keyButtons</code>, <code>#mcKeyButtons</code>, <code>#wsKeyButtons</code> e as 4 abas renderizam sem erro (🟢)</td></tr>
+</table></div>
+<h3>Requisitos Não Funcionais</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Tipo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito inferido</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Evidência no código</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Confiança</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Portabilidade / Offline</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Execução 100% offline sem dependências externas ou rede</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2091</code> (0 <code>&lt;script src&gt;</code> / <code>fetch</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Resiliência de Storage</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Tolerar indisponibilidade de <code>localStorage</code> sem interromper boot</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2133-2135, 7831-7833</code> (<code>try/catch</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Compatibilidade de Áudio</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Suportar <code>AudioContext</code> padrão e legado <code>webkitAudioContext</code>, retomando contexto suspenso por política de autoplay</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2182-2190</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div>
+<blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Inferido diretamente do código.</blockquote>
+<h3>Critérios de Aceitação</h3>
+<pre style="padding:12px;border-radius:8px;overflow-x:auto;background:rgba(15,23,42,0.08);font-size:13px;"><code>
+Dado que a aplicação é aberta pela primeira vez com localStorage vazio
+Quando init() executa no carregamento da página
+Então o tema escuro (&quot;dark&quot;) é aplicado, os 12 botões de tonalidade são criados nas Abas 1, 2 e 3, e a Aba 1 (Pentatônica) é exibida ativa
+
+Dado que o usuário está na Aba 1 com uma sequência sendo reproduzida
+Quando aciona switchMainTab(&#x27;chords&#x27;)
+Então stopAudio() cancela todos os playbackTimers ativos, #viewPenta recebe a classe hidden, #viewChords fica visível e refreshTab2() é executado
+
+Dado que a aba ativa está com mudo desativado e o AudioContext está suspenso
+Quando playMidiNote(64, 0.75, 0) é invocado
+Então ensureAudio() retoma o AudioContext e sintetiza a nota Mi (329.63 Hz) com dois osciladores, filtro lowpass e envelope de ganho
+
+Dado que a aba ativa está com mudo ativado (isAudioMuted() retorna true)
+Quando playMidiNote(64, 0.75, 0) é invocado
+Então nenhum oscilador é criado e nenhum som é emitido
+
+Dado que o localStorage lança SecurityError ao gravar a preferência de tema
+Quando toggleTheme() é acionado
+Então o tema é alternado visualmente no DOM sem lançar exceção não tratada
+</code></pre>
+<h3>Prioridade (MoSCoW)</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">MoSCoW</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Justificativa</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Constantes musicais (<code>NOTES</code>, <code>STRINGS</code>, <code>MAX_FRET</code>) e <code>init()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Base obrigatória consumida por todas as 4 abas (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Motor de áudio (<code>ensureAudio</code>, <code>playMidiNote</code>, <code>stopAudio</code>, <code>isAudioMuted</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Caminho crítico compartilhado por todos os players e cliques de notas (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Navegação entre abas (<code>switchMainTab</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Único mecanismo de acesso às 4 áreas do estúdio (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Renderização base do braço (<code>buildFretboardBase</code>) e <code>formatTabLine</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Usados pelas Abas 1, 2, 3 e 4 para braço SVG e tablaturas (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alternância e persistência de tema (<code>applyTheme</code>, <code>toggleTheme</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Melhora usabilidade visual mas possui fallback seguro <code>&quot;dark&quot;</code> (🟢)</td></tr>
+</table></div>
+<blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Prioridade inferida por frequência de chamada e posição na cadeia de dependências.</blockquote>
+<h3>Rastreabilidade de Código</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Arquivo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Função / Constante</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cobertura</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2100-2122</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>NOTES</code>, <code>NOTE_NAMES_PT</code>, <code>STRINGS</code>, <code>MAX_FRET</code>, <code>INLAY_FRETS</code>, variáveis globais</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2124-2140</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>applyTheme</code>, <code>toggleTheme</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2142-2180</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>switchMainTab</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2182-2254</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>ensureAudio</code>, <code>isAudioMuted</code>, <code>togglePentaMute</code>, <code>playMidiNote</code>, <code>stopAudio</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2256-2369</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>buildFretboardBase</code>, <code>formatTabLine</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:7829-7869</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>init</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div></div>
+        </details>
+        <details style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Design Técnico e Estado Interno (design.md)</summary>
+            <div data-section="design" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Especificação técnica da unit <code>core-audio-theme</code> (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Interface</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Símbolo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Assinatura</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Retorno</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Observação</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>applyTheme</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">`(themeName: &quot;dark&quot; \</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">&quot;light&quot;)`</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Atualiza <code>data-theme</code> em <code>documentElement</code>, rótulo <code>#btnThemeToggle</code> e persiste em <code>localStorage[&quot;pentatonica_theme&quot;]</code> (<code>L2124</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>toggleTheme</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Inverte <code>currentTheme</code> entre <code>&quot;dark&quot;</code> e <code>&quot;light&quot;</code> via <code>applyTheme</code> (<code>L2138</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>switchMainTab</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">`(tabName: &quot;penta&quot; \</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">&quot;chords&quot; \</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">&quot;worship&quot; \</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">&quot;cifra&quot;)`</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Chama <code>stopAudio()</code>, alterna <code>.hidden</code> / <code>.active-tab-<em></code> e executa função <code>refresh</em></code> da aba destino (<code>L2142</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>ensureAudio</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Instancia <code>AudioContext</code> (ou <code>webkitAudioContext</code>) sob demanda e chama <code>resume()</code> se <code>&quot;suspended&quot;</code> (<code>L2182</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>isAudioMuted</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>boolean</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Lê a flag de mudo correspondente a <code>activeMainTab</code> (<code>L2192</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>togglePentaMute</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alterna <code>state.pentaMute</code>, atualiza <code>#btnPentaMute</code> e chama <code>stopAudio()</code> se ativado (<code>L2199</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>playMidiNote</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(midi: number, duration?: number, delaySec?: number)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Sintetiza nota MIDI (<code>duration = 0.75</code>, <code>delaySec = 0</code>) com grafo Web Audio (<code>L2209</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>stopAudio</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cancela todos os timers em <code>playbackTimers</code> e limpa <code>.playing</code> / <code>.playing-chord</code> (<code>L2249</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>buildFretboardBase</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(svg: SVGElement, anchorStringIdx?: number)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>{ createSvgEl, getCx, getCy, leftMargin, topMargin, fretWidth, boardHeight }</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Desenha braço <code>1240×270</code> de <code>0..19</code> casas e 6 cordas (<code>L2256</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>formatTabLine</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(stringName: string, events: Array&lt;{col: number, text: string}&gt;, totalCols?: number)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>string</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Formata linha ASCII `e</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">---5---</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code> (</code>totalCols = 38<code>, </code>L2361`)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>init</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Bootstrap síncrono executado no fim do <code>&lt;script&gt;</code> (<code>L7829</code>)</td></tr>
+</table></div>
+<h3>Fluxo Principal</h3>
+<p>1. <strong>Bootstrap (<code>init</code>, <code>L7829</code>):</strong> lê <code>localStorage.getItem(&quot;pentatonica_theme&quot;)</code> (fallback <code>&quot;dark&quot;</code>), chama <code>applyTheme()</code>, cria os 12 botões de tonalidade para <code>#keyButtons</code>, <code>#mcKeyButtons</code> e <code>#wsKeyButtons</code> e invoca <code>refreshAll()</code>, <code>refreshTab2()</code>, <code>refreshWorshipTab()</code> e <code>applyCifraInput()</code>. (🟢 CONFIRMADO)</p>
+<p>2. <strong>Síntese sonora (<code>playMidiNote</code>, <code>L2209</code>):</strong> valida <code>!isAudioMuted()</code> → chama <code>ensureAudio()</code> → calcula <code>freq = 440 <em> 2^((midi - 69) / 12)</code> → conecta <code>osc1(triangle, freq)</code> e <code>osc2(sawtooth, freq </em> 1.0015) → osc2Gain(0.22)</code> em <code>filter(lowpass, Q=1.5, ramp min(freq<em>5.8, 3200) → max(freq</em>1.4, 380))</code> → <code>gain(0.001 → 0.21 em 15ms → 0.0008 em duration)</code> → <code>audioCtx.destination</code>. (🟢 CONFIRMADO)</p>
+<p>3. <strong>Renderização base SVG (<code>buildFretboardBase</code>, <code>L2256</code>):</strong> limpa <code>svg.innerHTML</code>, calcula <code>fretWidth = (1240 - 56 - 24) / 20 = 58px</code> e <code>stringSpacing = (270 - 28 - 34) / 5 = 41.6px</code>, desenha coluna de cordas soltas, números <code>Solta</code>/<code>1..19</code>, inlays simples e duplo na 12ª casa, trastes (<code>stroke-width: 5</code> no nut) e 6 cordas com espessura <code>1.1 + idx * 0.35</code>. (🟢 CONFIRMADO)</p>
+<h3>Fluxos Alternativos</h3>
+<ul>
+<li><strong>Falha no <code>localStorage</code>:</strong> blocos <code>try/catch</code> vazios em <code>applyTheme</code> (<code>L2133</code>) e <code>init</code> (<code>L7831</code>) absorvem exceções mantendo o tema em memória. (🟢 CONFIRMADO)</li>
+<li><strong>Navegador com política estrita de autoplay:</strong> <code>ensureAudio()</code> testa <code>audioCtx.state === &quot;suspended&quot;</code> e invoca <code>audioCtx.resume()</code> a cada clique/evento do usuário (<code>L2187</code>). (🟢 CONFIRMADO)</li>
+<li><strong>Corda âncora destacada:</strong> quando <code>anchorStringIdx &gt;= 0</code>, <code>buildFretboardBase</code> pinta rótulo e linha da corda com <code>var(--accent-anchor)</code> e aumenta a espessura para <code>1.6 + idx * 0.35</code> (<code>L2335-L2355</code>). (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Dependências</h3>
+<ul>
+<li><strong>Web Audio API (<code>window.AudioContext || window.webkitAudioContext</code>)</strong> — síntese em tempo real sem arquivos de áudio. (🟢 CONFIRMADO)</li>
+<li><strong>SVG DOM (<code>http://www.w3.org/2000/svg</code>)</strong> — criação programática de elementos vetoriais. (🟢 CONFIRMADO)</li>
+<li><strong>Web Storage API (<code>localStorage</code>)</strong> — persistência opcional do tema. (🟢 CONFIRMADO)</li>
+<li><strong>Acoplamento reverso com abas:</strong> <code>isAudioMuted()</code> lê <code>state</code>, <code>mcState</code>, <code>wsState</code>, <code>cfState</code>; <code>switchMainTab()</code> e <code>init()</code> invocam funções <code>refresh*</code> das 4 abas. (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Decisões de Design Identificadas</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Decisão</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Evidência no código</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Confiança</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Síntese subtrativa de 2 osciladores em vez de samples MP3/WAV</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2215-2246</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Variáveis CSS (<code>--var</code>) + atributo <code>data-theme=&quot;light&quot;</code> para tematização</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:10-80, 2127</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Temporização de sequências baseada em array global <code>playbackTimers</code> com <code>setTimeout</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2120, 2249-2254</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>switchMainTab</code> não encerra o Ambient Pad no legado — <strong>regra corrigida na revisão:</strong> deve chamar <code>stopWorshipPad()</code> ao sair da Aba 3</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2142-2144</code> + <code>questions.md#pergunta-1</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div>
+<h3>Estado Interno</h3>
+<ul>
+<li><code>audioCtx</code>: <code>AudioContext | null</code> (lazy singleton em memória, <code>L2119</code>). (🟢)</li>
+<li><code>playbackTimers</code>: <code>number[]</code> (IDs de <code>setTimeout</code> ativos, limpos por <code>stopAudio()</code>, <code>L2120</code>). (🟢)</li>
+<li><code>currentTheme</code>: <code>&quot;dark&quot; | &quot;light&quot;</code> (sincronizado com <code>localStorage[&quot;pentatonica_theme&quot;]</code>, <code>L2121</code>). (🟢)</li>
+<li><code>activeMainTab</code>: <code>&quot;penta&quot; | &quot;chords&quot; | &quot;worship&quot; | &quot;cifra&quot;</code> (<code>L2122</code>). (🟢)</li>
+</ul>
+<h3>Observabilidade</h3>
+<p>Nenhum log, métrica ou telemetria emitidos por esta unit (<code>L2097-L2370</code>, <code>L7829-L7869</code>). (🟢 CONFIRMADO)</p>
+<h3>Riscos e Lacunas</h3>
+<ul>
+<li>🟡 <strong>Precisão rítmica com <code>setTimeout</code>:</strong> sequências musicais usam <code>setTimeout</code> do event loop em vez de lookahead scheduler do <code>AudioContext.currentTime</code>, podendo sofrer jitter em abas em segundo plano.</li>
+<li>🟡 <strong>Acoplamento bidirecional:</strong> <code>core-audio-theme</code> conhece diretamente variáveis de estado e funções <code>refresh*</code> das 4 abas (em uma refatoração modular, deve receber callbacks/injeção de dependência).</li>
+<li>🟢 <strong>Decisão confirmada (<code>questions.md#pergunta-1</code>, reclassificado 🔴→🟢):</strong> <code>switchMainTab()</code> deve desligar automaticamente o Ambient Pad ao sair da Aba 3 (chamando <code>stopWorshipPad()</code>).</li>
+</ul></div>
+        </details>
+        <details style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Tarefas de Implementação e Testes (tasks.md)</summary>
+            <div data-section="tasks" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Roteiro de tarefas executáveis para reimplementação da unit <code>core-audio-theme</code> (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Pré-requisitos</h3>
+<ul>
+<li>[ ] Ambiente de execução navegador moderno com suporte a ES6+, SVG DOM, CSS Custom Properties e Web Audio API</li>
+<li>[ ] Containers HTML das 4 abas (<code>#viewPenta</code>, <code>#viewChords</code>, <code>#viewWorship</code>, <code>#viewCifra</code>) e botões <code>#navTab*</code> / <code>#btnThemeToggle</code> definidos no markup</li>
+</ul>
+<h3>Tarefas</h3>
+<ul>
+<li>[ ] <strong>T-01</strong>, Definir constantes musicais imutáveis (<code>NOTES</code>, <code>NOTE_NAMES_PT</code>, <code>STRINGS</code>, <code>MAX_FRET = 19</code>, <code>INLAY_FRETS</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:2100-2117</code></li>
+<li>Critério de pronto: As 12 notas, nomes em português e 6 cordas (MIDI 64→40, <code>pc</code> correto) exportados e verificáveis</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-02</strong>, Implementar gerenciador de tema (<code>applyTheme</code>, <code>toggleTheme</code>) com persistência resiliente em <code>localStorage[&quot;pentatonica_theme&quot;]</code></li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:2124-2140</code></li>
+<li>Critério de pronto: Alterna <code>data-theme=&quot;light&quot;</code>, atualiza botão e absorve erros de <code>localStorage</code> sem quebrar</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-03</strong>, Implementar motor de áudio Web Audio (<code>ensureAudio</code>, <code>isAudioMuted</code>, <code>playMidiNote</code>, <code>stopAudio</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:2182-2254</code></li>
+<li>Critério de pronto: Reproduz frequência correta (<code>440 * 2^((midi-69)/12)</code>), respeita mudo da aba ativa e limpa <code>playbackTimers</code> + classes <code>.playing</code> em <code>stopAudio()</code></li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-04</strong>, Implementar renderizador base do braço horizontal SVG (<code>buildFretboardBase</code>) e utilitário <code>formatTabLine</code></li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:2256-2369</code></li>
+<li>Critério de pronto: SVG <code>1240×270</code> renderiza casas <code>0..19</code>, inlays corretos (duplo na 12ª), nut, 6 cordas com destaque opcional de âncora e <code>formatTabLine</code> alinha eventos por coluna</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-05</strong>, Implementar roteador de abas (<code>switchMainTab</code>) e bootstrap (<code>init</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:2142-2180, 7829-7869</code></li>
+<li>Critério de pronto: Troca de abas chama <code>stopAudio()</code>, exibe apenas a aba selecionada e <code>init()</code> inicializa seletores de tom e as 4 views</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<h3>Tarefas de Teste</h3>
+<ul>
+<li>[ ] <strong>TT-01</strong>, Testar cálculo de frequência MIDI (ex.: MIDI 69 = 440 Hz, MIDI 40 = 82.41 Hz) e bloqueio quando <code>isAudioMuted() === true</code></li>
+<li>[ ] <strong>TT-02</strong>, Testar <code>applyTheme</code> / <code>init</code> quando <code>localStorage</code> lança <code>SecurityError</code> (fallback <code>&quot;dark&quot;</code>)</li>
+<li>[ ] <strong>TT-03</strong>, Testar <code>formatTabLine</code> com eventos de 1 e 2 dígitos (ex.: casas <code>5</code>, <code>12</code>, <code>7b9</code>) e estouro de <code>totalCols</code></li>
+<li>[ ] <strong>TT-04</strong>, Testar <code>switchMainTab</code> garantindo cancelamento de timers ativos e visibilidade exclusiva da aba selecionada</li>
+</ul>
+<h3>Ordem Sugerida</h3>
+<p>1. <strong>T-01</strong> (constantes) e <strong>T-04</strong> (<code>buildFretboardBase</code> / <code>formatTabLine</code>) — sem dependências externas</p>
+<p>2. <strong>T-02</strong> (tema) e <strong>T-03</strong> (motor de áudio) — consumidos pelas 4 abas</p>
+<p>3. <strong>T-05</strong> (<code>switchMainTab</code> e <code>init</code>) — integra todas as abas após estarem registradas</p>
+<h3>Lacunas Pendentes (🔴)</h3>
+<p>Nenhuma lacuna pendente. <em>(Decisão validada em <code>questions.md#pergunta-1</code> 🟢: <code>switchMainTab()</code> deve desligar o Ambient Pad automaticamente ao sair da Aba 3.)</em></p></div>
+        </details>
+    </section>
+</article>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="feature-core-audio-theme">
+        <h3>Features do Estúdio</h3><ul><li><a href="core-audio-theme.html" aria-current="page" style="font-weight:700;">Core: Áudio, Tema e Base SVG</a></li><li><a href="matrizes-caged-triades.html">Aba 2: Matrizes CAGED e Tríades</a></li><li><a href="montador-cifra.html">Aba 4: Montador de Cifra CAGED</a></li><li><a href="pentatonica.html">Aba 1: Pentatônica e Células Geométricas</a></li><li><a href="worship-studio.html">Aba 3: Worship Studio e Ambient Pad</a></li></ul>
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-12-10T02:52:17.630713+00:00">2026-12-10</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../../_reversa_sdd/core-audio-theme/requirements.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/sidebar.js"></script>
+    
+</body>
+</html>

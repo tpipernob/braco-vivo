@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T02:51:23.768576+00:00",
+  "summary": {
+    "totalModules": 18,
+    "totalLoc": 7058,
+    "totalEdges": 55,
+    "totalCycles": 9,
+    "confidencePercent": 99
+  },
+  "treemap_loc_by_folder": [
+    {
+      "folder": "matrizes-caged-triades",
+      "loc": 1425,
+      "modules": 3
+    },
+    {
+      "folder": "pentatonica",
+      "loc": 1424,
+      "modules": 3
+    },
+    {
+      "folder": "worship-studio",
+      "loc": 1193,
+      "modules": 2
+    },
+    {
+      "folder": "styles",
+      "loc": 1086,
+      "modules": 1
+    },
+    {
+      "folder": "montador-cifra",
+      "loc": 865,
+      "modules": 2
+    },
+    {
+      "folder": "views",
+      "loc": 785,
+      "modules": 3
+    },
+    {
+      "folder": "core-audio-theme",
+      "loc": 280,
+      "modules": 4
+    }
+  ],
+  "top_complexity": [
+    {
+      "id": "pentatonica/fretboard-and-practice.js",
+      "name": "fretboard-and-practice",
+      "complexity": 143,
+      "loc": 788
+    },
+    {
+      "id": "montador-cifra/voicing-voiceleading-ui.js",
+      "name": "voicing-voiceleading-ui",
+      "complexity": 143,
+      "loc": 595
+    },
+    {
+      "id": "worship-studio/voicings-pivots-compare.js",
+      "name": "voicings-pivots-compare",
+      "complexity": 131,
+      "loc": 805
+    },
+    {
+      "id": "matrizes-caged-triades/matrix-and-triad-engine.js",
+      "name": "matrix-and-triad-engine",
+      "complexity": 116,
+      "loc": 588
+    },
+    {
+      "id": "pentatonica/geom-and-shapes-engine.js",
+      "name": "geom-and-shapes-engine",
+      "complexity": 114,
+      "loc": 451
+    },
+    {
+      "id": "montador-cifra/caged-templates-and-parser.js",
+      "name": "caged-templates-and-parser",
+      "complexity": 85,
+      "loc": 270
+    },
+    {
+      "id": "matrizes-caged-triades/song-sequencer-ui.js",
+      "name": "song-sequencer-ui",
+      "complexity": 68,
+      "loc": 529
+    },
+    {
+      "id": "views/worship-and-cifra.html",
+      "name": "worship-and-cifra",
+      "complexity": 55,
+      "loc": 408
+    },
+    {
+      "id": "views/nav-and-penta.html",
+      "name": "nav-and-penta",
+      "complexity": 26,
+      "loc": 166
+    },
+    {
+      "id": "views/chords-and-triads.html",
+      "name": "chords-and-triads",
+      "complexity": 23,
+      "loc": 211
+    },
+    {
+      "id": "core-audio-theme/svg-and-tab-base.js",
+      "name": "svg-and-tab-base",
+      "complexity": 18,
+      "loc": 102
+    },
+    {
+      "id": "core-audio-theme/audio-engine.js",
+      "name": "audio-engine",
+      "complexity": 11,
+      "loc": 62
+    },
+    {
+      "id": "worship-studio/worship-data-and-pad.js",
+      "name": "worship-data-and-pad",
+      "complexity": 9,
+      "loc": 388
+    },
+    {
+      "id": "styles/theme-and-layout.css",
+      "name": "theme-and-layout",
+      "complexity": 8,
+      "loc": 1086
+    },
+    {
+      "id": "core-audio-theme/constants-and-theme.js",
+      "name": "constants-and-theme",
+      "complexity": 7,
+      "loc": 76
+    },
+    {
+      "id": "core-audio-theme/bootstrap-init.js",
+      "name": "bootstrap-init",
+      "complexity": 6,
+      "loc": 40
+    },
+    {
+      "id": "pentatonica/scale-and-geom-data.js",
+      "name": "scale-and-geom-data",
+      "complexity": 1,
+      "loc": 185
+    },
+    {
+      "id": "matrizes-caged-triades/matrix-and-harmonic-data.js",
+      "name": "matrix-and-harmonic-data",
+      "complexity": 1,
+      "loc": 308
+    }
+  ],
+  "loc_histogram": {
+    "bins": [
+      0,
+      50,
+      100,
+      200,
+      500,
+      1000,
+      5000
+    ],
+    "counts": [
+      1,
+      2,
+      3,
+      6,
+      5,
+      1
+    ]
+  },
+  "dependency_sankey": {
+    "nodes": [
+      {
+        "id": "core-audio-theme"
+      },
+      {
+        "id": "matrizes-caged-triades"
+      },
+      {
+        "id": "montador-cifra"
+      },
+      {
+        "id": "pentatonica"
+      },
+      {
+        "id": "views"
+      },
+      {
+        "id": "worship-studio"
+      }
+    ],
+    "links": [
+      {
+        "source": "views",
+        "target": "core-audio-theme",
+        "value": 9
+      },
+      {
+        "source": "views",
+        "target": "pentatonica",
+        "value": 3
+      },
+      {
+        "source": "views",
+        "target": "matrizes-caged-triades",
+        "value": 1
+      },
+      {
+        "source": "views",
+        "target": "worship-studio",
+        "value": 2
+      },
+      {
+        "source": "views",
+        "target": "montador-cifra",
+        "value": 3
+      },
+      {
+        "source": "pentatonica",
+        "target": "core-audio-theme",
+        "value": 41
+      },
+      {
+        "source": "matrizes-caged-triades",
+        "target": "core-audio-theme",
+        "value": 48
+      },
+      {
+        "source": "worship-studio",
+        "target": "core-audio-theme",
+        "value": 39
+      },
+      {
+        "source": "montador-cifra",
+        "target": "core-audio-theme",
+        "value": 23
+      },
+      {
+        "source": "worship-studio",
+        "target": "matrizes-caged-triades",
+        "value": 4
+      },
+      {
+        "source": "montador-cifra",
+        "target": "worship-studio",
+        "value": 1
+      }
+    ]
+  },
+  "language_distribution": [
+    {
+      "language": "js",
+      "modules": 14,
+      "loc": 5187
+    },
+    {
+      "language": "css",
+      "modules": 1,
+      "loc": 1086
+    },
+    {
+      "language": "html",
+      "modules": 3,
+      "loc": 785
+    }
+  ]
+}

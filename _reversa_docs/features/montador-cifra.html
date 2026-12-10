@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aba 4: Montador de Cifra CAGED | Pentatonica</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="feature">
+    <meta name="reversa-source-md" content="../../_reversa_sdd/montador-cifra/requirements.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+    <meta name="reversa-generated-at" content="2026-12-10T02:52:17.630713+00:00">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+</head>
+<body data-style="sober" data-page="feature-montador-cifra">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="../index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg class="seal-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="28" height="28" role="img" aria-label="Selo generativo Pentatonica">
+<rect width="800" height="800" rx="160" fill="#1e293b"/>
+<circle cx="400" cy="400" r="330" fill="none" stroke="#0f766e" stroke-width="16" opacity="0.55"/>
+<circle cx="400" cy="400" r="130" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.28" transform="rotate(301.5 400 400)"/>
+<circle cx="400" cy="400" r="230" fill="none" stroke="#f1f5f9" stroke-width="18" stroke-dasharray="none" opacity="0.36" transform="rotate(197.8 400 400)"/>
+<circle cx="400" cy="400" r="320" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.44" transform="rotate(331.3 400 400)"/>
+<polygon points="407.6,255.2 540.1,362.4 479.0,521.6 308.8,512.7 264.6,348.1" fill="#0f766e" fill-opacity="0.32" stroke="#f1f5f9" stroke-width="20" stroke-linejoin="round"/>
+<circle cx="328.8" cy="712.0" r="22.0" fill="#c2785c" opacity="0.95"/>
+<circle cx="113.1" cy="541.7" r="22.0" fill="#f1f5f9" opacity="0.75"/>
+<circle cx="418.7" cy="629.2" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="707.2" cy="310.4" r="22.0" fill="#f1f5f9" opacity="0.95"/>
+<circle cx="626.2" cy="358.5" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="618.2" cy="634.1" r="22.0" fill="#c2785c" opacity="0.75"/>
+<circle cx="653.4" cy="595.4" r="22.0" fill="#38bdf8" opacity="0.95"/>
+<circle cx="400" cy="400" r="44" fill="#c2785c"/>
+<circle cx="400" cy="400" r="18" fill="#f1f5f9"/>
+</svg></span>
+            <span class="project-name">Pentatonica</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="../index.html" data-page-id="index">Visão geral</a>
+            <a href="../arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a>
+            <a href="../modulos.html" data-page-id="modulos">Módulos</a>
+            <a href="../topologia.html" data-page-id="topologia">Topologia</a>
+            <a href="../metricas.html" data-page-id="metricas">Métricas</a>
+            <a href="../glossario.html" data-page-id="glossario">Glossário</a>
+            <a href="../deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Aba 4: Montador de Cifra CAGED</h1>
+            <article class="reversa-doc-feature">
+    <section class="reversa-doc-feature-tldr" style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:16px;margin-bottom:18px;background:rgba(37,99,235,0.04);">
+        <h2 style="margin-top:0;">TL;DR</h2>
+        <p style="margin-bottom:0;">Recebe cifras musicais em texto livre (incluindo cifras misturadas com letras em português), identifica automaticamente acordes, qualidades e baixos invertidos (*slash chords*), monta voicings precisos sobre **60 templates CAGED verificados** adaptados a 5 estilos musicais com *voice-leading* automático, e exibe diagramas verticais, mapa no braço horizontal, grade completa, tablatura ASCII e reprodução sequencial (🟢 CONFIRMADO).</p>
+    </section>
+
+    <section class="reversa-doc-feature-accordion" style="display:flex;flex-direction:column;gap:12px;">
+        <details open style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Requisitos e Critérios de Aceitação (requirements.md)</summary>
+            <div data-section="requirements" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Especificação de requisitos da unit <code>montador-cifra</code> — Aba 4 (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Visão Geral</h3>
+<p>Recebe cifras musicais em texto livre (incluindo cifras misturadas com letras em português), identifica automaticamente acordes, qualidades e baixos invertidos (<em>slash chords</em>), monta voicings precisos sobre <strong>60 templates CAGED verificados</strong> adaptados a 5 estilos musicais com <em>voice-leading</em> automático, e exibe diagramas verticais, mapa no braço horizontal, grade completa, tablatura ASCII e reprodução sequencial (🟢 CONFIRMADO).</p>
+<h3>Responsabilidades</h3>
+<ul>
+<li>Extrair acordes válidos de texto livre (com ou sem letras, separadores <code>|</code>, marcações <code>[Intro]</code>, cabeçalhos <code>Tom:</code>/<code>Capo:</code>) filtrando palavras comuns do português para evitar falsos positivos (🟢 CONFIRMADO).</li>
+<li>Permitir modo &quot;Sem Repetição&quot; (<code>uniqueOnly</code>), carregamento de 3 exemplos prontos (<code>worship</code>, <code>mpb</code>, <code>rock</code>) e limpeza rápida do campo de entrada (🟢 CONFIRMADO).</li>
+<li>Resolver cada acorde parseado em um dos 5 shapes CAGED (<code>C</code>, <code>A</code>, <code>G</code>, <code>E</code>, <code>D</code>) — fixo por filtro ou escolhido automaticamente por menor deslocamento no braço (<code>shapeFilter = &quot;auto&quot;</code>) — aplicando regras de adaptação de estilo e injeção de baixo invertido (🟢 CONFIRMADO).</li>
+<li>Renderizar diagrama vertical com suporte explícito a cordas soltas (<code>0</code> acima do nut) e cordas abafadas (<code>X</code> sempre visíveis), mapa horizontal no braço, visão grade (<code>grid</code>), cards sequenciais e tablatura ASCII completa da cifra (🟢 CONFIRMADO).</li>
+<li>Reproduzir um acorde selecionado ou toda a cifra sequencialmente por BPM (50–140), destacando simultaneamente o card, o diagrama vertical e o braço horizontal (🟢 CONFIRMADO).</li>
+</ul>
+<h3>Regras de Negócio</h3>
+<ul>
+<li><strong>RN-01:</strong> Cabeçalhos <code>Tom:</code>, <code>Afinação:</code>, <code>Capotraste:</code> e <code>Capo:</code> são ignorados pelo parser, e blocos entre colchetes (<code>[Refrão]</code>, <code>[Intro]</code>) são removidos antes da tokenização (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:7091-7093, 7122-7123</code>).</li>
+<li><strong>RN-02:</strong> Palavras presentes em <code>PT_STOPWORDS</code> (~115 termos PT-BR) são rejeitadas como acordes, exceto <code>&quot;A&quot;</code> e <code>&quot;E&quot;</code> maiúsculos quando a linha inteira for classificada como linha de cifra (<code>lineLooksLikeChordLine</code>) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:7007-7020, 7066-7070</code>).</li>
+<li><strong>RN-03:</strong> Em linhas não classificadas como linha de cifra (ex.: letra misturada), um token só é aceito como acorde se possuir modificador após a nota raiz (<code>m</code>, <code>M</code>, <code>7</code>, <code>#</code>, <code>b</code>, <code>/</code>, <code>+</code>, <code>°</code>, <code>ø</code>, <code>maj</code>, <code>sus</code>, <code>add</code>, <code>dim</code>, <code>aug</code>) e casar com <code>STRICT_CHORD_RE</code> (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:7072-7078</code>).</li>
+<li><strong>RN-04:</strong> Qualidades reconhecidas mapeiam para 12 categorias canônicas (<code>power</code>, <code>m7b5</code>, <code>dim</code>, <code>sus4</code>, <code>sus2</code>, <code>maj7</code>, <code>add9</code>, <code>m9</code>, <code>m7</code>, <code>min</code>, <code>dom7</code>, <code>maj</code>), cada uma com 5 templates verificados (<code>CAGED_TEMPLATES</code>: 60 templates com abertura <code>&lt;= 4</code> casas) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:6888-6990, 7035-7051</code>).</li>
+<li><strong>RN-05:</strong> Adaptação estilística (<code>getEffectiveStyleQuality</code>) remapeia: <code>rock</code> (<code>maj|add9 → power</code>), <code>neosoul</code> (<code>maj → maj7</code>, <code>min → m7</code>), <code>worship</code> (<code>maj → add9</code>, além de recortar pestanas <code>&gt; 4</code> notas com <code>minFret &gt;= 2</code> para as 4 cordas agudas <code>stringIdx &lt;= 3</code> se restarem <code>&gt;= 3</code> notas) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:7160-7191</code>).</li>
+<li><strong>RN-06:</strong> Acordes com baixo explícito (<code>bassPc !== null &amp;&amp; bassPc !== rootPc</code>) substituem todas as notas das cordas iguais ou mais graves pela posição mais próxima do baixo nas cordas 6 ou 5 dentro de <code>dist &lt;= 4</code> (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:7194-7208</code>).</li>
+<li><strong>RN-07:</strong> No modo <code>shapeFilter === &quot;auto&quot;</code>, o shape CAGED escolhido minimiza <code>|avgFret - targetCenterFret| + (span &gt; 4 ? 8 : 0) + (hasOpen ? -0.6 : 0)</code>, iniciando em <code>targetCenterFret = 2.5</code> e acompanhando <code>best.avgFret</code> ao longo da música (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:7262-7281</code>).</li>
+<li><strong>RN-08:</strong> Os marcadores <code>X</code> de cordas abafadas em <code>buildCfVerticalSvg()</code> são sempre exibidos para cordas não tocadas, de forma independente do botão de mudo de áudio (<code>cfState.muteEnabled</code>) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:7341</code>).</li>
+</ul>
+<h3>Requisitos Funcionais</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">ID</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Prioridade</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Critério de Aceite</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-01</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Parsear cifras coladas/digitadas separando acordes de letras PT-BR e exibindo feedback imediato</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>#cfParseFeedback</code> mostra contagem + prévia dos acordes (verde) ou aviso orientativo (âmbar) quando nenhum acorde for encontrado (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-02</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Suportar exemplos rápidos (<code>worship</code>, <code>mpb</code>, <code>rock</code>), limpeza e deduplicação (<code>Sem Repetição</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>uniqueOnly = true</code> preserva ordem da primeira ocorrência de cada <code>symbol</code> único (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-03</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Selecionar estilo musical (5 estilos) e filtro de shape CAGED (<code>auto</code>, <code>C</code>, <code>A</code>, <code>G</code>, <code>E</code>, <code>D</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Altera voicings resolvidos, cards, diagramas e tablatura mantendo consistência harmônica (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-04</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Renderizar visão detalhada (diagrama vertical + braço horizontal) ou grade com todos os acordes lado a lado</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Suporta cordas soltas acima do nut (<code>O</code>/círculo branco), destaque de nota do topo e hover detalhado (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-05</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Gerar tablatura ASCII completa da cifra com indicação do shape CAGED por acorde</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>#cfTabHeaderLine</code> lista <code>Acorde[Shape]</code> e <code>#cfTabPre</code> alinha todas as notas por compasso (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-06</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Reproduzir acorde selecionado ou toda a cifra no BPM configurado com destaque sincronizado</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>playCfVoicing()</code> ilumina simultaneamente <code>.note-group</code> no diagrama vertical e no braço horizontal (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-07</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Tratar erros inesperados na montagem sem travar a interface</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>try/catch</code> em <code>refreshCifraTab()</code> exibe mensagem de erro em vermelho em <code>#cfParseFeedback</code> e registra em <code>console.error</code> (🟢)</td></tr>
+</table></div>
+<h3>Requisitos Não Funcionais</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Tipo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito inferido</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Evidência no código</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Confiança</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Confiabilidade / Resiliência</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Fronteira <code>try/catch</code> isolando falhas de parsing/renderização em feedback visível ao usuário</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:7776-7823</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Precisão de Parsing</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Limitar comprimento de token candidato a <code>&lt;= 15</code> caracteres em <code>lineLooksLikeChordLine</code> e usar regex ancorada <code>STRICT_CHORD_RE</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:7022, 7108</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div>
+<blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Inferido diretamente do código.</blockquote>
+<h3>Critérios de Aceitação</h3>
+<pre style="padding:12px;border-radius:8px;overflow-x:auto;background:rgba(15,23,42,0.08);font-size:13px;"><code>
+Dado que o usuário cola a cifra exemplo Worship contendo acordes e versos em português (&quot;Lugar de segurança... Eu quero estar contigo e te adorar&quot;)
+Quando clica em &quot;Montar Cifra&quot; (applyCifraInput)
+Então o parser extrai exatamente os 8 acordes [&quot;G&quot;, &quot;D/F#&quot;, &quot;Em7&quot;, &quot;C&quot;, &quot;G&quot;, &quot;D/F#&quot;, &quot;Em7&quot;, &quot;C&quot;], ignora a palavra &quot;e&quot; na letra e exibe feedback verde
+
+Dado que o usuário ativa &quot;Sem Repetição: ON&quot; sobre a mesma cifra Worship
+Quando toggleCfUnique() executa
+Então a lista filtrada contém exatamente 4 acordes únicos [&quot;G&quot;, &quot;D/F#&quot;, &quot;Em7&quot;, &quot;C&quot;] na ordem de aparição
+
+Dado que o acorde &quot;D/F#&quot; é montado em qualquer shape CAGED
+Quando buildAccurateChordVoicing() processa bassPc = F# (6) diferente de rootPc = D (2)
+Então o baixo F# é posicionado na corda 6 ou 5 mais próxima (dist &lt;= 4) e notas mais graves que ela são removidas
+
+Dado que o usuário limpa o campo de cifra ou digita apenas texto comum sem acordes
+Quando applyCifraInput() executa
+Então parsedChords fica vazio, #cfParseFeedback exibe aviso âmbar e #cfVerticalSvg é limpo sem lançar erro
+</code></pre>
+<h3>Prioridade (MoSCoW)</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">MoSCoW</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Justificativa</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Parser PT-BR (<code>parseCifraText</code>, <code>PT_STOPWORDS</code>, <code>STRICT_CHORD_RE</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Porta de entrada de todo o módulo (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">60 templates <code>CAGED_TEMPLATES</code> + <code>buildAccurateChordVoicing</code> + slash bass</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Núcleo de precisão musical da Aba 4 (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Voice-leading automático (<code>resolveAllCifraVoicings</code>) e renderização vertical/braço/tab</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Entrega o valor central de &quot;Cifra → CAGED&quot; (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Modo grade, deduplicação (<code>uniqueOnly</code>) e amostras prontas</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Melhoram produtividade e exploração (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Estilo <code>bass_slash</code> focado em barras explícitas (<code>/X</code>) e tônica no baixo</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Could</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Comportamento atual confirmado pelo usuário (<code>questions.md#pergunta-3</code>), sem inversões automáticas fora das barras explícitas (🟢)</td></tr>
+</table></div>
+<blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Prioridade inferida por frequência de chamada e posição na cadeia de dependências.</blockquote>
+<h3>Rastreabilidade de Código</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Arquivo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Funções / Constantes</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cobertura</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:6854-7022</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>CIFRA_SAMPLES</code>, <code>CIFRA_STYLES</code>, <code>CHORD_QUALITY_INTERVALS</code>, <code>CAGED_TEMPLATES</code>, <code>CAGED_SHAPE_ORDER</code>, <code>cfState</code>, <code>PT_STOPWORDS</code>, <code>STRICT_CHORD_RE</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:7024-7145</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>parseNoteToken</code>, <code>detectChordQuality</code>, <code>cleanRawChordToken</code>, <code>isLikelyChordToken</code>, <code>lineLooksLikeChordLine</code>, <code>parseCifraText</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:7147-7282</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>findFretNear</code>, <code>getEffectiveStyleQuality</code>, <code>buildAccurateChordVoicing</code>, <code>resolveAllCifraVoicings</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:7284-7824</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>buildCfVerticalSvg</code>, <code>applyCifraInput</code>, <code>playCfVoicing</code>, <code>playCfAllChords</code>, <code>renderCfDetail</code>, <code>renderCfGrid</code>, <code>renderCfCardsAndTab</code>, <code>refreshCifraTab</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div></div>
+        </details>
+        <details style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Design Técnico e Estado Interno (design.md)</summary>
+            <div data-section="design" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Especificação técnica da unit <code>montador-cifra</code> — Aba 4 (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Interface</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Símbolo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Assinatura</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Retorno</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Observação</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>parseNoteToken</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(tok: string)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">`number \</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">null<code> (</code>0..11`)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Converte nota + acidente (<code>#</code>/<code>b</code>) em pitch class (<code>L7024</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>detectChordQuality</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(suffix: string)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>ChordQuality</code> (12 valores)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Classifica sufixo por cascata de regex (<code>L7035</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>lineLooksLikeChordLine</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(line: string)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>boolean</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Heurística de linha de cifra (`\</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code> ou </code>chordMatches &gt; nonChordWords<code>, </code>L7090`)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>isLikelyChordToken</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(tok: string, isChordLine: boolean)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">`ParsedChord \</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">null`</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Filtra <code>PT_STOPWORDS</code>, aplica <code>STRICT_CHORD_RE</code> e extrai <code>rootPc</code>/<code>bassPc</code>/<code>quality</code> (<code>L7061</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>parseCifraText</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(text: string)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>ParsedChord[]</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Pipeline completo de parsing + deduplicação opcional <code>uniqueOnly</code> (<code>L7117</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>findFretNear</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(stringIdx: number, targetPc: number, nearFret: number)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>number</code> (<code>0..17</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Localiza casa mais próxima de <code>nearFret</code> contendo <code>targetPc</code> (<code>L7147</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getEffectiveStyleQuality</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(quality: ChordQuality, styleKey: string)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>ChordQuality</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Adapta qualidade conforme estilo musical (<code>L7160</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>buildAccurateChordVoicing</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(chordObj, shapeName, styleKey, chordIdx?)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>ResolvedCifraVoicing</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Aplica template CAGED, recorte worship, slash bass, deduplicação por corda e metadados (<code>L7168</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>resolveAllCifraVoicings</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>ResolvedCifraVoicing[]</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Resolve todos os acordes por shape fixo ou voice-leading <code>auto</code> (<code>L7262</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>buildCfVerticalSvg</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(svgEl, vData, isMini?)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Diagrama vertical com cordas soltas acima do nut e <code>X</code> sempre ativos (<code>L7284</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>playCfVoicing</code> / <code>playCfAllChords</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(vData, delayOffsetSec?, svgSelector?)</code> / <code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Reproduz arpejo sincronizado com diagrama vertical + braço horizontal (<code>L7558</code>, <code>L7590</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>refreshCifraTab</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Pipeline protegido por <code>try/catch</code> atualizando cards, tab, detalhe ou grade (<code>L7775</code>)</td></tr>
+</table></div>
+<h3>Fluxo Principal</h3>
+<p>1. <code>applyCifraInput()</code> (<code>L7439</code>) lê <code>#cfInput</code>, chama <code>parseCifraText()</code>, ajusta <code>cfState.selectedIdx</code>, atualiza <code>#cfParseFeedback</code> e invoca <code>refreshCifraTab()</code>. (🟢 CONFIRMADO)</p>
+<p>2. <code>parseCifraText()</code> (<code>L7117</code>) percorre linha por linha: remove <code>[...]</code>, pula linhas <code>Tom:</code>/<code>Capo:</code>, avalia <code>lineLooksLikeChordLine()</code>, divide por espaços/<code>|</code>/<code>–</code>/<code>—</code> e valida cada token com <code>isLikelyChordToken()</code>. (🟢 CONFIRMADO)</p>
+<p>3. <code>resolveAllCifraVoicings()</code> (<code>L7262</code>) gera os voicings: no modo <code>&quot;auto&quot;</code>, constrói os 5 candidatos (<code>C, A, G, E, D</code>), ordena por <code>|avgFret - targetCenterFret| + (span &gt; 4 ? 8 : 0) + (hasOpen ? -0.6 : 0)</code> e atualiza <code>targetCenterFret = best.avgFret</code>. (🟢 CONFIRMADO)</p>
+<p>4. <code>refreshCifraTab()</code> renderiza cards e tablatura (<code>renderCfCardsAndTab</code>) e exibe <code>renderCfDetail()</code> (vertical + braço horizontal <code>#cfFretboardSvg</code>) ou <code>renderCfGrid()</code>. (🟢 CONFIRMADO)</p>
+<h3>Fluxos Alternativos</h3>
+<ul>
+<li><strong>Acorde com barra (<code>bassPc !== rootPc</code>):</strong> <code>buildAccurateChordVoicing</code> (<code>L7194</code>) avalia cordas <code>5</code> (E grave) e <code>4</code> (A) via <code>findFretNear</code>, escolhe menor distância (desempate pela corda mais grave <code>b.stringIdx - a.stringIdx</code>) e substitui notas de cordas <code>&gt;= chosenBass.stringIdx</code> se <code>dist &lt;= 4</code>. (🟢 CONFIRMADO)</li>
+<li><strong>Recorte agudo Worship:</strong> quando <code>styleKey === &quot;worship&quot;</code>, <code>pts.length &gt; 4</code> e <code>minFret &gt;= 2</code>, filtra para <code>stringIdx &lt;= 3</code>, revertendo se restarem <code>&lt; 3</code> notas (<code>L7186-L7191</code>). (🟢 CONFIRMADO)</li>
+<li><strong>Cordas soltas (<code>fret === 0</code>):</strong> em <code>buildCfVerticalSvg</code> (<code>L7376-L7419</code>), notas com <code>fret === 0</code> são desenhadas acima da linha do nut (<code>cy = topPad - (isMini ? 17 : 21)</code>) com preenchimento branco, borda colorida e rótulo <code>&quot;O&quot;</code> no modo dedo. (🟢 CONFIRMADO)</li>
+<li><strong>Erro em tempo de execução:</strong> <code>catch (err)</code> em <code>refreshCifraTab()</code> (<code>L7816</code>) mostra <code>Erro ao montar cifra: ${err.message}</code> em <code>#cfParseFeedback</code> e chama <code>console.error(err)</code>. (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Dependências</h3>
+<ul>
+<li><strong><code>core-audio-theme</code></strong> — <code>NOTES</code>, <code>NOTE_NAMES_PT</code>, <code>STRINGS</code>, <code>playMidiNote</code>, <code>stopAudio</code>, <code>playbackTimers</code>, <code>buildFretboardBase</code>, <code>formatTabLine</code>. (🟢 CONFIRMADO)</li>
+<li><strong><code>worship-studio</code></strong> — usa <code>WORSHIP_INTERVAL_NAMES</code> como fallback de rótulo de intervalo em <code>buildAccurateChordVoicing</code> (<code>L7228</code>). (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Decisões de Design Identificadas</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Decisão</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Evidência no código</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Confiança</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Base de 60 templates estáticos verificados (5 shapes × 12 qualidades) em vez de busca combinatória livre</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:6903-6990</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Filtro léxico PT-BR dedicado (<code>PT_STOPWORDS</code>) com exceção contextual para <code>A</code> e <code>E</code> em linhas de cifra</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:7007-7020, 7066-7070</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Bônus de <code>-0.6</code> no custo de voice-leading para voicings com cordas soltas na região inicial (<code>targetCenterFret = 2.5</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:7263, 7273</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Fronteira <code>try/catch</code> na renderização da Aba 4 (única aba com entrada textual arbitrária do usuário)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:7776-7823</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div>
+<h3>Estado Interno</h3>
+<p>Objeto global <code>cfState</code> (<code>L6994</code>) em memória:</p>
+<ul>
+<li><code>rawText</code> (<code>string</code>), <code>parsedChords</code> (<code>ParsedChord[]</code>), <code>uniqueOnly</code> (<code>boolean</code>), <code>selectedIdx</code> (<code>number</code>), <code>style</code> (<code>&quot;worship&quot;|&quot;caged_classic&quot;|&quot;neosoul&quot;|&quot;rock&quot;|&quot;bass_slash&quot;</code>), <code>shapeFilter</code> (<code>&quot;auto&quot;|&quot;C&quot;|&quot;A&quot;|&quot;G&quot;|&quot;E&quot;|&quot;D&quot;</code>), <code>viewMode</code> (<code>&quot;single&quot;|&quot;grid&quot;</code>), <code>dotLabel</code> (<code>&quot;degree&quot;|&quot;finger&quot;|&quot;note&quot;</code>), <code>muteEnabled</code> (<code>boolean</code>), <code>bpm</code> (<code>78</code>). (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Observabilidade</h3>
+<ul>
+<li>Feedback de usuário em <code>#cfParseFeedback</code> (verde = sucesso, âmbar = vazio, vermelho = erro). (🟢 CONFIRMADO)</li>
+<li>Único log de console do projeto: <code>console.error(err)</code> em <code>refreshCifraTab()</code> (<code>L7822</code>). (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Riscos e Lacunas</h3>
+<ul>
+<li>🟢 <strong>Decisão confirmada (<code>questions.md#pergunta-3</code>, reclassificado 🟡→🟢):</strong> o estilo <code>bass_slash</code> mantém o foco atual (respeitar barras explícitas <code>/X</code> e tônica no baixo, sem gerar inversões automáticas quando não há barra).</li>
+<li>🟢 <strong>Bug visual confirmado (<code>v30</code>, reclassificado 🔴→🟢 na revisão):</strong> em <code>buildCfVerticalSvg</code> (<code>L7295</code>, <code>L7379</code>, <code>L7394</code>), <code>topPad = 34</code> (normal) / <code>28</code> (mini) combinado com <code>cy = topPad - 21</code> (<code>13</code>) / <code>topPad - 17</code> (<code>11</code>) e raio do anel de nota do topo (<code>15.5</code> / <code>13</code>) faz o topo do anel atingir <code>y = -2.5</code> / <code>y = -2.0</code>, cortando ligeiramente o topo do viewBox (ajuste já existia em <code>v29</code> com <code>topPad = 42 / 34</code>).</li>
+</ul></div>
+        </details>
+        <details style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Tarefas de Implementação e Testes (tasks.md)</summary>
+            <div data-section="tasks" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Roteiro de tarefas executáveis para reimplementação da unit <code>montador-cifra</code> (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Pré-requisitos</h3>
+<ul>
+<li>[ ] Unit <code>core-audio-theme</code> implementada</li>
+<li>[ ] Mapa de nomes de intervalos (<code>WORSHIP_INTERVAL_NAMES</code> ou equivalente compartilhado) disponível</li>
+<li>[ ] Containers <code>#viewCifra</code>, <code>#cfInput</code>, <code>#cfParseFeedback</code>, <code>#cfVerticalSvg</code>, <code>#cfFretboardSvg</code>, <code>#cfAllGrid</code>, <code>#cfChordsCards</code> e <code>#cfTabPre</code> presentes no DOM</li>
+</ul>
+<h3>Tarefas</h3>
+<ul>
+<li>[ ] <strong>T-01</strong>, Modelar constantes <code>CIFRA_SAMPLES</code>, <code>CIFRA_STYLES</code>, <code>CHORD_QUALITY_INTERVALS</code>, os 60 templates <code>CAGED_TEMPLATES</code>, <code>PT_STOPWORDS</code>, <code>STRICT_CHORD_RE</code> e estado <code>cfState</code></li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:6854-7022</code></li>
+<li>Critério de pronto: Todos os 5 shapes × 12 qualidades (<code>60</code> templates) com abertura <code>&lt;= 4</code> casas e conjunto completo de stopwords</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-02</strong>, Implementar parser heurístico de cifras PT-BR (<code>parseNoteToken</code>, <code>detectChordQuality</code>, <code>cleanRawChordToken</code>, <code>lineLooksLikeChordLine</code>, <code>isLikelyChordToken</code>, <code>parseCifraText</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:7024-7145</code></li>
+<li>Critério de pronto: Extrai cifras misturadas com letras em português sem falsos positivos em <code>a</code>/<code>e</code>, suporta <code>|</code> e <code>uniqueOnly</code></li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-03</strong>, Implementar motor de voicings CAGED, adaptação por estilo, slash-bass e voice-leading (<code>findFretNear</code>, <code>getEffectiveStyleQuality</code>, <code>buildAccurateChordVoicing</code>, <code>resolveAllCifraVoicings</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:7147-7282</code></li>
+<li>Critério de pronto: Resolve shapes fixos ou <code>auto</code> por menor salto, aplica recorte agudo worship e injeta slash bass nas cordas 5/6</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-04</strong>, Implementar renderizadores SVG e visão detalhada/grade (<code>buildCfVerticalSvg</code>, <code>renderCfDetail</code>, <code>renderCfGrid</code>, <code>renderCfCardsAndTab</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:7284-7437, 7617-7773</code></li>
+<li>Critério de pronto: Renderiza cordas soltas acima do nut, <code>X</code> sempre visíveis, destaque de nota do topo, braço horizontal e tablatura com <code>[Shape]</code></li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-05</strong>, Implementar players e orquestração protegida por <code>try/catch</code> (<code>applyCifraInput</code>, <code>playCfVoicing</code>, <code>playCfAllChords</code>, setters e <code>refreshCifraTab</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:7439-7615, 7775-7824</code></li>
+<li>Critério de pronto: Reprodução ilumina diagrama vertical e braço horizontal em sincronia e erros exibem feedback amigável</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<h3>Tarefas de Teste</h3>
+<ul>
+<li>[ ] <strong>TT-01</strong>, Testar <code>parseCifraText()</code> com cifra + letra PT-BR (validando rejeição de <code>&quot;a&quot;</code>, <code>&quot;e&quot;</code>, <code>&quot;Deus&quot;</code>, <code>&quot;sol&quot;</code> na letra e aceitação de <code>&quot;A&quot;</code>, <code>&quot;E&quot;</code>, <code>&quot;G&quot;</code>, <code>&quot;D/F#&quot;</code> na linha de cifra)</li>
+<li>[ ] <strong>TT-02</strong>, Testar <code>detectChordQuality()</code> nas 12 qualidades (<code>E5</code>, <code>Bm7(b5)</code>, <code>C°</code>, <code>Dsus4</code>, <code>Asus2</code>, <code>Cmaj7</code>, <code>Gadd9</code>, <code>Dm9</code>, <code>Em7</code>, <code>Am</code>, <code>G7</code>, <code>C</code>)</li>
+<li>[ ] <strong>TT-03</strong>, Testar <code>buildAccurateChordVoicing()</code> para slash chords (<code>D/F#</code>, <code>G/B</code>, <code>A/C#</code>) garantindo que o baixo na corda mais grave corresponde exatamente a <code>bassPc</code></li>
+<li>[ ] <strong>TT-04</strong>, Testar <code>resolveAllCifraVoicings()</code> em modo <code>auto</code> vs shape fixo (<code>C</code>, <code>A</code>, <code>G</code>, <code>E</code>, <code>D</code>) e entrada vazia/inválida</li>
+</ul>
+<h3>Ordem Sugerida</h3>
+<p>1. <strong>T-01</strong> → <strong>T-02</strong> → <strong>T-03</strong> (parser e motor CAGED puros, 100% testáveis em Node/unit tests)</p>
+<p>2. <strong>T-04</strong> (renderizadores SVG e tablatura)</p>
+<p>3. <strong>T-05</strong> (interação de UI, players e fronteira de erro)</p>
+<h3>Lacunas Pendentes (🔴)</h3>
+<p>Nenhuma lacuna pendente. <em>(Decisão validada em <code>questions.md#pergunta-3</code> 🟢: manter o estilo <code>bass_slash</code> respeitando barras explícitas e tônica no baixo, sem gerar inversões automáticas fora de barras explícitas. Além disso, o corte de 2–2,5 px no topo do anel de corda solta em <code>buildCfVerticalSvg</code> foi confirmado matematicamente 🟢 a partir de <code>L7295</code>/<code>L7379</code>/<code>L7394</code> e deve adotar <code>topPad = 42 / 34</code> como na <code>v29</code>.)</em></p></div>
+        </details>
+    </section>
+</article>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="feature-montador-cifra">
+        <h3>Features do Estúdio</h3><ul><li><a href="core-audio-theme.html">Core: Áudio, Tema e Base SVG</a></li><li><a href="matrizes-caged-triades.html">Aba 2: Matrizes CAGED e Tríades</a></li><li><a href="montador-cifra.html" aria-current="page" style="font-weight:700;">Aba 4: Montador de Cifra CAGED</a></li><li><a href="pentatonica.html">Aba 1: Pentatônica e Células Geométricas</a></li><li><a href="worship-studio.html">Aba 3: Worship Studio e Ambient Pad</a></li></ul>
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-12-10T02:52:17.630713+00:00">2026-12-10</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../../_reversa_sdd/montador-cifra/requirements.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/sidebar.js"></script>
+    
+</body>
+</html>

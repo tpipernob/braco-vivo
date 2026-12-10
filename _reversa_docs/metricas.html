@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métricas do Código | Pentatonica</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="metricas">
+    <meta name="reversa-source-md" content="../_reversa_sdd/code-analysis.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-analyst">
+    <meta name="reversa-generated-at" content="2026-12-10T02:51:23.768576+00:00">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/vendor/highcharts.js"></script>
+    <script src="assets/vendor/highcharts-accessibility.js"></script>
+    <script src="assets/vendor/highcharts-exporting.js"></script>
+    <script src="assets/vendor/highcharts-treemap.js"></script>
+    <script src="assets/vendor/highcharts-sankey.js"></script>
+</head>
+<body data-style="sober" data-page="metricas">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg class="seal-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="28" height="28" role="img" aria-label="Selo generativo Pentatonica">
+<rect width="800" height="800" rx="160" fill="#1e293b"/>
+<circle cx="400" cy="400" r="330" fill="none" stroke="#0f766e" stroke-width="16" opacity="0.55"/>
+<circle cx="400" cy="400" r="130" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.28" transform="rotate(301.5 400 400)"/>
+<circle cx="400" cy="400" r="230" fill="none" stroke="#f1f5f9" stroke-width="18" stroke-dasharray="none" opacity="0.36" transform="rotate(197.8 400 400)"/>
+<circle cx="400" cy="400" r="320" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.44" transform="rotate(331.3 400 400)"/>
+<polygon points="407.6,255.2 540.1,362.4 479.0,521.6 308.8,512.7 264.6,348.1" fill="#0f766e" fill-opacity="0.32" stroke="#f1f5f9" stroke-width="20" stroke-linejoin="round"/>
+<circle cx="328.8" cy="712.0" r="22.0" fill="#c2785c" opacity="0.95"/>
+<circle cx="113.1" cy="541.7" r="22.0" fill="#f1f5f9" opacity="0.75"/>
+<circle cx="418.7" cy="629.2" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="707.2" cy="310.4" r="22.0" fill="#f1f5f9" opacity="0.95"/>
+<circle cx="626.2" cy="358.5" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="618.2" cy="634.1" r="22.0" fill="#c2785c" opacity="0.75"/>
+<circle cx="653.4" cy="595.4" r="22.0" fill="#38bdf8" opacity="0.95"/>
+<circle cx="400" cy="400" r="44" fill="#c2785c"/>
+<circle cx="400" cy="400" r="18" fill="#f1f5f9"/>
+</svg></span>
+            <span class="project-name">Pentatonica</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="index.html" data-page-id="index">Visão geral</a>
+            <a href="arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a>
+            <a href="modulos.html" data-page-id="modulos">Módulos</a>
+            <a href="topologia.html" data-page-id="topologia">Topologia</a>
+            <a href="metricas.html" data-page-id="metricas">Métricas</a>
+            <a href="glossario.html" data-page-id="glossario">Glossário</a>
+            <a href="deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Métricas do Código</h1>
+            <section class="reversa-doc-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px;">
+    <div style="border:1px solid var(--border,#d0d7de);border-radius:8px;padding:12px;"><strong>7058</strong><br><small>LOC úteis (v30)</small></div>
+    <div style="border:1px solid var(--border,#d0d7de);border-radius:8px;padding:12px;"><strong>18</strong><br><small>Blocos lógicos</small></div>
+    <div style="border:1px solid var(--border,#d0d7de);border-radius:8px;padding:12px;"><strong>55</strong><br><small>Dependências estáticas</small></div>
+    <div style="border:1px solid var(--border,#d0d7de);border-radius:8px;padding:12px;"><strong>99%</strong><br><small>Confiança das specs</small></div>
+</section>
+
+<section class="reversa-doc-dashboard" data-layout="grid-2x2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px;">
+    <article class="reversa-doc-chart" style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+        <h2>LOC por módulo / pasta lógica</h2>
+        <div id="chart-treemap" style="height:340px;"></div>
+    </article>
+    <article class="reversa-doc-chart" style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+        <h2>Top complexidade ciclomática</h2>
+        <div id="chart-complexity" style="height:340px;"></div>
+    </article>
+    <article class="reversa-doc-chart" style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+        <h2>Distribuição de tamanho (LOC)</h2>
+        <div id="chart-histogram" style="height:320px;"></div>
+    </article>
+    <article class="reversa-doc-chart" style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+        <h2>Fluxo de dependências entre blocos</h2>
+        <div id="chart-sankey" style="height:320px;"></div>
+    </article>
+    <article class="reversa-doc-chart" style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;grid-column:1 / -1;">
+        <h2>Distribuição por linguagem (embutida no HTML)</h2>
+        <div id="chart-lang" style="height:260px;"></div>
+    </article>
+</section>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="metricas">
+        <h3>Resumo Quantitativo</h3><p>5 gráficos Highcharts alimentados por <code>window.RV_DATA.metrics</code> sem chamadas de rede.</p>
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-12-10T02:51:23.768576+00:00">2026-12-10</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../_reversa_sdd/code-analysis.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+    <script>
+(function () {
+    "use strict";
+    if (typeof Highcharts === "undefined") return;
+    const metrics = (window.RV_DATA && window.RV_DATA.metrics) ? window.RV_DATA.metrics : null;
+    if (!metrics) return;
+
+    const palette = ["#2563eb", "#0d9488", "#d97706", "#7c3aed", "#0284c7", "#475569", "#64748b"];
+
+    Highcharts.chart("chart-treemap", {
+        chart: { type: "treemap", backgroundColor: "transparent" },
+        title: { text: null },
+        credits: { enabled: false },
+        series: [{
+            type: "treemap",
+            layoutAlgorithm: "squarified",
+            data: metrics.treemap_loc_by_folder.map(function (item, idx) {
+                return { name: item.folder, value: item.loc, color: palette[idx % palette.length], modules: item.modules };
+            }),
+            dataLabels: { enabled: true, format: "{point.name}<br>{point.value} LOC" }
+        }],
+        tooltip: { pointFormat: "<b>{point.name}</b>: {point.value} LOC ({point.modules} blocos)" }
+    });
+
+    Highcharts.chart("chart-complexity", {
+        chart: { type: "bar", backgroundColor: "transparent" },
+        title: { text: null },
+        credits: { enabled: false },
+        xAxis: { categories: metrics.top_complexity.slice(0, 12).map(function (c) { return c.name; }) },
+        yAxis: { title: { text: "Complexidade estimada" } },
+        legend: { enabled: false },
+        series: [{
+            name: "Complexidade",
+            color: "#d97706",
+            data: metrics.top_complexity.slice(0, 12).map(function (c) { return c.complexity; })
+        }]
+    });
+
+    const binLabels = [];
+    for (let i = 0; i < metrics.loc_histogram.bins.length - 1; i++) {
+        binLabels.push(metrics.loc_histogram.bins[i] + "-" + metrics.loc_histogram.bins[i + 1]);
+    }
+    Highcharts.chart("chart-histogram", {
+        chart: { type: "column", backgroundColor: "transparent" },
+        title: { text: null },
+        credits: { enabled: false },
+        xAxis: { categories: binLabels, title: { text: "Faixa de LOC" } },
+        yAxis: { title: { text: "Blocos" }, allowDecimals: false },
+        legend: { enabled: false },
+        series: [{ name: "Blocos", color: "#0d9488", data: metrics.loc_histogram.counts }]
+    });
+
+    Highcharts.chart("chart-sankey", {
+        chart: { backgroundColor: "transparent" },
+        title: { text: null },
+        credits: { enabled: false },
+        series: [{
+            type: "sankey",
+            name: "Dependências",
+            keys: ["from", "to", "weight"],
+            data: metrics.dependency_sankey.links.map(function (l) { return [l.source, l.target, l.value]; })
+        }]
+    });
+
+    Highcharts.chart("chart-lang", {
+        chart: { type: "bar", backgroundColor: "transparent" },
+        title: { text: null },
+        credits: { enabled: false },
+        xAxis: { categories: metrics.language_distribution.map(function (l) { return l.language.toUpperCase(); }) },
+        yAxis: { title: { text: "LOC" } },
+        legend: { enabled: false },
+        series: [{
+            name: "LOC",
+            colorByPoint: true,
+            colors: ["#2563eb", "#7c3aed", "#0d9488"],
+            data: metrics.language_distribution.map(function (l) { return l.loc; })
+        }]
+    });
+})();
+</script>
+</body>
+</html>

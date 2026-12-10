@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aba 3: Worship Studio e Ambient Pad | Pentatonica</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="feature">
+    <meta name="reversa-source-md" content="../../_reversa_sdd/worship-studio/requirements.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+    <meta name="reversa-generated-at" content="2026-12-10T02:52:17.630713+00:00">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+</head>
+<body data-style="sober" data-page="feature-worship-studio">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="../index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg class="seal-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="28" height="28" role="img" aria-label="Selo generativo Pentatonica">
+<rect width="800" height="800" rx="160" fill="#1e293b"/>
+<circle cx="400" cy="400" r="330" fill="none" stroke="#0f766e" stroke-width="16" opacity="0.55"/>
+<circle cx="400" cy="400" r="130" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.28" transform="rotate(301.5 400 400)"/>
+<circle cx="400" cy="400" r="230" fill="none" stroke="#f1f5f9" stroke-width="18" stroke-dasharray="none" opacity="0.36" transform="rotate(197.8 400 400)"/>
+<circle cx="400" cy="400" r="320" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.44" transform="rotate(331.3 400 400)"/>
+<polygon points="407.6,255.2 540.1,362.4 479.0,521.6 308.8,512.7 264.6,348.1" fill="#0f766e" fill-opacity="0.32" stroke="#f1f5f9" stroke-width="20" stroke-linejoin="round"/>
+<circle cx="328.8" cy="712.0" r="22.0" fill="#c2785c" opacity="0.95"/>
+<circle cx="113.1" cy="541.7" r="22.0" fill="#f1f5f9" opacity="0.75"/>
+<circle cx="418.7" cy="629.2" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="707.2" cy="310.4" r="22.0" fill="#f1f5f9" opacity="0.95"/>
+<circle cx="626.2" cy="358.5" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="618.2" cy="634.1" r="22.0" fill="#c2785c" opacity="0.75"/>
+<circle cx="653.4" cy="595.4" r="22.0" fill="#38bdf8" opacity="0.95"/>
+<circle cx="400" cy="400" r="44" fill="#c2785c"/>
+<circle cx="400" cy="400" r="18" fill="#f1f5f9"/>
+</svg></span>
+            <span class="project-name">Pentatonica</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="../index.html" data-page-id="index">Visão geral</a>
+            <a href="../arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a>
+            <a href="../modulos.html" data-page-id="modulos">Módulos</a>
+            <a href="../topologia.html" data-page-id="topologia">Topologia</a>
+            <a href="../metricas.html" data-page-id="metricas">Métricas</a>
+            <a href="../glossario.html" data-page-id="glossario">Glossário</a>
+            <a href="../deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Aba 3: Worship Studio e Ambient Pad</h1>
+            <article class="reversa-doc-feature">
+    <section class="reversa-doc-feature-tldr" style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:16px;margin-bottom:18px;background:rgba(37,99,235,0.04);">
+        <h2 style="margin-top:0;">TL;DR</h2>
+        <p style="margin-bottom:0;">Estúdio dedicado à guitarra Worship moderna, oferecendo 5 categorias de voicings (4 estilos livres + 5 caixas CAGED Worship), detecção automática de dedos pivô compartilhados entre os 7 graus do campo harmônico, comparador visual e sonoro de transições A→B, sintetizador de Ambient Pad contínuo e sequenciador de progressões Worship (🟢 CONFIRMADO).</p>
+    </section>
+
+    <section class="reversa-doc-feature-accordion" style="display:flex;flex-direction:column;gap:12px;">
+        <details open style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Requisitos e Critérios de Aceitação (requirements.md)</summary>
+            <div data-section="requirements" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Especificação de requisitos da unit <code>worship-studio</code> — Aba 3 (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Visão Geral</h3>
+<p>Estúdio dedicado à guitarra Worship moderna, oferecendo 5 categorias de voicings (4 estilos livres + 5 caixas CAGED Worship), detecção automática de dedos pivô compartilhados entre os 7 graus do campo harmônico, comparador visual e sonoro de transições A→B, sintetizador de Ambient Pad contínuo e sequenciador de progressões Worship (🟢 CONFIRMADO).</p>
+<h3>Responsabilidades</h3>
+<ul>
+<li>Disponibilizar 5 categorias de voicings em 12 tons (Maior/Menor): <code>upper</code> (Agudos Sem Baixo), <code>open</code> (Cordas Soltas &amp; Pedal Notes), <code>spread</code> (Spread &amp; Quartal), <code>slash</code> (Inversões &amp; Passagens <code>I/3ª</code>, <code>V/3ª</code>) e <code>caged</code> (5 Caixas CAGED Worship) (🟢 CONFIRMADO).</li>
+<li>Detectar automaticamente todos os <strong>dedos pivô</strong> (notas na mesma corda e casa compartilhadas com qualquer outro grau do tom) e destacar a nota melódica do topo (<code>isTopNote</code>) (🟢 CONFIRMADO).</li>
+<li>Fornecer 3 modos de visualização: <code>single</code> (diagrama vertical + braço horizontal com mapa fantasma diatônico de 7 notas), <code>compare</code> (comparação A→B destacando dedos fixos vs. móveis + audição da transição) e <code>grid</code> (7 acordes lado a lado) (🟢 CONFIRMADO).</li>
+<li>Sintetizar um <strong>Ambient Pad contínuo</strong> (tônica + quinta + oitava) via Web Audio API com acompanhamento dinâmico de troca de tom (🟢 CONFIRMADO).</li>
+<li>Montar, editar (FIFO até 8 acordes) e reproduzir progressões Worship com presets e tablatura ASCII (🟢 CONFIRMADO).</li>
+</ul>
+<h3>Regras de Negócio</h3>
+<ul>
+<li><strong>RN-01:</strong> Na categoria <code>caged</code>, a casa base (<code>getWsCagedBaseFret</code>) segue a mesma regra das matrizes fechadas (<code>0 → 12</code>) e exibe as notas inativas da caixa ao fundo em opacidade <code>0.35</code> (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:5911-5918, 6159-6191</code>).</li>
+<li><strong>RN-02:</strong> Nas 4 categorias livres (<code>WORSHIP_TEMPLATES</code>), <code>anchorFret</code> é deslocado em <code>+12</code> se <code>anchorFret + minRel &lt; 1</code> e em <code>-12</code> se <code>anchorFret + maxRel &gt; 15</code> (desde que caiba <code>&gt;= 1</code>) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:5990-5997</code>).</li>
+<li><strong>RN-03:</strong> Sufixos especiais formatam automaticamente acordes com barra: <code>&quot;V/3ª&quot;</code> → <code>V/terça</code>, <code>&quot;/3ª&quot;</code> → <code>acorde/3ª maior</code>, <code>&quot;/5ª&quot;</code> → <code>acorde/5ª justa</code> (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:6025-6035</code>).</li>
+<li><strong>RN-04:</strong> Dedos pivô são recalculados dinamicamente comparando o grau ativo contra todos os outros 6 graus da categoria/caixa atual na mesma <code>(stringIdx, fret)</code> (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:6048-6065</code>).</li>
+<li><strong>RN-05:</strong> No comparador A→B (<code>renderCompareView</code>), notas em <code>A ∩ B</code> recebem estado <code>&quot;stay&quot;</code> (verde + anel roxo) e notas exclusivas de A ou B recebem <code>&quot;move&quot;</code> (âmbar), listando textualmente o que fica, o que sai e o que entra (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:6348-6394</code>).</li>
+<li><strong>RN-06:</strong> O Ambient Pad (<code>startWorshipPad</code>) sintetiza <code>[48 + key, +7, +12]</code> em 6 osciladores (<code>sine</code> + <code>triangle</code> desafinado) com filtro <code>lowpass</code> em <code>520 Hz</code> e fade-in de <code>0.8s</code>; ao mudar a tonalidade com <code>padOn = true</code>, reinicia o pad no novo tom (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:5851-5899, 6770</code>).</li>
+<li><strong>RN-07 (anomalia conhecida):</strong> <code>wsState.muteEnabled</code> silencia áudio + Ambient Pad (<code>stopAllWorshipAudio</code>) e controla os <code>X</code> de cordas abafadas no SVG (<code>L6124</code>); adicionalmente, <code>stopWorshipPad</code> tem condição de corrida no <code>setTimeout(400ms)</code> ao trocar de tom com pad ativo (<code>L5835</code>) (🟢 CONFIRMADO).</li>
+</ul>
+<h3>Requisitos Funcionais</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">ID</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Prioridade</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Critério de Aceite</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-01</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Selecionar tom (12 notas), modo (Maior/Menor), categoria (<code>upper</code>/<code>open</code>/<code>spread</code>/<code>slash</code>/<code>caged</code>) e caixa CAGED (quando <code>caged</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Atualiza pills, grid de 7 graus, variantes, diagrama e sequenciador (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-02</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Detectar e exibir dedos pivô (toggle <code>showPivots</code>) e nota melódica do topo (<code>wsTopNoteBadge</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Notas compartilhadas recebem anel roxo + listagem em <code>#wsPivotInfo</code>; topo recebe anel verde (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-03</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alternar entre visualizações <code>single</code>, <code>compare</code> (A→B) e <code>grid</code> (7 acordes)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cada modo exibe apenas seu container e renderiza SVGs interativos correspondentes (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-04</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Comparar transição A→B (<code>setCompareA</code>, <code>setCompareB</code>, <code>swapCompareChords</code>) e reproduzir transição (<code>playWorshipTransition</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Exibe contagem de dedos parados, notas que ficam/saem/entram e toca A seguido de B (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-05</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Ligar/desligar Ambient Pad contínuo (<code>toggleWorshipPad</code>) sincronizado com a tonalidade</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Emite pad contínuo em tônica+5ª+oitava e desliga com fade-out suave (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-06</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Gerenciar e reproduzir progressões Worship (presets, FIFO até 8 acordes, tablatura ASCII, BPM)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cards exibem nota do topo e casas; <code>playWsSong()</code> reproduz em arpejo destacando cada passo (🟢)</td></tr>
+</table></div>
+<h3>Requisitos Não Funcionais</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Tipo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito inferido</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Evidência no código</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Confiança</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Qualidade Sonora</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Fade-in linear de <code>0.8s</code> e fade-out exponencial (<code>setTargetAtTime</code>, constante <code>0.15s</code>) no Ambient Pad para evitar cliques/estalos de áudio</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:5834, 5866</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div>
+<blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Inferido diretamente do código.</blockquote>
+<h3>Critérios de Aceitação</h3>
+<pre style="padding:12px;border-radius:8px;overflow-x:auto;background:rgba(15,23,42,0.08);font-size:13px;"><code>
+Dado que o usuário está na Aba 3 em Sol Maior (key = 7) na categoria &quot;caged&quot; (Caixa am_c)
+Quando seleciona o grau I e depois o grau IV
+Então notas compartilhadas na mesma corda e casa recebem anel roxo de Dedo Pivô e aparecem listadas em #wsPivotInfo
+
+Dado que o usuário abre o modo &quot;Comparar A → B&quot; com Acorde A = I e Acorde B = IV
+Quando clica em &quot;Inverter A ↔ B&quot; (swapCompareChords)
+Então compareDegA e compareDegB trocam de valor, os dois diagramas são re-renderizados com mapa stay/move e playWorshipTransition() toca o novo A seguido de B
+
+Dado que o usuário ativa o Ambient Pad (padOn = true) e depois aciona &quot;Mudo: ON&quot; (toggleWsMute)
+Quando toggleWsMute() executa
+Então stopAllWorshipAudio() cancela timers de arpejo e encerra o Ambient Pad imediatamente
+
+Dado que o Ambient Pad está ativo (padOn = true) e o usuário altera o tom via setWsKey()
+Quando startWorshipPad() chama stopWorshipPad() antes de criar novos osciladores
+Então [BUG LEGADO DOCUMENTADO] o setTimeout de 400ms em stopWorshipPad() pode interromper os novos osciladores caso a referência global não seja isolada em escopo local
+</code></pre>
+<h3>Prioridade (MoSCoW)</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">MoSCoW</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Justificativa</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">5 categorias de voicings + <code>WORSHIP_CAGED_MATRICES</code> + <code>buildVerticalWorshipSvg</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Núcleo funcional da Aba 3 (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Detecção automática de dedos pivô e nota melódica do topo</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Diferencial didático central do Worship Studio (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Comparador de transição A→B (<code>renderCompareView</code>, <code>playWorshipTransition</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Ferramenta importante para fluidez de troca de acordes (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Ambient Pad contínuo (<code>startWorshipPad</code>/<code>stopWorshipPad</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Acompanhamento atmosférico auxiliar ao estudo (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Sequenciador Worship e visão 7 acordes lado a lado</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Reaproveita fluxo de estudo prático com tablatura (🟢)</td></tr>
+</table></div>
+<blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Prioridade inferida por frequência de chamada e posição na cadeia de dependências.</blockquote>
+<h3>Rastreabilidade de Código</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Arquivo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Funções / Constantes</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cobertura</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:5505-5828</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>WORSHIP_CAGED_MATRICES</code>, <code>WORSHIP_INTERVAL_NAMES</code>, <code>WORSHIP_TEMPLATES</code>, <code>WORSHIP_PRESETS</code>, <code>wsState</code>, <code>worshipPadNodes</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:5830-5909</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>stopWorshipPad</code>, <code>startWorshipPad</code>, <code>toggleWorshipPad</code>, <code>stopAllWorshipAudio</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:5911-6268</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getWsCagedBaseFret</code>, <code>buildSingleWorshipChord</code>, <code>getWorshipChordData</code>, <code>buildVerticalWorshipSvg</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:6270-6844</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>renderWorshipControls</code>, <code>renderCompareView</code>, <code>playWorshipTransition</code>, <code>renderWorshipDisplay</code>, <code>playWorshipVoicing</code>, <code>renderWorshipSongSection</code>, <code>playWsSong</code>, <code>refreshWorshipTab</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div></div>
+        </details>
+        <details style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Design Técnico e Estado Interno (design.md)</summary>
+            <div data-section="design" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Especificação técnica da unit <code>worship-studio</code> — Aba 3 (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Interface</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Símbolo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Assinatura</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Retorno</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Observação</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>startWorshipPad</code> / <code>stopWorshipPad</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Controla síntese contínua de 6 osciladores com filtro <code>lowpass 520 Hz</code> (<code>L5830</code>, <code>L5851</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>toggleWorshipPad</code> / <code>stopAllWorshipAudio</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alterna pad ou silencia arpejos + pad simultaneamente (<code>L5901</code>, <code>L5906</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getWsCagedBaseFret</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>number</code> (<code>1..12</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Casa base da caixa CAGED Worship ativa (<code>0 → 12</code>, <code>L5911</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>buildSingleWorshipChord</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(degIdx: number)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>WorshipChordData</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Monta notas, intervalos, dedos, nome (incluindo barra) e nota do topo (<code>L5931</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getWorshipChordData</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(degIdx: number)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>WorshipChordData</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Enriquecimento com detecção cruzada de <code>isPivot</code> e <code>sharedWith[]</code> nos 7 graus (<code>L6048</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>buildVerticalWorshipSvg</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(svgEl, wData, isMini?, transitionStatusMap?)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Renderiza diagrama vertical com fundo CAGED opcional, anéis pivô/topo e cores <code>stay</code>/<code>move</code> (<code>L6067</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>renderCompareView</code> / <code>playWorshipTransition</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Compara <code>compareDegA</code> vs <code>compareDegB</code> e reproduz A seguido de B com pausa <code>0.35s</code> (<code>L6335</code>, <code>L6420</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>renderWorshipDisplay</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alterna <code>single</code> (vertical + braço com escala diatônica fantasma), <code>compare</code> e <code>grid</code> (<code>L6441</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>playWorshipVoicing</code> / <code>playWsSong</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(wData, delayOffsetSec?)</code> / <code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Arpeja voicing (<code>stepSec = (60/bpm)*0.36</code>) ou sequencia <code>wsState.songSeq</code> (<code>L6605</code>, <code>L6713</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>refreshWorshipTab</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Pipeline completo da Aba 3 (<code>L6838</code>)</td></tr>
+</table></div>
+<h3>Fluxo Principal</h3>
+<p>1. Interação de UI muta <code>wsState</code> e chama <code>refreshWorshipTab()</code> (<code>L6838</code>): <code>stopAudio()</code> → <code>renderWorshipControls()</code> → <code>renderWorshipDegreeGrid()</code> → <code>renderWorshipDisplay()</code> → <code>renderWorshipSongSection()</code>. (🟢 CONFIRMADO)</p>
+<p>2. <code>getWorshipChordData(degIdx)</code> constrói os 7 graus do campo harmônico via <code>buildSingleWorshipChord(0..6)</code> e compara posições <code>(stringIdx, fret)</code> para marcar <code>isPivot</code> e popular <code>sharedWith</code>. (🟢 CONFIRMADO)</p>
+<p>3. Em <code>viewMode === &quot;single&quot;</code>, desenha diagrama vertical (<code>#wsMainVerticalSvg</code>) e braço horizontal (<code>#wsFretboardSvg</code>) com escala diatônica completa (7 notas) em texto fantasma, caixa tracejada âmbar, polilinha conectando o voicing e anéis de pivô (roxo tracejado) e topo (verde). (🟢 CONFIRMADO)</p>
+<p>4. Em <code>viewMode === &quot;compare&quot;</code>, calcula <code>setA</code> e <code>setB</code> de chaves <code>&quot;${stringIdx}-${fret}&quot;</code>, cria <code>mapA</code>/<code>mapB</code> (<code>&quot;stay&quot;</code> ou <code>&quot;move&quot;</code>) e passa os mapas para <code>buildVerticalWorshipSvg(..., true, map)</code>. (🟢 CONFIRMADO)</p>
+<h3>Fluxos Alternativos</h3>
+<ul>
+<li><strong>Categoria <code>&quot;caged&quot;</code> vs. categorias livres:</strong> <code>&quot;caged&quot;</code> consulta <code>WORSHIP_CAGED_MATRICES[wsState.cagedBox]</code> ancorado em <code>getWsCagedBaseFret()</code> e exibe a caixa de fundo em opacidade <code>0.35</code>; categorias livres consultam <code>WORSHIP_TEMPLATES[wsState.category][deg.quality]</code> ajustando a oitava para manter casas em <code>[1, 15]</code> (<code>L5935-L5997</code>). (🟢 CONFIRMADO)</li>
+<li><strong>Seleção de grau no modo <code>compare</code>:</strong> <code>selectWorshipDegree(degIdx)</code> atualiza também <code>wsState.compareDegA = degIdx</code> (<code>L6798-L6805</code>). (🟢 CONFIRMADO)</li>
+<li><strong>Troca de tom com Pad ativo (<code>setWsKey</code>):</strong> chama <code>startWorshipPad()</code> para atualizar a afinação do pad (<code>L6770</code>). (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Dependências</h3>
+<ul>
+<li><strong><code>core-audio-theme</code></strong> — <code>NOTES</code>, <code>NOTE_NAMES_PT</code>, <code>STRINGS</code>, <code>MAX_FRET</code>, <code>audioCtx</code>, <code>ensureAudio</code>, <code>playMidiNote</code>, <code>stopAudio</code>, <code>playbackTimers</code>, <code>buildFretboardBase</code>, <code>formatTabLine</code>. (🟢 CONFIRMADO)</li>
+<li><strong><code>matrizes-caged-triades</code></strong> — lê diretamente a constante global <code>HARMONIC_FIELDS</code> (<code>L5932</code>, <code>L6319</code>, <code>L6336</code>, <code>L6445</code>). (🟢 CONFIRMADO)</li>
+<li><strong>Exportação implícita para <code>montador-cifra</code>:</strong> <code>WORSHIP_INTERVAL_NAMES</code> (<code>L5706</code>) é reutilizado em <code>buildAccurateChordVoicing</code> (<code>L7228</code>). (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Decisões de Design Identificadas</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Decisão</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Evidência no código</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Confiança</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Recálculo O(7 × notas) em <code>getWorshipChordData</code> a cada renderização para manter pivôs sempre exatos após trocar variações</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:6048-6064</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Síntese do Ambient Pad com pares <code>sine</code> + <code>triangle</code> levemente desafinados (<code>×1.002</code> / <code>×0.998</code>) para efeito <em>chorus</em> natural</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:5874-5880</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Destaque visual duplo no SVG: anel interno verde (<code>isTopNote</code>) e anel externo roxo (<code>isPivot</code> / <code>stay</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:6215-6226, 6570-6580</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div>
+<h3>Estado Interno</h3>
+<ul>
+<li>Objeto global <code>wsState</code> (<code>L5809</code>): <code>key</code> (<code>7</code> = G), <code>mode</code> (<code>&quot;major&quot;|&quot;minor&quot;</code>), <code>category</code> (<code>&quot;upper&quot;|&quot;open&quot;|&quot;spread&quot;|&quot;slash&quot;|&quot;caged&quot;</code>), <code>cagedBox</code> (<code>&quot;am_c&quot;|...</code>), <code>showPivots</code> (<code>true</code>), <code>viewMode</code> (<code>&quot;single&quot;|&quot;compare&quot;|&quot;grid&quot;</code>), <code>selectedDegIdx</code> (<code>0</code>), <code>compareDegA</code> (<code>0</code>), <code>compareDegB</code> (<code>3</code>), <code>variantByDeg</code> (<code>number[7]</code>), <code>dotLabel</code> (<code>&quot;degree&quot;|&quot;finger&quot;|&quot;note&quot;</code>), <code>muteEnabled</code> (<code>false</code>), <code>padOn</code> (<code>false</code>), <code>bpm</code> (<code>72</code>), <code>songSeq</code> (<code>[0,6,5,3]</code>), <code>activePresetIdx</code> (<code>0</code>). (🟢 CONFIRMADO)</li>
+<li>Variável global <code>worshipPadNodes</code>: <code>{ oscs: OscillatorNode[], masterGain: GainNode } | null</code> (<code>L5828</code>). (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Observabilidade</h3>
+<p>Sem logs ou telemetria; feedback visual em <code>#wsHoverReadout</code>, <code>#wsTopNoteBadge</code>, <code>#wsPivotInfo</code> e <code>#wsCmpSummaryBadge</code>. (🟢 CONFIRMADO)</p>
+<h3>Riscos e Lacunas</h3>
+<ul>
+<li>🟡 <strong>Bug confirmado de condição de corrida em <code>stopWorshipPad</code> (<code>L5835</code>):</strong> <code>setTimeout</code> fecha sobre a variável global <code>worshipPadNodes</code> em vez de capturar <code>const oldNodes = worshipPadNodes</code>; ao trocar de tom em <code>setWsKey</code> com <code>padOn = true</code>, o timer de 400 ms para os osciladores recém-criados.</li>
+<li>🟡 <strong>Acoplamento de <code>wsState.muteEnabled</code>:</strong> silencia áudio e oculta <code>X</code> de abafamento simultaneamente (<code>L6124</code>).</li>
+<li>🟢 <strong>Decisões confirmadas na revisão (<code>questions.md#pergunta-1</code>, <code>#pergunta-2</code>, reclassificadas 🔴→🟢):</strong> (1) o Ambient Pad deve desligar automaticamente ao sair da Aba 3 via <code>switchMainTab()</code>; (2) os marcadores <code>X</code> de cordas abafadas devem ser sempre exibidos, desacoplados de <code>wsState.muteEnabled</code>.</li>
+</ul></div>
+        </details>
+        <details style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Tarefas de Implementação e Testes (tasks.md)</summary>
+            <div data-section="tasks" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Roteiro de tarefas executáveis para reimplementação da unit <code>worship-studio</code> (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Pré-requisitos</h3>
+<ul>
+<li>[ ] Units <code>core-audio-theme</code> e <code>matrizes-caged-triades</code> (<code>HARMONIC_FIELDS</code>) disponíveis</li>
+<li>[ ] Containers <code>#viewWorship</code>, <code>#wsMainVerticalSvg</code>, <code>#wsFretboardSvg</code>, <code>#wsCmpSvgA</code>, <code>#wsCmpSvgB</code> e <code>#wsAll7Grid</code> presentes no DOM</li>
+</ul>
+<h3>Tarefas</h3>
+<ul>
+<li>[ ] <strong>T-01</strong>, Modelar <code>WORSHIP_CAGED_MATRICES</code>, <code>WORSHIP_INTERVAL_NAMES</code>, <code>WORSHIP_TEMPLATES</code>, <code>WORSHIP_PRESETS</code> e estado <code>wsState</code></li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:5505-5828</code></li>
+<li>Critério de pronto: Todas as 5 caixas CAGED Worship, 4 categorias livres e presets completos e tipados</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-02</strong>, Implementar sintetizador de Ambient Pad (<code>startWorshipPad</code>, <code>stopWorshipPad</code>, <code>toggleWorshipPad</code>, <code>stopAllWorshipAudio</code>) corrigindo a captura de referência local no <code>setTimeout</code> de fade-out</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:5830-5909</code></li>
+<li>Critério de pronto: Pad toca tônica+5ª+oitava com fade-in/out suaves e trocar de tom com pad ativo não interrompe o novo pad após 400 ms</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-03</strong>, Implementar resolução de voicings e detecção de dedos pivô (<code>getWsCagedBaseFret</code>, <code>buildSingleWorshipChord</code>, <code>getWorshipChordData</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:5911-6065</code></li>
+<li>Critério de pronto: Formata barras <code>V/3ª</code>, <code>/3ª</code>, <code>/5ª</code>, identifica nota do topo e popula <code>isPivot</code> + <code>sharedWith</code> corretamente</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-04</strong>, Implementar renderizadores SVG vertical/horizontal e comparador A→B (<code>buildVerticalWorshipSvg</code>, <code>renderCompareView</code>, <code>playWorshipTransition</code>, <code>renderWorshipDisplay</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:6067-6603</code></li>
+<li>Critério de pronto: Modos <code>single</code>, <code>compare</code> (<code>stay</code>/<code>move</code>) e <code>grid</code> renderizam fielmente com mapa fantasma diatônico e anéis de pivô/topo</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-05</strong>, Implementar sequenciador Worship, players e controles (<code>playWorshipVoicing</code>, <code>renderWorshipSongSection</code>, <code>playWsSong</code>, <code>renderWorshipControls</code>, <code>refreshWorshipTab</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:6270-6333, 6605-6844</code></li>
+<li>Critério de pronto: Presets, adição FIFO (máx. 8), tablatura ASCII e reprodução por BPM funcionam sincronizados</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<h3>Tarefas de Teste</h3>
+<ul>
+<li>[ ] <strong>TT-01</strong>, Testar <code>getWorshipChordData()</code> verificando simetria de dedos pivô entre pares de graus (se nota <code>(s,f)</code> de I é pivô com IV, também é pivô de IV com I)</li>
+<li>[ ] <strong>TT-02</strong>, Testar <code>setWsKey()</code> com <code>padOn = true</code> aguardando <code>&gt; 500ms</code> para garantir ausência de condição de corrida no desligamento do pad anterior</li>
+<li>[ ] <strong>TT-03</strong>, Testar <code>renderCompareView()</code> garantindo que <code>stayedNotes.length + leftNotes.length === wA.notes.length</code></li>
+<li>[ ] <strong>TT-04</strong>, Testar formatação de slash chords (<code>V/3ª</code>, <code>/3ª</code>, <code>/5ª</code>) nos 12 tons</li>
+</ul>
+<h3>Ordem Sugerida</h3>
+<p>1. <strong>T-01</strong> → <strong>T-03</strong> (dados e lógica pura de voicings/pivôs)</p>
+<p>2. <strong>T-02</strong> (Ambient Pad isolado)</p>
+<p>3. <strong>T-04</strong> → <strong>T-05</strong> (renderização SVG, comparador e sequenciador)</p>
+<h3>Lacunas Pendentes (🔴)</h3>
+<p>Nenhuma lacuna pendente. <em>(Decisões validadas em <code>questions.md#pergunta-1</code> e <code>#pergunta-2</code> 🟢: desligar o Ambient Pad ao sair da Aba 3 e sempre exibir os marcadores <code>X</code> nas cordas abafadas.)</em></p></div>
+        </details>
+    </section>
+</article>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="feature-worship-studio">
+        <h3>Features do Estúdio</h3><ul><li><a href="core-audio-theme.html">Core: Áudio, Tema e Base SVG</a></li><li><a href="matrizes-caged-triades.html">Aba 2: Matrizes CAGED e Tríades</a></li><li><a href="montador-cifra.html">Aba 4: Montador de Cifra CAGED</a></li><li><a href="pentatonica.html">Aba 1: Pentatônica e Células Geométricas</a></li><li><a href="worship-studio.html" aria-current="page" style="font-weight:700;">Aba 3: Worship Studio e Ambient Pad</a></li></ul>
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-12-10T02:52:17.630713+00:00">2026-12-10</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../../_reversa_sdd/worship-studio/requirements.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/sidebar.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "pentatonica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estúdio de Guitarra — Pentatônica, Matrizes CAGED, Tríades, Worship Studio e Montador de Cifra (modular em TypeScript com build offline single-file)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vitest": "^3.2.4"
+  }
+}

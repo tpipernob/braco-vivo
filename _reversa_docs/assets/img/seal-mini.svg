@@ -1,0 +1,17 @@
+<svg class="seal-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="64" height="64" role="img" aria-label="Selo generativo Pentatonica">
+<rect width="800" height="800" rx="160" fill="#1e293b"/>
+<circle cx="400" cy="400" r="330" fill="none" stroke="#0f766e" stroke-width="16" opacity="0.55"/>
+<circle cx="400" cy="400" r="130" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.28" transform="rotate(301.5 400 400)"/>
+<circle cx="400" cy="400" r="230" fill="none" stroke="#f1f5f9" stroke-width="18" stroke-dasharray="none" opacity="0.36" transform="rotate(197.8 400 400)"/>
+<circle cx="400" cy="400" r="320" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.44" transform="rotate(331.3 400 400)"/>
+<polygon points="407.6,255.2 540.1,362.4 479.0,521.6 308.8,512.7 264.6,348.1" fill="#0f766e" fill-opacity="0.32" stroke="#f1f5f9" stroke-width="20" stroke-linejoin="round"/>
+<circle cx="328.8" cy="712.0" r="22.0" fill="#c2785c" opacity="0.95"/>
+<circle cx="113.1" cy="541.7" r="22.0" fill="#f1f5f9" opacity="0.75"/>
+<circle cx="418.7" cy="629.2" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="707.2" cy="310.4" r="22.0" fill="#f1f5f9" opacity="0.95"/>
+<circle cx="626.2" cy="358.5" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="618.2" cy="634.1" r="22.0" fill="#c2785c" opacity="0.75"/>
+<circle cx="653.4" cy="595.4" r="22.0" fill="#38bdf8" opacity="0.95"/>
+<circle cx="400" cy="400" r="44" fill="#c2785c"/>
+<circle cx="400" cy="400" r="18" fill="#f1f5f9"/>
+</svg>

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-10T02:35:00Z",
+  "lastCheckpoint": "2026-12-10T03:11:11.370429+00:00",
+  "pipelineDurationMs": 538,
+  "completedAgents": [
+    "mapper",
+    "analyst",
+    "storyteller",
+    "publisher"
+  ],
+  "pendingAgents": [],
+  "pages": {
+    "index.html": {
+      "status": "created",
+      "agent": "reversa-docs-publisher",
+      "hash": "sha256:40d223b5782df806e131e15ba6ce7b7c86206bdc16a93304a5ca5c067a37a8c8"
+    },
+    "arquitetura.html": {
+      "status": "created",
+      "agent": "reversa-docs-mapper",
+      "hash": "sha256:099e311d0226dcab68f4d3e762a3d66990e2753181ddec51ac1542f9485ba0d6"
+    },
+    "modulos.html": {
+      "status": "created",
+      "agent": "reversa-docs-mapper",
+      "hash": "sha256:fb7c9b52ec4d3b51f0ff2cc78e163d2249b8dad244d0b9e43ab6ba94657e7075"
+    },
+    "topologia.html": {
+      "status": "created",
+      "agent": "reversa-docs-mapper",
+      "hash": "sha256:3ac29f732916a7efd733ca21372436498ea06fb0b4491ee03ea0a335799d239e"
+    },
+    "metricas.html": {
+      "status": "created",
+      "agent": "reversa-docs-analyst",
+      "hash": "sha256:a2e144f77fe4284d47d5745b65504cf9231fee52c3bf2ab109af00b698fa7aee"
+    },
+    "glossario.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:93476ebc47dbb002a7af29e2205f84f46a5030f0b9e151007aaf3a00e07105a0"
+    },
+    "deck.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:569d9ec987526f5ff08219f803142fc6783692d4be40f807f1a53f4efd5292a1"
+    },
+    "features/core-audio-theme.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:3d25611584294e59f449eb1e2ee54446aa9e362d51b9cf3cab47f57494232d09"
+    },
+    "features/matrizes-caged-triades.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:242465650f1e8822375fe87b5e2781315be3098a1a0e1fe37d6d07de7a866f15"
+    },
+    "features/montador-cifra.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:f8549bee40cbfafc1e2225cb0af8ec94992d9f133b8eb0c608ccec020b36410e"
+    },
+    "features/pentatonica.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:9358c19784acb81ce46ed2bcb2701a3931d5dea5bec84f4991751b39a3d522d9"
+    },
+    "features/worship-studio.html": {
+      "status": "created",
+      "agent": "reversa-docs-storyteller",
+      "hash": "sha256:9e9a848bb927007d602a13b177bd96088aeae919a7d3170c091ff2f1474d8987"
+    }
+  },
+  "pagesGenerated": [
+    "index.html",
+    "arquitetura.html",
+    "modulos.html",
+    "topologia.html",
+    "metricas.html",
+    "glossario.html",
+    "deck.html",
+    "features/core-audio-theme.html",
+    "features/matrizes-caged-triades.html",
+    "features/montador-cifra.html",
+    "features/pentatonica.html",
+    "features/worship-studio.html"
+  ],
+  "pagesOmitted": [
+    {
+      "page": "timeline.html",
+      "reason": "Arquivo .reversa/chronicle.md ausente"
+    }
+  ],
+  "auxiliaryHtmls": [],
+  "auxiliaryHtmlsDiscovered": 0,
+  "auxiliaryDiscoveryAborted": false,
+  "cdnFallbackUsed": true,
+  "cdnFallbackDetails": [
+    {
+      "lib": "highcharts",
+      "primary": "https://code.highcharts.com/11.4.8/highcharts.js",
+      "used": "https://cdn.jsdelivr.net/npm/highcharts@11.4.8/highcharts.js"
+    },
+    {
+      "lib": "highcharts_accessibility",
+      "primary": "https://code.highcharts.com/11.4.8/modules/accessibility.js",
+      "used": "https://cdn.jsdelivr.net/npm/highcharts@11.4.8/modules/accessibility.js"
+    },
+    {
+      "lib": "highcharts_exporting",
+      "primary": "https://code.highcharts.com/11.4.8/modules/exporting.js",
+      "used": "https://cdn.jsdelivr.net/npm/highcharts@11.4.8/modules/exporting.js"
+    },
+    {
+      "lib": "highcharts_treemap",
+      "primary": "https://code.highcharts.com/11.4.8/modules/treemap.js",
+      "used": "https://cdn.jsdelivr.net/npm/highcharts@11.4.8/modules/treemap.js"
+    },
+    {
+      "lib": "highcharts_sankey",
+      "primary": "https://code.highcharts.com/11.4.8/modules/sankey.js",
+      "used": "https://cdn.jsdelivr.net/npm/highcharts@11.4.8/modules/sankey.js"
+    },
+    {
+      "lib": "highcharts_timeline",
+      "primary": "https://code.highcharts.com/11.4.8/modules/timeline.js",
+      "used": "https://cdn.jsdelivr.net/npm/highcharts@11.4.8/modules/timeline.js"
+    }
+  ],
+  "vendorMissing": [],
+  "smokeTestMode": "disk_fallback (<urlopen error [Errno 1] Operation not permitted>)",
+  "smokeTestFailed": false,
+  "smokeTestErrors": [],
+  "brokenLinks": []
+}

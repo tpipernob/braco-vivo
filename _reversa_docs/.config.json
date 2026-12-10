@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T02:35:00Z",
+  "reversa": {
+    "version": "1.3.7"
+  },
+  "projectName": "Pentatonica",
+  "interview": {
+    "readerProfile": "novo_dev",
+    "depth": "full",
+    "visualStyle": "sober"
+  },
+  "seed": {
+    "hash": "sha256:248b10174ea25868d3aaafb9283dd44bf0b9669b88e7398a330df8318c9bb6a8",
+    "source": "soul.md",
+    "explicitOverride": null
+  },
+  "knowledgeSources": {
+    "soul": true,
+    "chronicle": false,
+    "topology": true,
+    "sddSpecs": [
+      "core-audio-theme",
+      "pentatonica",
+      "matrizes-caged-triades",
+      "worship-studio",
+      "montador-cifra"
+    ],
+    "sourceCode": true
+  },
+  "pagesPlanned": [
+    "arquitetura.html",
+    "modulos.html",
+    "topologia.html",
+    "metricas.html",
+    "glossario.html",
+    "deck.html",
+    "features/core-audio-theme.html",
+    "features/pentatonica.html",
+    "features/matrizes-caged-triades.html",
+    "features/worship-studio.html",
+    "features/montador-cifra.html",
+    "index.html"
+  ],
+  "pagesOmitted": [
+    {
+      "page": "timeline.html",
+      "reason": "Arquivo .reversa/chronicle.md ausente"
+    }
+  ]
+}

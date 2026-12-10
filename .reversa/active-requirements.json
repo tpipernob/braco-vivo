@@ -1,0 +1,16 @@
+{
+  "schema-version": 1,
+  "feature-dir": "_reversa_forward/002-modularizacao-e-git",
+  "feature-id": "002",
+  "short-name": "modularizacao-e-git",
+  "started-at": "2026-12-10T13:09:00Z",
+  "current-stage": "coding",
+  "stages-completed": [
+    "requirements",
+    "clarify",
+    "plan",
+    "to-do",
+    "coding"
+  ],
+  "paused-features": []
+}

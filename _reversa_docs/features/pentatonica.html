@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aba 1: Pentatônica e Células Geométricas | Pentatonica</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="feature">
+    <meta name="reversa-source-md" content="../../_reversa_sdd/pentatonica/requirements.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+    <meta name="reversa-generated-at" content="2026-12-10T02:52:17.630713+00:00">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+</head>
+<body data-style="sober" data-page="feature-pentatonica">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="../index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg class="seal-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="28" height="28" role="img" aria-label="Selo generativo Pentatonica">
+<rect width="800" height="800" rx="160" fill="#1e293b"/>
+<circle cx="400" cy="400" r="330" fill="none" stroke="#0f766e" stroke-width="16" opacity="0.55"/>
+<circle cx="400" cy="400" r="130" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.28" transform="rotate(301.5 400 400)"/>
+<circle cx="400" cy="400" r="230" fill="none" stroke="#f1f5f9" stroke-width="18" stroke-dasharray="none" opacity="0.36" transform="rotate(197.8 400 400)"/>
+<circle cx="400" cy="400" r="320" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.44" transform="rotate(331.3 400 400)"/>
+<polygon points="407.6,255.2 540.1,362.4 479.0,521.6 308.8,512.7 264.6,348.1" fill="#0f766e" fill-opacity="0.32" stroke="#f1f5f9" stroke-width="20" stroke-linejoin="round"/>
+<circle cx="328.8" cy="712.0" r="22.0" fill="#c2785c" opacity="0.95"/>
+<circle cx="113.1" cy="541.7" r="22.0" fill="#f1f5f9" opacity="0.75"/>
+<circle cx="418.7" cy="629.2" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="707.2" cy="310.4" r="22.0" fill="#f1f5f9" opacity="0.95"/>
+<circle cx="626.2" cy="358.5" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="618.2" cy="634.1" r="22.0" fill="#c2785c" opacity="0.75"/>
+<circle cx="653.4" cy="595.4" r="22.0" fill="#38bdf8" opacity="0.95"/>
+<circle cx="400" cy="400" r="44" fill="#c2785c"/>
+<circle cx="400" cy="400" r="18" fill="#f1f5f9"/>
+</svg></span>
+            <span class="project-name">Pentatonica</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="../index.html" data-page-id="index">Visão geral</a>
+            <a href="../arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a>
+            <a href="../modulos.html" data-page-id="modulos">Módulos</a>
+            <a href="../topologia.html" data-page-id="topologia">Topologia</a>
+            <a href="../metricas.html" data-page-id="metricas">Métricas</a>
+            <a href="../glossario.html" data-page-id="glossario">Glossário</a>
+            <a href="../deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Aba 1: Pentatônica e Células Geométricas</h1>
+            <article class="reversa-doc-feature">
+    <section class="reversa-doc-feature-tldr" style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:16px;margin-bottom:18px;background:rgba(37,99,235,0.04);">
+        <h2 style="margin-top:0;">TL;DR</h2>
+        <p style="margin-bottom:0;">Estúdio interativo para estudo e improviso na escala pentatônica (Maior e Menor) ao longo de todo o braço da guitarra, reunindo os 5 shapes CAGED, modo pivô na 5ª corda (A), 7 células geométricas combináveis/sobreponíveis, Blue Note, Mapa Fantasma e gerador automático de padrões de digitação e licks com tablatura e áudio sincronizado (🟢 CONFIRMADO).</p>
+    </section>
+
+    <section class="reversa-doc-feature-accordion" style="display:flex;flex-direction:column;gap:12px;">
+        <details open style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Requisitos e Critérios de Aceitação (requirements.md)</summary>
+            <div data-section="requirements" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Especificação de requisitos da unit <code>pentatonica</code> — Aba 1 (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Visão Geral</h3>
+<p>Estúdio interativo para estudo e improviso na escala pentatônica (Maior e Menor) ao longo de todo o braço da guitarra, reunindo os 5 shapes CAGED, modo pivô na 5ª corda (A), 7 células geométricas combináveis/sobreponíveis, Blue Note, Mapa Fantasma e gerador automático de padrões de digitação e licks com tablatura e áudio sincronizado (🟢 CONFIRMADO).</p>
+<h3>Responsabilidades</h3>
+<ul>
+<li>Calcular e exibir a escala pentatônica (5 notas + Blue Note opcional) em qualquer uma das 12 tonalidades nos modos Menor e Maior, informando automaticamente a escala relativa (🟢 CONFIRMADO).</li>
+<li>Permitir alternância entre visualização de braço completo, 5 shapes individuais, conexão diagonal, âncora na 5ª corda (<code>A</code>: avança, recua ou ambos conectados por pivô) e modo de 7 Células Geométricas (🟢 CONFIRMADO).</li>
+<li>Suportar seleção múltipla e sobreposição simultânea de 1 a 7 células geométricas, bem como replicação em todo o braço (<code>wholeNeck</code>) e navegação entre oitavas/regiões (<code>octaveIndex</code>) (🟢 CONFIRMADO).</li>
+<li>Renderizar notas interativas no braço SVG com hover informativo, clique sonoro com destaque de uníssonos/oitavas da mesma classe de altura (<code>data-pc</code>), rótulos alternáveis (Intervalos / Graus / Notas) e Mapa Fantasma (🟢 CONFIRMADO).</li>
+<li>Gerar tablaturas transpostas e reprodução MIDI por BPM (55–170) para 3 padrões técnicos (<code>seq3</code>, <code>seq4</code>, <code>skip</code>) e licks característicos por shape ou motivo geométrico (🟢 CONFIRMADO).</li>
+</ul>
+<h3>Regras de Negócio</h3>
+<ul>
+<li><strong>RN-01:</strong> Todas as posições de shapes e células geométricas são ancoradas na tônica menor relativa (<code>minorRoot = mode === &quot;minor&quot; ? key : (key + 9) % 12</code>), compartilhando a mesma geometria entre escalas relativas (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:2561-2567</code>).</li>
+<li><strong>RN-02:</strong> A Blue Note corresponde sempre a <code>(minorRoot + 6) % 12</code> (<code>b5</code> no modo menor, <code>b3</code> no modo maior), renderizada como losango âmbar (<code>rotate(45)</code>) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:2583, 3223-3228</code>).</li>
+<li><strong>RN-03:</strong> Oitavas de um shape (<code>shift ∈ {-12, 0, 12}</code>) só são válidas se todas as notas permanecerem em <code>[0, 19]</code> (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:2759-2766</code>).</li>
+<li><strong>RN-04:</strong> No modo âncora <code>A</code> com <code>anchor_both</code>, dois shapes só conectam quando a casa direita do shape que recua na 5ª corda é idêntica à casa esquerda do shape que avança (<code>pb.fretsPerString[4][1] === pf.fretsPerString[4][0]</code>) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:2784</code>).</li>
+<li><strong>RN-05:</strong> Instâncias de células geométricas exigem distância entre vértices <code>maxF - minF &lt;= cellDef.maxSpan</code> (<code>4</code> ou <code>5</code> casas) e busca de candidatos na janela <code>[f0 - 3, f0 + 4]</code>, ordenadas priorizando <code>defaultString</code> e região <code>minFret ∈ [3, 10]</code> (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:2638-2693</code>).</li>
+<li><strong>RN-06:</strong> Ao ativar o modo <code>&quot;geom&quot;</code>, <code>ghostMap</code> é ligado automaticamente, <code>labelMode</code> muda de <code>&quot;intervals&quot;</code> para <code>&quot;degrees&quot;</code> e <code>state.geomIds</code> mantém sempre ao menos 1 célula selecionada (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:3797-3827</code>).</li>
+<li><strong>RN-07:</strong> No modo multi-célula com <code>wholeNeck = false</code>, cada célula secundária escolhe automaticamente sua ocorrência mais próxima do centro de casas da célula primária (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:2738-2749</code>).</li>
+</ul>
+<h3>Requisitos Funcionais</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">ID</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Prioridade</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Critério de Aceite</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-01</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Selecionar tonalidade (12 notas) e modo (Menor/Maior) exibindo escala ativa e relativa</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alterar tom/modo atualiza <code>#activeScalePill</code>, <code>#relativeScalePill</code>, chips de notas, braço SVG e tablaturas (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-02</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Visualizar 5 shapes CAGED, Braço Completo e Conexão Diagonal com alternância de oitava</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cada shape exibe caixa tracejada, tônicas destacadas e botão <code>#btnOctaveToggle</code> cicla posições válidas (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-03</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Ativar modo Âncora na Corda A (<code>forward</code>, <code>backward</code>, <code>both</code>) destacando pivô dourado</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Corda A destaca-se no SVG e <code>anchor_both</code> exibe duas caixas conectadas pela casa pivô (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-04</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Ativar modo Células Geométricas com seleção múltipla (1–7 padrões), sobreposição colorida e modo Todo o Braço</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Polígonos/polilinhas coloridas e blocos pivô/passagem aparecem no SVG; botões &quot;Selecionar Todos (7)&quot;, &quot;Apenas 1&quot; e &quot;Todo o Braço&quot; funcionam (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-05</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alternar rótulos (<code>intervals</code>/<code>degrees</code>/<code>notes</code>), Mapa Fantasma, Blue Note e Mudo</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cada toggle atualiza botão e re-renderiza imediatamente o braço SVG (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-06</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Reproduzir nota ao clicar (destacando uníssonos) e tocar shape/célula, padrões e licks por BPM</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Clique destaca todos <code>data-pc</code> iguais e toca MIDI; <code>playCurrentShape()</code> / <code>playPracticeSequence()</code> animam <code>.playing</code> no ritmo do BPM (55–170) (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-07</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Gerar tablaturas ASCII transpostas para <code>seq3</code>, <code>seq4</code>, <code>skip</code> e 6 licks/motivos</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>#patternTab</code> e <code>#lickTab</code> refletem exatamente as casas da tonalidade, modo e shape/célula ativos (🟢)</td></tr>
+</table></div>
+<h3>Requisitos Não Funcionais</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Tipo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito inferido</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Evidência no código</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Confiança</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Usabilidade / Ergonomia</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Priorizar posições tocáveis entre casas 3 e 10 e abertura máxima de 4–5 casas nas buscas geométricas</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2653, 2689</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Sincronização Audiovisual</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Animar destaque visual <code>.playing</code> na nota exata do SVG durante reprodução sequencial</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:3297-3306, 3574-3582</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div>
+<blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Inferido diretamente do código.</blockquote>
+<h3>Critérios de Aceitação</h3>
+<pre style="padding:12px;border-radius:8px;overflow-x:auto;background:rgba(15,23,42,0.08);font-size:13px;"><code>
+Dado que o usuário está na Aba 1 em Lá Menor (key = 9, mode = &quot;minor&quot;)
+Quando seleciona o modo &quot;Pentatônica Maior&quot;
+Então a escala ativa muda para Lá Maior (A), a relativa muda para Fá# Menor (F#m) e as tônicas destacadas passam a ser A com intervalos T, 2M, 3M, 5J, 6M
+
+Dado que o usuário ativa o modo &quot;Células Geométricas&quot; com apenas 1 padrão selecionado (&quot;trapezoid&quot;)
+Quando clica no botão do padrão &quot;house&quot; e depois clica novamente em &quot;trapezoid&quot;
+Então ambos os padrões se sobrepõem no braço na mesma região e, ao desmarcar &quot;trapezoid&quot;, apenas &quot;house&quot; permanece ativo
+
+Dado que apenas 1 padrão geométrico está selecionado em state.geomIds
+Quando o usuário clica nesse único padrão ativo tentando desmarcá-lo
+Então o sistema impede a lista vazia e mantém o padrão ativo
+
+Dado que o usuário aciona &quot;Ouvir Shape&quot; com state.shape = &quot;all&quot; e state.anchor != &quot;geom&quot;
+Quando playCurrentShape() executa
+Então o sistema utiliza o Shape 1 como fallback para reproduzir a escala ascendente e descendente sem duplicar notas MIDI
+</code></pre>
+<h3>Prioridade (MoSCoW)</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">MoSCoW</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Justificativa</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cálculo de escala/intervalos, 5 shapes e renderização no braço SVG</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Núcleo funcional da Aba 1 (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Células geométricas multi-seleção e busca exaustiva no braço</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Principal evolução da versão canônica <code>v30</code> (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Módulo de prática (padrões <code>seq3</code>/<code>seq4</code>/<code>skip</code>, licks e reprodução BPM)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Entrega valor prático imediato de estudo (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Modo Âncora na Corda A (<code>anchor_both</code>) e Conexão Diagonal</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Recursos didáticos complementares aos 5 shapes (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Mapa Fantasma, Blue Note e alternância de rótulos</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Camadas auxiliares de leitura visual (🟢)</td></tr>
+</table></div>
+<blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Prioridade inferida por frequência de chamada e posição na cadeia de dependências.</blockquote>
+<h3>Rastreabilidade de Código</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Arquivo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Funções / Constantes</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cobertura</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2374-2559</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>SHAPE_OFFSETS</code>, <code>ANCHOR_MAP</code>, <code>GEOMETRIC_CELLS</code>, <code>SHAPE_COLORS</code>, <code>state</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2561-2903</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getRoots</code>, <code>getIntervalInfo</code>, <code>findAllGeometricInstances</code>, <code>getResolvedGeometricCells</code>, <code>getCompleteShapePlacements</code>, <code>getConnectedAnchorPlacements</code>, <code>toggleOctaveBox</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2905-3272</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getShapeNotes</code>, <code>renderFretboard</code>, <code>handleNoteHover</code>, <code>handleNoteClick</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:3274-3588</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>playCurrentShape</code>, <code>renderPracticeModule</code>, <code>playPracticeSequence</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:3590-3927</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>renderShapeControls</code>, <code>updateDiagnostics</code>, setters e <code>refreshAll</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div></div>
+        </details>
+        <details style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Design Técnico e Estado Interno (design.md)</summary>
+            <div data-section="design" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Especificação técnica da unit <code>pentatonica</code> — Aba 1 (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Interface</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Símbolo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Assinatura</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Retorno</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Observação</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getRoots</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>{ minorRoot, majorRoot, activeRoot }</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Deriva relativas a partir de <code>state.key</code> e <code>state.mode</code> (<code>L2561</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getIntervalInfo</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(pc: number, includeBlueRegardless?: boolean)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>{ inScale, isBlue, isRoot, interval, degree }</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Classifica classe de altura 0..11 na pentatônica ativa (<code>L2580</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>findAllGeometricInstances</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(geomId: string)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>GeometricInstance[]</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Busca exaustiva de ocorrências tocáveis de uma célula nas 19 casas (<code>L2615</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getResolvedGeometricCells</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>ResolvedGeomCell[]</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alinha múltiplas células selecionadas na região da primária ou em todo o braço (<code>L2721</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getCompleteShapePlacements</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(shapeId: &quot;1&quot;..&quot;5&quot;)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>ShapePlacement[]</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Retorna oitavas completas do shape dentro de <code>[0, 19]</code> (<code>L2753</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getConnectedAnchorPlacements</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>ConnectedPlacement[]</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Encontra pares <code>(backwardBox, forwardBox)</code> com pivô comum na 5ª corda (<code>L2772</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getShapeNotes</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(shapeId: string)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>FretNote[]</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Resolve todas as notas ativas para <code>geom</code>, <code>all</code>, <code>diag</code>, <code>anchor_both</code> ou <code>1..5</code> (<code>L2905</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>renderFretboard</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Desenha caixas, ghost map, polígonos geométricos, notas e listeners em <code>#fretboardSvg</code> (<code>L3060</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>renderPracticeModule</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Gera ASCII tabs + filas <code>currentPracticeAudio.pattern</code> e <code>.lick</code> (<code>L3334</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>playCurrentShape</code> / <code>playPracticeSequence</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code> / `(type: &quot;pattern&quot;\</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">&quot;lick&quot;)`</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Agenda notas MIDI e animação <code>.playing</code> via <code>playbackTimers</code> (<code>L3274</code>, <code>L3569</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>refreshAll</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Pipeline completo de atualização da Aba 1 (<code>L3920</code>)</td></tr>
+</table></div>
+<h3>Fluxo Principal</h3>
+<p>1. Evento de controle (<code>setKey</code>, <code>setMode</code>, <code>setAnchor</code>, <code>setShape</code>, <code>selectGeomCell</code>, etc.) muta <code>state</code> e chama <code>refreshAll()</code> (<code>L3920</code>). (🟢 CONFIRMADO)</p>
+<p>2. <code>refreshAll()</code> executa sequencialmente: <code>stopAudio()</code> → <code>renderShapeControls()</code> (botões de shape/células + legenda dinâmica) → <code>updateOctaveButton()</code> → <code>updateDiagnostics()</code> (pills, chips de notas, guitarristas/dicas) → <code>renderFretboard()</code> → <code>renderPracticeModule()</code>. (🟢 CONFIRMADO)</p>
+<p>3. <code>renderFretboard()</code> chama <code>buildFretboardBase(svg, activeAnchorStringIdx)</code>, desenha caixas tracejadas do shape, renderiza notas fantasma (<code>state.ghostMap</code>), renderiza blocos pivô + polígonos/polilinhas + triângulo cromático da Blue Note (<code>state.anchor === &quot;geom&quot;</code>), e por fim plota cada <code>.note-group</code> interativo. (🟢 CONFIRMADO)</p>
+<p>4. <code>renderPracticeModule()</code> resolve o box primário (<code>getPrimaryBoxFrets</code>), monta a tablatura do padrão selecionado (<code>seq3</code>, <code>seq4</code>, <code>skip</code>) e do lick correspondente ao <code>shapeId</code> (ou vértices do polígono geométrico ativo) usando <code>formatTabLine()</code>. (🟢 CONFIRMADO)</p>
+<h3>Fluxos Alternativos</h3>
+<ul>
+<li><strong>Modo <code>geom</code> com múltiplas células (<code>state.geomIds.length &gt; 1</code>):</strong> <code>getResolvedGeometricCells()</code> fixa a região pela última célula clicada (<code>state.geomId</code>) e seleciona a instância mais próxima para cada célula secundária (<code>L2721-L2750</code>). (🟢 CONFIRMADO)</li>
+<li><strong>Modo <code>geom</code> com <code>wholeNeck = true</code>:</strong> todas as ocorrências válidas de cada célula selecionada são desenhadas simultaneamente e <code>#btnOctaveToggle</code> fica desabilitado (<code>L2713, L2822</code>). (🟢 CONFIRMADO)</li>
+<li><strong>Clique em nota do braço (<code>handleNoteClick</code>, <code>L3260</code>):</strong> toca <code>playMidiNote(n.midi, 0.75)</code> e aplica <code>.unison-highlight</code> a todos os elementos do SVG com mesmo <code>data-pc</code>. (🟢 CONFIRMADO)</li>
+<li><strong><code>playCurrentShape()</code> no modo <code>&quot;all&quot;</code> ou <code>&quot;geom&quot;</code>:</strong> para <code>&quot;all&quot;</code> usa o Shape 1 como fallback; para <code>&quot;geom&quot;</code> delega para <code>playPracticeSequence(&quot;lick&quot;)</code> (<code>L3276-L3282</code>). (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Dependências</h3>
+<ul>
+<li><strong><code>core-audio-theme</code></strong> — <code>NOTES</code>, <code>NOTE_NAMES_PT</code>, <code>STRINGS</code>, <code>MAX_FRET</code>, <code>playMidiNote</code>, <code>stopAudio</code>, <code>playbackTimers</code>, <code>buildFretboardBase</code>, <code>formatTabLine</code>. (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Decisões de Design Identificadas</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Decisão</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Evidência no código</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Confiança</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Todos os 5 shapes e 7 células definidos em coordenadas relativas à relativa menor (<code>minorRoot</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2374-2533, 2561</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Re-renderização declarativa completa do SVG (<code>svg.innerHTML = &quot;&quot;</code>) a cada alteração de estado</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2257, 3063</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Deduplicação de notas por chave <code>${stringIdx}-${fret}</code> em <code>Set</code> ao sobrepor múltiplas células</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:2912-2918</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Intervalo rítmico escalado por fator (<code>0.5</code> escala, <code>0.45</code> padrão, <code>0.65</code> lick) sobre <code>60 / state.bpm</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:3295, 3572</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div>
+<h3>Estado Interno</h3>
+<p>Objeto global <code>state</code> (<code>L2543</code>) em memória:</p>
+<ul>
+<li><code>key</code> (<code>0..11</code>, padrão <code>9</code> = A), <code>mode</code> (<code>&quot;minor&quot;|&quot;major&quot;</code>), <code>anchor</code> (<code>&quot;all&quot;|&quot;A&quot;|&quot;geom&quot;</code>), <code>anchorRole</code> (<code>&quot;forward&quot;|&quot;backward&quot;|&quot;both&quot;</code>), <code>shape</code> (<code>&quot;all&quot;|&quot;1&quot;..&quot;5&quot;|&quot;diag&quot;|&quot;anchor_both&quot;</code>), <code>geomId</code> (<code>string</code>), <code>geomIds</code> (<code>string[]</code>), <code>wholeNeck</code> (<code>boolean</code>), <code>labelMode</code> (<code>&quot;intervals&quot;|&quot;degrees&quot;|&quot;notes&quot;</code>), <code>blueNote</code> (<code>boolean</code>), <code>ghostMap</code> (<code>boolean</code>), <code>octaveIndex</code> (<code>number</code>), <code>bpm</code> (<code>55..170</code>, padrão <code>95</code>), <code>patternType</code> (<code>&quot;seq3&quot;|&quot;seq4&quot;|&quot;skip&quot;</code>), <code>pentaMute</code> (<code>boolean</code>). (🟢 CONFIRMADO)</li>
+<li>Variável auxiliar <code>currentPracticeAudio</code>: <code>{ pattern: NoteEvent[], lick: NoteEvent[] }</code> (<code>L3332</code>). (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Observabilidade</h3>
+<p>Sem logs ou telemetria; feedback visual imediato em <code>#hoverReadout</code>, <code>#geomInstanceInfo</code> e pills de diagnóstico. (🟢 CONFIRMADO)</p>
+<h3>Riscos e Lacunas</h3>
+<ul>
+<li>🟡 <strong>Ancoragem fixa apenas na 5ª corda (<code>ANCHOR_MAP</code>):</strong> a estrutura <code>ANCHOR_MAP</code> suporta múltiplas cordas por chave, mas apenas <code>&quot;A&quot;</code> (5ª corda) está populada (<code>L2412</code>).</li>
+<li>🟡 <strong>Conexão diagonal (<code>shape === &quot;diag&quot;</code>):</strong> utiliza offsets fixos a partir de <code>baseR6</code> (<code>L2967-L2991</code>) sem suporte a alternância de oitava (<code>#btnOctaveToggle</code> desabilitado).</li>
+</ul></div>
+        </details>
+        <details style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Tarefas de Implementação e Testes (tasks.md)</summary>
+            <div data-section="tasks" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Roteiro de tarefas executáveis para reimplementação da unit <code>pentatonica</code> (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Pré-requisitos</h3>
+<ul>
+<li>[ ] Unit <code>core-audio-theme</code> implementada (<code>NOTES</code>, <code>STRINGS</code>, <code>playMidiNote</code>, <code>stopAudio</code>, <code>buildFretboardBase</code>, <code>formatTabLine</code>)</li>
+<li>[ ] Container <code>#viewPenta</code>, <code>#fretboardSvg</code> e controles da Aba 1 presentes no DOM</li>
+</ul>
+<h3>Tarefas</h3>
+<ul>
+<li>[ ] <strong>T-01</strong>, Modelar tabelas de domínio <code>SHAPE_OFFSETS</code> (5 shapes), <code>ANCHOR_MAP</code> (Corda A), <code>GEOMETRIC_CELLS</code> (7 células) e estado inicial <code>state</code></li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:2374-2559</code></li>
+<li>Critério de pronto: Todos os offsets, cores, <code>maxSpan</code>, <code>passTemplate</code> e metadados didáticos correspondem ao legado</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-02</strong>, Implementar motor teórico de relativas e posicionamento de shapes (<code>getRoots</code>, <code>getIntervalInfo</code>, <code>getCompleteShapePlacements</code>, <code>getConnectedAnchorPlacements</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:2561-2815</code></li>
+<li>Critério de pronto: Transposição correta em 12 tons (Maior/Menor), detecção exata de oitavas em <code>[0, 19]</code> e pivô compartilhado na 5ª corda</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-03</strong>, Implementar motor de busca e sobreposição multi-célula geométrica (<code>findAllGeometricInstances</code>, <code>getResolvedGeometricCell</code>, <code>getResolvedGeometricCells</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:2615-2751</code></li>
+<li>Critério de pronto: Localiza todas as ocorrências válidas respeitando <code>maxSpan</code>, alinha células secundárias à região primária e suporta <code>wholeNeck</code></li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-04</strong>, Implementar resolução de notas e renderização completa do braço (<code>getShapeNotes</code>, <code>renderFretboard</code>, <code>handleNoteHover</code>, <code>handleNoteClick</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:2905-3272</code></li>
+<li>Critério de pronto: Renderiza caixas, Mapa Fantasma, polígonos/polilinhas coloridas, Blue Note em losango, destaque de pivô e uníssonos ao clicar</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-05</strong>, Implementar módulo de prática e players (<code>renderPracticeModule</code>, <code>playCurrentShape</code>, <code>playPracticeSequence</code>) e controles/diagnósticos (<code>renderShapeControls</code>, <code>updateDiagnostics</code>, <code>refreshAll</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:3274-3927</code></li>
+<li>Critério de pronto: Tablaturas de <code>seq3</code>/<code>seq4</code>/<code>skip</code> e 6 licks transpõem corretamente e reproduzem sincronizadas com o BPM</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<h3>Tarefas de Teste</h3>
+<ul>
+<li>[ ] <strong>TT-01</strong>, Testar <code>getRoots()</code> e <code>getIntervalInfo()</code> em pares relativos (ex.: Am e C maior compartilham exatamente as mesmas 5 classes de altura)</li>
+<li>[ ] <strong>TT-02</strong>, Testar <code>findAllGeometricInstances()</code> garantindo que nenhuma instância excede <code>maxSpan</code> nem sai de <code>[0, 19]</code></li>
+<li>[ ] <strong>TT-03</strong>, Testar <code>selectGeomCell()</code> garantindo invariante <code>state.geomIds.length &gt;= 1</code></li>
+<li>[ ] <strong>TT-04</strong>, Testar <code>renderPracticeModule()</code> verificando consistência entre casas na tablatura ASCII e notas MIDI em <code>currentPracticeAudio</code></li>
+</ul>
+<h3>Ordem Sugerida</h3>
+<p>1. <strong>T-01</strong> → <strong>T-02</strong> → <strong>T-03</strong> (camada pura de teoria e geometria, 100% testável sem DOM)</p>
+<p>2. <strong>T-04</strong> (renderização SVG interativa)</p>
+<p>3. <strong>T-05</strong> (prática, áudio e binding dos controles em <code>refreshAll</code>)</p>
+<h3>Lacunas Pendentes (🔴)</h3>
+<p>Nenhuma lacuna bloqueante identificada para esta unit.</p></div>
+        </details>
+    </section>
+</article>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="feature-pentatonica">
+        <h3>Features do Estúdio</h3><ul><li><a href="core-audio-theme.html">Core: Áudio, Tema e Base SVG</a></li><li><a href="matrizes-caged-triades.html">Aba 2: Matrizes CAGED e Tríades</a></li><li><a href="montador-cifra.html">Aba 4: Montador de Cifra CAGED</a></li><li><a href="pentatonica.html" aria-current="page" style="font-weight:700;">Aba 1: Pentatônica e Células Geométricas</a></li><li><a href="worship-studio.html">Aba 3: Worship Studio e Ambient Pad</a></li></ul>
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-12-10T02:52:17.630713+00:00">2026-12-10</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../../_reversa_sdd/pentatonica/requirements.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/sidebar.js"></script>
+    
+</body>
+</html>

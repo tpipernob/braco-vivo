@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aba 2: Matrizes CAGED e Tríades | Pentatonica</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="feature">
+    <meta name="reversa-source-md" content="../../_reversa_sdd/matrizes-caged-triades/requirements.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-storyteller">
+    <meta name="reversa-generated-at" content="2026-12-10T02:52:17.630713+00:00">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+</head>
+<body data-style="sober" data-page="feature-matrizes-caged-triades">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="../index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg class="seal-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="28" height="28" role="img" aria-label="Selo generativo Pentatonica">
+<rect width="800" height="800" rx="160" fill="#1e293b"/>
+<circle cx="400" cy="400" r="330" fill="none" stroke="#0f766e" stroke-width="16" opacity="0.55"/>
+<circle cx="400" cy="400" r="130" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.28" transform="rotate(301.5 400 400)"/>
+<circle cx="400" cy="400" r="230" fill="none" stroke="#f1f5f9" stroke-width="18" stroke-dasharray="none" opacity="0.36" transform="rotate(197.8 400 400)"/>
+<circle cx="400" cy="400" r="320" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.44" transform="rotate(331.3 400 400)"/>
+<polygon points="407.6,255.2 540.1,362.4 479.0,521.6 308.8,512.7 264.6,348.1" fill="#0f766e" fill-opacity="0.32" stroke="#f1f5f9" stroke-width="20" stroke-linejoin="round"/>
+<circle cx="328.8" cy="712.0" r="22.0" fill="#c2785c" opacity="0.95"/>
+<circle cx="113.1" cy="541.7" r="22.0" fill="#f1f5f9" opacity="0.75"/>
+<circle cx="418.7" cy="629.2" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="707.2" cy="310.4" r="22.0" fill="#f1f5f9" opacity="0.95"/>
+<circle cx="626.2" cy="358.5" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="618.2" cy="634.1" r="22.0" fill="#c2785c" opacity="0.75"/>
+<circle cx="653.4" cy="595.4" r="22.0" fill="#38bdf8" opacity="0.95"/>
+<circle cx="400" cy="400" r="44" fill="#c2785c"/>
+<circle cx="400" cy="400" r="18" fill="#f1f5f9"/>
+</svg></span>
+            <span class="project-name">Pentatonica</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="../index.html" data-page-id="index">Visão geral</a>
+            <a href="../arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a>
+            <a href="../modulos.html" data-page-id="modulos">Módulos</a>
+            <a href="../topologia.html" data-page-id="topologia">Topologia</a>
+            <a href="../metricas.html" data-page-id="metricas">Métricas</a>
+            <a href="../glossario.html" data-page-id="glossario">Glossário</a>
+            <a href="../deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Aba 2: Matrizes CAGED e Tríades</h1>
+            <article class="reversa-doc-feature">
+    <section class="reversa-doc-feature-tldr" style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:16px;margin-bottom:18px;background:rgba(37,99,235,0.04);">
+        <h2 style="margin-top:0;">TL;DR</h2>
+        <p style="margin-bottom:0;">Permite estudar todo o campo harmônico (7 graus, Maior e Menor) de duas formas complementares: por **5 Matrizes CAGED verticais fechadas** (todos os acordes dentro da mesma caixa de 4 casas, com 4 a 5 variações por grau) ou pelo **Explorador de Tríades e 3 Inversões** (fechadas e *spread triads* em 4 conjuntos de cordas), integrados a um sequenciador de progressões musicais com tablatura e reprodução em arpejo ou batida (🟢 CONFIRMADO).</p>
+    </section>
+
+    <section class="reversa-doc-feature-accordion" style="display:flex;flex-direction:column;gap:12px;">
+        <details open style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Requisitos e Critérios de Aceitação (requirements.md)</summary>
+            <div data-section="requirements" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Especificação de requisitos da unit <code>matrizes-caged-triades</code> — Aba 2 (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Visão Geral</h3>
+<p>Permite estudar todo o campo harmônico (7 graus, Maior e Menor) de duas formas complementares: por <strong>5 Matrizes CAGED verticais fechadas</strong> (todos os acordes dentro da mesma caixa de 4 casas, com 4 a 5 variações por grau) ou pelo <strong>Explorador de Tríades e 3 Inversões</strong> (fechadas e <em>spread triads</em> em 4 conjuntos de cordas), integrados a um sequenciador de progressões musicais com tablatura e reprodução em arpejo ou batida (🟢 CONFIRMADO).</p>
+<h3>Responsabilidades</h3>
+<ul>
+<li>Calcular e renderizar 5 matrizes CAGED (<code>am_c</code>, <code>em_g</code>, <code>dm_f</code>, <code>cm_eb</code>, <code>gm_bb</code>) em 12 tonalidades nos modos Maior e Menor, tanto na visão &quot;Matriz Base (Tônicas)&quot; quanto para cada um dos 7 graus e suas variações (🟢 CONFIRMADO).</li>
+<li>Gerar proceduralmente as 3 inversões (Fundamental, 1ª Inversão, 2ª Inversão) para cada grau do campo harmônico nos 4 conjuntos de cordas (<code>high</code>, <code>mid</code>, <code>low</code>, <code>spread</code>), exibindo os 3 diagramas verticais + mapa completo no braço horizontal (🟢 CONFIRMADO).</li>
+<li>Alternar entre visualização detalhada (<code>single</code>) e grade com todos os 7 acordes lado a lado (<code>grid</code>) em ambos os submodos (<code>matrix</code> e <code>triads</code>) (🟢 CONFIRMADO).</li>
+<li>Montar e reproduzir progressões de até 8 acordes via presets prontos (<code>SONG_PRESETS</code>) ou adição manual (<code>+ Música</code>), com <em>voice-leading</em> automático no submodo de tríades, tablatura ASCII e escolha entre dedilhado (<code>arp</code>) e batida (<code>strum</code>) (🟢 CONFIRMADO).</li>
+</ul>
+<h3>Regras de Negócio</h3>
+<ul>
+<li><strong>RN-01:</strong> <code>HARMONIC_FIELDS</code> mapeia os 7 graus maiores (<code>I..vii°</code>) e menores (<code>i..bVII</code>) para o índice relativo <code>majorIdx</code> (<code>0..6</code>), reutilizando as mesmas matrizes entre relativas maior e menor (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:4181-4200</code>).</li>
+<li><strong>RN-02:</strong> A casa inicial da matriz (<code>getMatrixBaseFret</code>) nunca é <code>0</code> (corda solta); quando o cálculo resulta em <code>0</code>, é deslocada para a casa <code>12</code> (<code>L4247</code>) (🟢 CONFIRMADO).</li>
+<li><strong>RN-03:</strong> Variantes do 7º grau cujo sufixo contém <code>&quot;V/3ª&quot;</code> exibem nome de acorde com barra <code>V/terça</code> (ex.: <code>D/F#</code> em G maior) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:4261-4264</code>).</li>
+<li><strong>RN-04:</strong> Tríades válidas restringem-se às casas <code>1..18</code> com distância máxima <code>maxF - minF &lt;= 4</code>, elegendo como posição primária a primeira ocorrência com <code>minFret ∈ [3, 10]</code> (fallback índice <code>0</code>) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:4501-4547</code>).</li>
+<li><strong>RN-05:</strong> No sequenciador em modo <code>triads</code>, o algoritmo seleciona automaticamente a inversão/posição em <code>minFret ∈ [2, 13]</code> que minimiza <code>|avgFret - prevAvg| + |avgFret - 6.5| * 0.4</code> (iniciando em <code>prevAvg = 6.5</code>) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:5196-5217</code>).</li>
+<li><strong>RN-06:</strong> Sequências personalizadas (<code>mcState.songSeq</code>) têm limite máximo de 8 passos em política FIFO (<code>shift()</code> ao inserir o 9º) (🟢 CONFIRMADO — <code>sistema-estudo-guitarra-v30.html:5371-5377</code>).</li>
+<li><strong>RN-07 (regra consolidada na revisão):</strong> No legado, <code>mcState.muteEnabled</code> acopla mudo de áudio e <code>X</code> visuais (<code>L4363</code>, <code>L4620</code>); conforme validação do usuário (<code>questions.md#pergunta-2</code>), a especificação alvo determina <strong>sempre exibir os marcadores <code>X</code> nas cordas abafadas</strong>, de forma desacoplada do botão Mudo (como na Aba 4) (🟢 CONFIRMADO [Validado pelo usuário]).</li>
+</ul>
+<h3>Requisitos Funcionais</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">ID</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Prioridade</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Critério de Aceite</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-01</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Selecionar tom (12 notas), modo (Maior/Menor) e submodo (<code>matrix</code> ou <code>triads</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alterar qualquer controle atualiza pills, grid de graus, diagramas e progressão (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-02</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Exibir 5 matrizes CAGED verticais de 4 casas, ciclar variações por grau e alternar visão única vs. 7 acordes lado a lado</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Diagramas SVG destacam notas do acorde em verde, tônicas da base em azul/amarelo e respeitam rótulo (<code>finger</code>/<code>degree</code>/<code>note</code>) (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-03</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Calcular e renderizar 3 inversões de tríades (fechadas e <em>spread</em>) nos 4 conjuntos de cordas + mapa no braço completo</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Exibe 3 diagramas verticais com cores por função (tônica vermelha, terça verde, quinta azul) e todas as ocorrências no braço horizontal (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-04</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Gerenciar progressões de música (presets, <code>+ Música</code> até 8 passos, remover, limpar) e gerar tablatura ASCII</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cards e <code>#mcSongTab</code> refletem exatamente as casas da matriz ou das tríades com voice-leading (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-05</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Reproduzir acorde/tríade isolado ou progressão completa em modo Dedilhado (<code>arp</code>) ou Batida (<code>strum</code>) no BPM configurado</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>playActiveTab2Chord()</code> e <code>playMcSong()</code> tocam notas sincronizadas com destaque visual dos cards e bolinhas SVG (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">RF-06</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Alternar rótulos das bolinhas (<code>finger</code>/<code>degree</code>/<code>note</code>) e mudo (<code>toggleMcMute</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Rótulos atualizam imediatamente nos SVGs; mudo silencia reprodução (🟢)</td></tr>
+</table></div>
+<h3>Requisitos Não Funcionais</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Tipo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito inferido</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Evidência no código</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Confiança</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Ergonomia Musical</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Limitar abertura de tríades geradas a no máximo 4 casas e condução de vozes à região central (casas 2–13)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:4523, 5206</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div>
+<blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Inferido diretamente do código.</blockquote>
+<h3>Critérios de Aceitação</h3>
+<pre style="padding:12px;border-radius:8px;overflow-x:auto;background:rgba(15,23,42,0.08);font-size:13px;"><code>
+Dado que o usuário está na Aba 2 em Fá Maior (key = 5, mode = &quot;major&quot;) na Matriz 1 (am_c)
+Quando seleciona o grau I e aciona &quot;Variação&quot;
+Então mcState.variantByDeg[0] avança ciclicamente entre as 5 variações da Matriz 1, atualizando o diagrama vertical, a dica prática e tocando o acorde
+
+Dado que o usuário alterna para o submodo &quot;Tríades&quot; no conjunto &quot;Spread Triads (e–G–D)&quot;
+Quando seleciona um grau do campo harmônico
+Então o sistema calcula as 3 inversões abertas (1–5–3, 3–1–5, 5–3–1) com abertura &lt;= 4 casas e desenha todas as ocorrências no braço horizontal
+
+Dado que a progressão em mcState.songSeq já possui 8 acordes
+Quando o usuário clica em &quot;+ Música&quot; em um novo grau
+Então o primeiro acorde da fila é removido (FIFO), o novo grau é inserido ao final e activePresetIdx passa para -1
+
+Dado que a sequência mcState.songSeq está vazia
+Quando o usuário aciona playMcSong() ou renderMatrixSongSection()
+Então nenhuma nota é agendada, #mcSongTab fica vazio e é exibida mensagem orientando escolher um preset ou clicar em &quot;+ Música&quot;
+</code></pre>
+<h3>Prioridade (MoSCoW)</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Requisito</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">MoSCoW</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Justificativa</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>HARMONIC_FIELDS</code>, 5 matrizes CAGED e <code>buildVerticalMatrixSvg</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Base compartilhada (inclusive <code>HARMONIC_FIELDS</code> é reutilizado pelo <code>worship-studio</code>) (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Motor procedural de tríades e 3 inversões + <em>spread</em></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Segundo pilar funcional principal da Aba 2 (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Sequenciador de músicas com voice-leading e tablatura</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Must</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Integra prática harmônica com áudio e tablatura (🟢)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Visão grade de 7 acordes lado a lado e alternância <code>arp</code>/<code>strum</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Should</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Facilita comparação visual e estudo rítmico (🟢)</td></tr>
+</table></div>
+<blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Prioridade inferida por frequência de chamada e posição na cadeia de dependências.</blockquote>
+<h3>Rastreabilidade de Código</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Arquivo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Funções / Constantes</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Cobertura</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:3932-4240</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>MATRIX_DEFS</code>, <code>HARMONIC_FIELDS</code>, <code>SONG_PRESETS</code>, <code>TRIAD_STRING_SETS</code>, <code>mcState</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:4242-4470</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getMatrixBaseFret</code>, <code>getMatrixChordData</code>, <code>buildVerticalMatrixSvg</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:4475-4907</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getTriadInversionsForDegree</code>, <code>buildVerticalTriadSvg</code>, <code>renderTriadsExplorer</code>, <code>playTriadOccurrence</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:4912-5503</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>renderTab2Controls</code>, <code>renderTab2DegreeGrid</code>, <code>renderMatrixDisplay</code>, <code>getResolvedSongSteps</code>, <code>playMcSong</code>, <code>refreshTab2</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div></div>
+        </details>
+        <details style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Design Técnico e Estado Interno (design.md)</summary>
+            <div data-section="design" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Especificação técnica da unit <code>matrizes-caged-triades</code> — Aba 2 (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Interface</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Símbolo</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Assinatura</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Retorno</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Observação</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getMatrixBaseFret</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>number</code> (<code>1..12</code>)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Calcula casa base da caixa a partir de <code>minorRoot</code>, <code>refStr</code> e <code>refOffset</code> (<code>L4242</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getMatrixChordData</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(degIdx: number)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>MatrixChordData</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Resolve nome, variante, dedos e notas MIDI de um grau dentro da matriz (<code>L4251</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>buildVerticalMatrixSvg</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">`(svgEl: SVGElement, activeChordData?: MatrixChordData\</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">null, isMini?: boolean)`</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Desenha caixa vertical de 4 casas (<code>250×295</code> ou mini <code>210×255</code>, <code>L4298</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getTriadInversionsForDegree</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(degIdx: number)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>TriadInversion[3]</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Busca proceduralmente todas as ocorrências válidas das 3 inversões (<code>L4475</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>buildVerticalTriadSvg</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(svgEl: SVGElement, invData: TriadInversion)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Desenha diagrama vertical <code>220×260</code> colorido por função tonal (<code>L4560</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>renderTriadsExplorer</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Renderiza 3 inversões + braço horizontal completo ou grade dos 7 graus (<code>L4702</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>getResolvedSongSteps</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>ResolvedSongStep[]</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Resolve passos de <code>mcState.songSeq</code> (direto na matriz ou por voice-leading em tríades, <code>L5181</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>playChordData</code> / <code>playTriadOccurrence</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>(data, delayOffsetSec?, svgSelector?)</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Reproduz arpejo (<code>arp</code>) ou batida (<code>strum</code>, passo <code>45ms</code>) sincronizados (<code>L5109</code>, <code>L4853</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>playMcSong</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Sequencia todos os passos de <code>mcState.songSeq</code> a cada <code>(60 / bpm) * 2200 ms</code> (<code>L5324</code>)</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>refreshTab2</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>()</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>void</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Pipeline completo da Aba 2 (<code>L5493</code>)</td></tr>
+</table></div>
+<h3>Fluxo Principal</h3>
+<p>1. Controles da Aba 2 atualizam <code>mcState</code> e invocam <code>refreshTab2()</code> (<code>L5493</code>): <code>stopAudio()</code> → <code>renderTab2Controls()</code> → <code>renderTab2DegreeGrid()</code> → (<code>renderMatrixDisplay()</code> ou <code>renderTriadsExplorer()</code>) → <code>renderMatrixSongSection()</code>. (🟢 CONFIRMADO)</p>
+<p>2. Em <code>subMode === &quot;matrix&quot;</code>: <code>getMatrixBaseFret()</code> determina as 4 casas <code>[baseFret..baseFret+3]</code>; <code>buildVerticalMatrixSvg()</code> desenha todos os pontos da escala da matriz e destaca em verde os pontos pertencentes à variação ativa (<code>variantByDeg[degIdx]</code>). (🟢 CONFIRMADO)</p>
+<p>3. Em <code>subMode === &quot;triads&quot;</code>: <code>getTriadInversionsForDegree()</code> varre casas <code>1..16</code> na corda grave do conjunto (<code>setCfg.strings[0]</code>), encontra as duas outras notas em <code>[max(1, f0-3), min(18, f0+4)]</code>, filtra por <code>maxF - minF &lt;= 4</code> e renderiza os 3 diagramas verticais + polígonos no braço horizontal <code>#triadFretboardSvg</code>. (🟢 CONFIRMADO)</p>
+<p>4. Em <code>renderMatrixSongSection()</code>: <code>getResolvedSongSteps()</code> gera cards clicáveis e tablatura ASCII (<code>col += 6</code> por compasso com separador <code>&quot;|&quot;</code>). (🟢 CONFIRMADO)</p>
+<h3>Fluxos Alternativos</h3>
+<ul>
+<li><strong>Modo <code>selectedCard === &quot;base&quot;</code>:</strong> exibe todas as notas da matriz base colorindo tônicas menores de azul (<code>#00b4d8</code>) e maiores de amarelo (<code>#f59e0b</code>); ao tocar (<code>playActiveTab2Chord</code>), toca apenas a tônica menor seguida da tônica maior após <code>450ms</code> (<code>L5158-L5166</code>). (🟢 CONFIRMADO)</li>
+<li><strong>Visualização <code>viewMode === &quot;grid&quot;</code>:</strong> oculta o palco individual e renderiza 7 mini-cards lado a lado (<code>#miniSvg_0..6</code> ou <code>#all7TriadSvg_0..6</code>), cada um clicável para selecionar e ouvir (<code>L4709</code>, <code>L5036</code>). (🟢 CONFIRMADO)</li>
+<li><strong>Troca de modo (<code>setMcMode</code>):</strong> reseta <code>selectedCard = &quot;base&quot;</code>, <code>triadDegIdx = 0</code>, zera <code>variantByDeg</code> e carrega o primeiro preset do modo (<code>SONG_PRESETS[m][0]</code>, <code>L5400</code>). (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Dependências</h3>
+<ul>
+<li><strong><code>core-audio-theme</code></strong> — <code>NOTES</code>, <code>NOTE_NAMES_PT</code>, <code>STRINGS</code>, <code>playMidiNote</code>, <code>stopAudio</code>, <code>playbackTimers</code>, <code>buildFretboardBase</code>, <code>formatTabLine</code>. (🟢 CONFIRMADO)</li>
+<li><strong>Exportação implícita para <code>worship-studio</code>:</strong> <code>HARMONIC_FIELDS</code> (<code>L4181</code>) é lido diretamente pelo módulo <code>worship-studio</code>. (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Decisões de Design Identificadas</h3>
+<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;">
+<tr><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Decisão</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Evidência no código</th><th style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Confiança</th></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Matrizes pré-definidas estaticamente (<code>MATRIX_DEFS</code>) enquanto tríades são computadas proceduralmente</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:3932, 4475</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Voice-leading heurístico por menor distância média ponderada ao centro do braço (casa 6,5)</td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:5196-5217</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+<tr><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">Arpejo padrão de 4 notas em padrão sobe-desce <code>[0,1,2,3,2,1]</code> e de 3 notas <code>[0,1,2,1]</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;"><code>sistema-estudo-guitarra-v30.html:4857, 5115-5117</code></td><td style="border:1px solid var(--border,#cbd5e1);padding:6px 10px;text-align:left;">🟢</td></tr>
+</table></div>
+<h3>Estado Interno</h3>
+<p>Objeto global <code>mcState</code> (<code>L4223</code>) em memória:</p>
+<ul>
+<li><code>key</code> (<code>5</code> = F), <code>mode</code> (<code>&quot;major&quot;|&quot;minor&quot;</code>), <code>subMode</code> (<code>&quot;matrix&quot;|&quot;triads&quot;</code>), <code>matrixType</code> (<code>&quot;am_c&quot;|&quot;em_g&quot;|&quot;dm_f&quot;|&quot;cm_eb&quot;|&quot;gm_bb&quot;</code>), <code>viewMode</code> (<code>&quot;single&quot;|&quot;grid&quot;</code>), <code>selectedCard</code> (<code>&quot;base&quot;|0..6</code>), <code>variantByDeg</code> (<code>number[7]</code>), <code>dotLabel</code> (<code>&quot;finger&quot;|&quot;degree&quot;|&quot;note&quot;</code>), <code>muteEnabled</code> (<code>boolean</code>), <code>triadSet</code> (<code>&quot;high&quot;|&quot;mid&quot;|&quot;low&quot;|&quot;spread&quot;</code>), <code>triadDegIdx</code> (<code>0..6</code>), <code>triadInvIdx</code> (<code>0..2</code>), <code>playFeel</code> (<code>&quot;arp&quot;|&quot;strum&quot;</code>), <code>bpm</code> (<code>74</code>), <code>songSeq</code> (<code>number[]</code>), <code>activePresetIdx</code> (<code>number</code>). (🟢 CONFIRMADO)</li>
+</ul>
+<h3>Observabilidade</h3>
+<p>Sem logs ou telemetria; feedback em <code>#mcHoverReadout</code>, <code>#mcBoxFretPill</code> e <code>#mcMuteHint</code>. (🟢 CONFIRMADO)</p>
+<h3>Riscos e Lacunas</h3>
+<ul>
+<li>🟡 <strong>Acoplamento de <code>mcState.muteEnabled</code>:</strong> controla tanto silenciar áudio (<code>L2194</code>) quanto desenhar <code>X</code> nas cordas abafadas (<code>L4363</code>, <code>L4620</code>); em uma refatoração, separar <code>audioMuted</code> de <code>showMutedStrings</code>.</li>
+<li>🟡 <strong>Duplicação de SVG vertical:</strong> <code>buildVerticalMatrixSvg</code> e <code>buildVerticalTriadSvg</code> duplicam lógica de grade vertical de 4 casas.</li>
+</ul></div>
+        </details>
+        <details style="border:1px solid var(--border,#d0d7de);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;">Tarefas de Implementação e Testes (tasks.md)</summary>
+            <div data-section="tasks" style="margin-top:12px;"><blockquote style="border-left:3px solid var(--border,#94a3b8);padding-left:12px;opacity:0.85;">Roteiro de tarefas executáveis para reimplementação da unit <code>matrizes-caged-triades</code> (Reversa Writer v1.2.0 — <code>doc_level: essencial</code>).</blockquote>
+<h3>Pré-requisitos</h3>
+<ul>
+<li>[ ] Unit <code>core-audio-theme</code> implementada</li>
+<li>[ ] Containers <code>#viewChords</code>, <code>#subViewMatrix</code>, <code>#subViewTriads</code>, <code>#mcMainVerticalSvg</code> e <code>#triadFretboardSvg</code> presentes no DOM</li>
+</ul>
+<h3>Tarefas</h3>
+<ul>
+<li>[ ] <strong>T-01</strong>, Definir <code>HARMONIC_FIELDS</code>, <code>MATRIX_DEFS</code> (5 matrizes × 7 graus), <code>SONG_PRESETS</code>, <code>TRIAD_STRING_SETS</code> e estado <code>mcState</code></li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:3932-4240</code></li>
+<li>Critério de pronto: Todas as 5 matrizes, 7 graus maiores/menores, 4 conjuntos de tríades e presets completos e validados</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-02</strong>, Implementar cálculo de matrizes e renderizador vertical (<code>getMatrixBaseFret</code>, <code>getMatrixChordData</code>, <code>buildVerticalMatrixSvg</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:4242-4470</code></li>
+<li>Critério de pronto: Casa base nunca cai em <code>0</code> (converte para <code>12</code>), acordes <code>V/3ª</code> formatam barra correta e diagrama renderiza modos base, acorde único e mini-grid</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-03</strong>, Implementar motor procedural de tríades/inversões e renderizadores (<code>getTriadInversionsForDegree</code>, <code>buildVerticalTriadSvg</code>, <code>renderTriadsExplorer</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:4475-4851</code></li>
+<li>Critério de pronto: Gera as 3 inversões fechadas e <em>spread</em> com abertura <code>&lt;= 4</code> casas e renderiza 3 diagramas + braço completo ou 7 acordes lado a lado</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-04</strong>, Implementar sequenciador de músicas com voice-leading e players (<code>getResolvedSongSteps</code>, <code>renderMatrixSongSection</code>, <code>playChordData</code>, <code>playTriadOccurrence</code>, <code>playMcSong</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:4853-5390</code></li>
+<li>Critério de pronto: Limite FIFO de 8 acordes, voice-leading suave em tríades, tablatura alinhada e reprodução <code>arp</code>/<code>strum</code></li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<ul>
+<li>[ ] <strong>T-05</strong>, Implementar controles unificados e orquestração da Aba 2 (<code>renderTab2Controls</code>, <code>renderTab2DegreeGrid</code>, setters e <code>refreshTab2</code>)</li>
+<li>Origem no legado: <code>sistema-estudo-guitarra-v30.html:4912-5503</code></li>
+<li>Critério de pronto: Todos os seletores de tom, modo, submodo, matriz, visão, rótulo, mudo e BPM sincronizados</li>
+<li>Confiança: 🟢 CONFIRMADO</li>
+</ul>
+<h3>Tarefas de Teste</h3>
+<ul>
+<li>[ ] <strong>TT-01</strong>, Testar <code>getMatrixBaseFret()</code> para os 12 tons × 5 matrizes verificando retorno sempre em <code>[1, 12]</code></li>
+<li>[ ] <strong>TT-02</strong>, Testar <code>getTriadInversionsForDegree()</code> em todos os 7 graus × 4 conjuntos confirmando exatamente 3 inversões com <code>maxF - minF &lt;= 4</code></li>
+<li>[ ] <strong>TT-03</strong>, Testar <code>getResolvedSongSteps()</code> em modo <code>triads</code> garantindo continuidade de voice-leading (<code>minFret &gt;= 2 &amp;&amp; maxFret &lt;= 13</code>)</li>
+<li>[ ] <strong>TT-04</strong>, Testar limite FIFO em <code>addDegToSong()</code> ao adicionar 9 acordes</li>
+</ul>
+<h3>Ordem Sugerida</h3>
+<p>1. <strong>T-01</strong> (dados e <code>HARMONIC_FIELDS</code>, desbloqueando também <code>worship-studio</code>)</p>
+<p>2. <strong>T-02</strong> e <strong>T-03</strong> (motores independentes de matrizes e tríades)</p>
+<p>3. <strong>T-04</strong> → <strong>T-05</strong> (sequenciador, players e integração de UI)</p>
+<h3>Lacunas Pendentes (🔴)</h3>
+<p>Nenhuma lacuna pendente. <em>(Decisão validada em <code>questions.md#pergunta-2</code> 🟢: desacoplar <code>mcState.muteEnabled</code> e sempre exibir os marcadores <code>X</code> nas cordas abafadas, igual à Aba 4.)</em></p></div>
+        </details>
+    </section>
+</article>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="feature-matrizes-caged-triades">
+        <h3>Features do Estúdio</h3><ul><li><a href="core-audio-theme.html">Core: Áudio, Tema e Base SVG</a></li><li><a href="matrizes-caged-triades.html" aria-current="page" style="font-weight:700;">Aba 2: Matrizes CAGED e Tríades</a></li><li><a href="montador-cifra.html">Aba 4: Montador de Cifra CAGED</a></li><li><a href="pentatonica.html">Aba 1: Pentatônica e Células Geométricas</a></li><li><a href="worship-studio.html">Aba 3: Worship Studio e Ambient Pad</a></li></ul>
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-12-10T02:52:17.630713+00:00">2026-12-10</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../../_reversa_sdd/matrizes-caged-triades/requirements.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/nav.js"></script>
+    <script src="../assets/js/sidebar.js"></script>
+    
+</body>
+</html>

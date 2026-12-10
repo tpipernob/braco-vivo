@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T02:38:43.774185+00:00",
+  "sections": {
+    "1. Propósito": "O **Pentatonica** (\"Estúdio de Guitarra — Pentatônica, Matrizes CAGED & Tríades\") é uma aplicação web interativa e offline para estudo prático de guitarra que visualiza escalas, matrizes CAGED, tríades, voicings worship e cifras transpostas diretamente no braço do instrumento com síntese de áudio e tablaturas em tempo real (🟢 CONFIRMADO). Destina-se a guitarristas estudantes e músicos práticos — especialmente em contextos de solo/improviso, harmonia CAGED, MPB e guitarra Worship (🟡 INFERIDO pelo conteúdo das abas e presets). Resolve a dificuldade de conectar teoria musical, digitação geométrica nas 5 regiões do braço e percepção auditiva sem depender de internet, DAW ou aplicativos pagos (🟡 INFERIDO).",
+    "2. Entidades centrais": "1. **Tonalidade / Campo Harmônico (`NOTES`, `HARMONIC_FIELDS`)** — Define o tom ativo (12 notas), o modo (Maior/Menor) e os 7 graus harmônicos que parametrizam cálculos de notas e intervalos nos módulos de estudo. Relaciona-se com Shapes CAGED (1:N) e Voicings/Acordes (1:N). 🟢 CONFIRMADO\n2. **Braço da Guitarra (`STRINGS`, posição corda × casa × MIDI)** — Representa a grade física de 6 cordas e casas que converte intervalos musicais em coordenadas visuais SVG e frequências MIDI para áudio. Relaciona-se com Voicings/Acordes (1:N) e Shapes CAGED (1:N). 🟢 CONFIRMADO\n3. **Shape / Matriz CAGED (`SHAPE_OFFSETS`, `MATRIX_DEFS`, `WORSHIP_CAGED_MATRICES`, `CAGED_TEMPLATES`)** — Modela os 5 formatos regionais (C, A, G, E, D) usados como eixo comum para localizar pentatônicas, acordes, voicings worship e cifras no braço. Relaciona-se com Voicings/Acordes (1:N) e Tonalidade (N:1). 🟢 CONFIRMADO\n4. **Voicing / Acorde / Tríade (`GEOMETRIC_CELLS`, `TRIAD_STRING_SETS`, `WORSHIP_TEMPLATES`)** — Agrupamento concreto de notas tocáveis (corda, casa, intervalo, tônica/baixo) renderizado em diagramas verticais, comparado em transições A/B e reproduzido pelo motor de áudio. Relaciona-se com Braço da Guitarra (N:M) e Progressão/Cifra (N:M). 🟢 CONFIRMADO\n5. **Progressão / Cifra (`SONG_PRESETS`, `WORSHIP_PRESETS`, `cfState`)** — Sequência ordenada de graus ou acordes extraídos de texto livre (`parseCifraText`) que dirige o sequenciador rítmico por BPM e a geração de tablaturas. Relaciona-se com Voicings/Acordes (1:N) e Tonalidade (N:1). 🟢 CONFIRMADO\n\n### Relações (formato lista)\n\n- `Tonalidade/CampoHarmônico --1:N--> Shape/MatrizCAGED`\n- `Tonalidade/CampoHarmônico --1:N--> Voicing/Acorde/Tríade`\n- `Shape/MatrizCAGED --1:N--> Voicing/Acorde/Tríade`\n- `Voicing/Acorde/Tríade --N:M--> BraçoDaGuitarra(Posição)`\n- `Progressão/Cifra --1:N--> Voicing/Acorde/Tríade`",
+    "3. Decisões fundadoras": "### D1. Entregar a aplicação como arquivo HTML único autônomo (zero build, zero dependências)\n- **Evidência:** `sistema-estudo-guitarra-v30.html` (rodapé `L2091`: *\"Arquivo autônomo HTML5 + Web Audio API • Funciona offline em computadores, tablets e smartphones\"* e 0 imports/CDNs).\n- **Implicação:** Permite distribuição e execução offline imediata em qualquer navegador, mas concentra 7.872 linhas em um único arquivo monolítico sem bundler, testes automatizados ou versionamento Git.\n- **Confiança:** 🟢 CONFIRMADO\n\n### D2. Gerar todo o áudio via Web Audio API e todos os diagramas via SVG dinâmico\n- **Evidência:** `sistema-estudo-guitarra-v30.html` (`L2182–L2360` motor MIDI/SVG base; `L5830–L5910` Ambient Pad Worship).\n- **Implicação:** Elimina completamente assets estáticos (MP3/PNG), viabilizando transposição instantânea em 12 tonalidades e qualquer BPM, ao custo de depender dos osciladores nativos do navegador para o timbre.\n- **Confiança:** 🟢 CONFIRMADO\n\n### D3. Organizar o estúdio em 4 abas funcionais sobre o eixo CAGED com estado volátil em memória\n- **Evidência:** `sistema-estudo-guitarra-v30.html` (`state`, `mcState`, `wsState`, `cfState` em `L2543`, `L4223`, `L5809`, `L6994`; `localStorage` apenas para `\"pentatonica_theme\"` em `L2134`).\n- **Implicação:** Mantém cada módulo independente e sem necessidade de backend ou banco de dados, porém cifras digitadas, progressões montadas e ajustes de estudo não persistem entre sessões.\n- **Confiança:** 🟢 CONFIRMADO",
+    "4. Lacunas": "- 🔴 **LACUNA — Histórico e retenção dos 26 arquivos anteriores (`v1`–`v29`):** Não há repositório Git nem README explicando se alguma versão anterior (como a `v17` de 12.081 linhas) contém funcionalidades removidas que ainda precisam ser preservadas ou se apenas a `v30` é fonte de verdade. *Pergunta sugerida: \"A `sistema-estudo-guitarra-v30.html` é a única versão oficial a documentar, ou algum recurso da `v17`/anteriores deve ser resgatado?\"*\n- 🔴 **LACUNA — Público-alvo e modelo de uso:** Não há documentação indicando se o aplicativo é uma ferramenta de estudo pessoal ou um produto/material didático distribuído a alunos. *Pergunta sugerida: \"O Pentatonica é voltado para uso pessoal ou para distribuição a outros guitarristas/alunos?\"*",
+    "5. Como ler esse documento": "Esse `soul.md` é uma síntese, não substitui:\n- `inventory.md` (Scout) para mapeamento de superfície\n- `code-analysis.md` (Archaeologist) para detalhes módulo a módulo\n- `domain.md` (Detective) para regras de negócio implícitas\n- `architecture.md` (Architect) para diagramas C4 e ERD completo"
+  },
+  "concepts": [
+    {
+      "term": "Tonalidade / Campo Harmônico (`NOTES`, `HARMONIC_FIELDS`)",
+      "slug": "tonalidade-campo-harmonico-notes-harmonic-fields",
+      "category": "Entidade Central",
+      "definition": "Define o tom ativo (12 notas), o modo (Maior/Menor) e os 7 graus harmônicos que parametrizam cálculos de notas e intervalos nos módulos de estudo. Relaciona-se com Shapes CAGED (1:N) e Voicings/Acordes (1:N). 🟢 CONFIRMADO"
+    },
+    {
+      "term": "Braço da Guitarra (`STRINGS`, posição corda × casa × MIDI)",
+      "slug": "braco-da-guitarra-strings-posicao-corda-casa-midi",
+      "category": "Entidade Central",
+      "definition": "Representa a grade física de 6 cordas e casas que converte intervalos musicais em coordenadas visuais SVG e frequências MIDI para áudio. Relaciona-se com Voicings/Acordes (1:N) e Shapes CAGED (1:N). 🟢 CONFIRMADO"
+    },
+    {
+      "term": "Shape / Matriz CAGED (`SHAPE_OFFSETS`, `MATRIX_DEFS`, `WORSHIP_CAGED_MATRICES`, `CAGED_TEMPLATES`)",
+      "slug": "shape-matriz-caged-shape-offsets-matrix-defs-worship-caged-matrices-caged-templates",
+      "category": "Entidade Central",
+      "definition": "Modela os 5 formatos regionais (C, A, G, E, D) usados como eixo comum para localizar pentatônicas, acordes, voicings worship e cifras no braço. Relaciona-se com Voicings/Acordes (1:N) e Tonalidade (N:1). 🟢 CONFIRMADO"
+    },
+    {
+      "term": "Voicing / Acorde / Tríade (`GEOMETRIC_CELLS`, `TRIAD_STRING_SETS`, `WORSHIP_TEMPLATES`)",
+      "slug": "voicing-acorde-triade-geometric-cells-triad-string-sets-worship-templates",
+      "category": "Entidade Central",
+      "definition": "Agrupamento concreto de notas tocáveis (corda, casa, intervalo, tônica/baixo) renderizado em diagramas verticais, comparado em transições A/B e reproduzido pelo motor de áudio. Relaciona-se com Braço da Guitarra (N:M) e Progressão/Cifra (N:M). 🟢 CONFIRMADO"
+    },
+    {
+      "term": "Progressão / Cifra (`SONG_PRESETS`, `WORSHIP_PRESETS`, `cfState`)",
+      "slug": "progressao-cifra-song-presets-worship-presets-cfstate",
+      "category": "Entidade Central",
+      "definition": "Sequência ordenada de graus ou acordes extraídos de texto livre (`parseCifraText`) que dirige o sequenciador rítmico por BPM e a geração de tablaturas. Relaciona-se com Voicings/Acordes (1:N) e Tonalidade (N:1). 🟢 CONFIRMADO"
+    },
+    {
+      "term": "Sistema CAGED",
+      "slug": "sistema-caged",
+      "category": "Domínio Musical",
+      "definition": "Organização do braço da guitarra em 5 regiões/formatos móveis (`C`, `A`, `G`, `E`, `D`) usada como eixo comum em todas as 4 abas do estúdio."
+    },
+    {
+      "term": "Shape Pentatônico (1–5)",
+      "slug": "shape-pentatonico-1-5",
+      "category": "Domínio Musical",
+      "definition": "Cada uma das 5 digitações de 2 notas por corda da escala pentatônica ao longo do braço (`SHAPE_OFFSETS`), sempre referenciadas à relativa menor."
+    },
+    {
+      "term": "Âncora / Pivô na Corda A",
+      "slug": "ancora-pivo-na-corda-a",
+      "category": "Domínio Musical",
+      "definition": "Mecanismo da Aba 1 que fixa a tônica na 5ª corda (`A`) para conectar o shape que recua (tônica à direita) com o shape que avança (tônica à esquerda)."
+    },
+    {
+      "term": "Célula Geométrica",
+      "slug": "celula-geometrica",
+      "category": "Domínio Musical",
+      "definition": "Um dos 7 polígonos/motivos móveis da pentatônica (Trapézio, Casinha, Albert King, Triângulo Híbrido, Zigue-Zague, Extensão Blue Note, Retângulo Agudo) combináveis no braço."
+    },
+    {
+      "term": "Mapa Fantasma (Ghost Map)",
+      "slug": "mapa-fantasma-ghost-map",
+      "category": "Domínio Musical",
+      "definition": "Camada discreta de notas da escala completa renderizadas ao fundo do braço para contextualizar o shape ou célula isolada."
+    },
+    {
+      "term": "Matriz CAGED (Aba 2)",
+      "slug": "matriz-caged-aba-2",
+      "category": "Domínio Musical",
+      "definition": "Grade vertical fechada de 4 casas (`am_c`, `em_g`, `dm_f`, `cm_eb`, `gm_bb`) contendo os 7 graus do campo harmônico sem deslocar a mão."
+    },
+    {
+      "term": "Spread Triad (Tríade Aberta)",
+      "slug": "spread-triad-triade-aberta",
+      "category": "Domínio Musical",
+      "definition": "Tríade nas cordas `D–G–e` pulando a corda `B`, deslocando a terça uma oitava acima para sonoridade cristalina típica do Worship moderno."
+    },
+    {
+      "term": "Dedo Pivô (Aba 3)",
+      "slug": "dedo-pivo-aba-3",
+      "category": "Domínio Musical",
+      "definition": "Nota exatamente na mesma corda e casa compartilhada entre dois ou mais graus do campo harmônico ativo, destacada com anel roxo."
+    },
+    {
+      "term": "Acorde de Passagem (`V/3ª`)",
+      "slug": "acorde-de-passagem-v-3",
+      "category": "Domínio Musical",
+      "definition": "Inversão do acorde dominante com a terça no baixo (ex.: `D/F#` em Sol Maior) mapeada sobre o grau `vii°` (ou `ii°` no modo menor) para criar condução descendente `I → V/3ª → vi`."
+    },
+    {
+      "term": "Ambient Pad",
+      "slug": "ambient-pad",
+      "category": "Domínio Musical",
+      "definition": "Tapete harmônico contínuo (tônica + 5ª + oitava) sintetizado em tempo real via Web Audio API no Worship Studio."
+    },
+    {
+      "term": "Voice-Leading Automático",
+      "slug": "voice-leading-automatico",
+      "category": "Domínio Musical",
+      "definition": "Heurística presente no sequenciador de tríades (Aba 2) e no modo `Auto` do Montador de Cifra (Aba 4) que escolhe a inversão/shape com menor salto médio de casas."
+    }
+  ]
+}

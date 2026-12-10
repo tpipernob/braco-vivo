@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulos e Dependências | Pentatonica</title>
+
+    <!-- Meta-tags do Reversa para auto-discovery -->
+    <meta name="reversa-category" content="diagram">
+    <meta name="reversa-template" content="modulos">
+    <meta name="reversa-source-md" content="../_reversa_sdd/code-analysis.md">
+    <meta name="reversa-producer-agent" content="reversa-docs-mapper">
+    <meta name="reversa-generated-at" content="2026-12-10T02:51:23.768576+00:00">
+    <meta name="reversa-schema-version" content="1">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/vendor/d3.v7.min.js"></script>
+</head>
+<body data-style="sober" data-page="modulos">
+
+    <header class="reversa-doc-header">
+        <a class="reversa-doc-logo" href="index.html" aria-label="Início">
+            <span class="seal" aria-hidden="true"><svg class="seal-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="28" height="28" role="img" aria-label="Selo generativo Pentatonica">
+<rect width="800" height="800" rx="160" fill="#1e293b"/>
+<circle cx="400" cy="400" r="330" fill="none" stroke="#0f766e" stroke-width="16" opacity="0.55"/>
+<circle cx="400" cy="400" r="130" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.28" transform="rotate(301.5 400 400)"/>
+<circle cx="400" cy="400" r="230" fill="none" stroke="#f1f5f9" stroke-width="18" stroke-dasharray="none" opacity="0.36" transform="rotate(197.8 400 400)"/>
+<circle cx="400" cy="400" r="320" fill="none" stroke="#38bdf8" stroke-width="18" stroke-dasharray="none" opacity="0.44" transform="rotate(331.3 400 400)"/>
+<polygon points="407.6,255.2 540.1,362.4 479.0,521.6 308.8,512.7 264.6,348.1" fill="#0f766e" fill-opacity="0.32" stroke="#f1f5f9" stroke-width="20" stroke-linejoin="round"/>
+<circle cx="328.8" cy="712.0" r="22.0" fill="#c2785c" opacity="0.95"/>
+<circle cx="113.1" cy="541.7" r="22.0" fill="#f1f5f9" opacity="0.75"/>
+<circle cx="418.7" cy="629.2" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="707.2" cy="310.4" r="22.0" fill="#f1f5f9" opacity="0.95"/>
+<circle cx="626.2" cy="358.5" r="22.0" fill="#38bdf8" opacity="0.75"/>
+<circle cx="618.2" cy="634.1" r="22.0" fill="#c2785c" opacity="0.75"/>
+<circle cx="653.4" cy="595.4" r="22.0" fill="#38bdf8" opacity="0.95"/>
+<circle cx="400" cy="400" r="44" fill="#c2785c"/>
+<circle cx="400" cy="400" r="18" fill="#f1f5f9"/>
+</svg></span>
+            <span class="project-name">Pentatonica</span>
+        </a>
+        <nav class="reversa-doc-nav" aria-label="Seções da documentação">
+            <a href="index.html" data-page-id="index">Visão geral</a>
+            <a href="arquitetura.html" data-page-id="arquitetura">Arquitetura 3D</a>
+            <a href="modulos.html" data-page-id="modulos">Módulos</a>
+            <a href="topologia.html" data-page-id="topologia">Topologia</a>
+            <a href="metricas.html" data-page-id="metricas">Métricas</a>
+            <a href="glossario.html" data-page-id="glossario">Glossário</a>
+            <a href="deck.html" data-page-id="deck">Deck</a>
+        </nav>
+        <div class="reversa-doc-toolbar">
+            <button type="button" class="theme-toggle" aria-label="Alternar tema">
+                <span class="theme-toggle-label">Tema</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="reversa-doc-main" role="main">
+        <div class="reversa-doc-payload">
+            <h1 class="reversa-doc-title">Módulos e Dependências</h1>
+            <section class="reversa-doc-graph-stage" data-mode="force-directed" style="position:relative;border:1px solid var(--border, #d0d7de);border-radius:10px;overflow:hidden;background:#0f172a;">
+    <svg id="d3-canvas" class="reversa-doc-d3-canvas" aria-label="Mapa de módulos" style="width:100%;height:560px;display:block;"></svg>
+    <div id="graph-tooltip" style="position:absolute;top:12px;left:12px;background:rgba(15,23,42,0.92);color:#f8fafc;padding:10px 14px;border-radius:8px;font-size:13px;pointer-events:none;border:1px solid rgba(148,163,184,0.35);max-width:360px;">
+        <strong>Grafo de Dependências (D3)</strong><br>Arraste nós, use o scroll para zoom ou passe o mouse sobre um módulo para ver conexões e ciclos.
+    </div>
+</section>
+
+<details class="reversa-doc-graph-legend" open style="margin-top:16px;">
+    <summary>Legenda</summary>
+    <ul>
+        <li><strong>Nó:</strong> bloco lógico de <code>sistema-estudo-guitarra-v30.html</code>. Raio proporcional ao LOC.</li>
+        <li><strong>Aresta:</strong> referência estática de símbolos entre blocos. Espessura proporcional ao peso.</li>
+        <li><strong>Borda vermelha:</strong> bloco participante de acoplamento cíclico detectado em <code>deps.json.cycles</code> (ex.: <code>core-audio-theme</code> lendo flags de estado e funções <code>refresh*</code> das 4 abas).</li>
+    </ul>
+</details>
+        </div>
+    </main>
+
+    <aside class="reversa-doc-sidebar" aria-label="Controles" data-page="modulos">
+        <h3>Filtros do Grafo</h3>
+<div class="sidebar-group">
+    <label for="f-lang">Linguagem</label>
+    <select id="f-lang" data-param="language" data-default="all">
+        <option value="all">Todas</option>
+        <option value="js">JavaScript</option>
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+    </select>
+</div>
+<div class="sidebar-group">
+    <label for="f-type">Tipo</label>
+    <select id="f-type" data-param="type" data-default="all">
+        <option value="all">Todos</option>
+        <option value="core">Core</option>
+        <option value="engine">Engine</option>
+        <option value="data">Data</option>
+        <option value="ui">UI</option>
+    </select>
+</div>
+<div class="sidebar-group">
+    <label for="f-charge">Força de repulsão</label>
+    <input id="f-charge" type="range" min="-900" max="-120" step="20" value="-420" data-param="charge" data-default="-420">
+</div>
+<div class="sidebar-group">
+    <label for="f-dist">Distância mínima</label>
+    <input id="f-dist" type="range" min="60" max="240" step="10" value="120" data-param="distance" data-default="120">
+</div>
+<div class="sidebar-actions" style="margin-top:12px;">
+    <button type="button" data-action="reset">Reset</button>
+</div>
+    </aside>
+
+    <footer class="reversa-doc-footer">
+        <span class="reversa-doc-footer-text">
+            Gerado por Reversa em <time datetime="2026-12-10T02:51:23.768576+00:00">2026-12-10</time>
+        </span>
+        <span class="reversa-doc-footer-sep" aria-hidden="true">·</span>
+        <a href="../_reversa_sdd/code-analysis.md" class="reversa-doc-source-link">Fonte em markdown</a>
+    </footer>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/sidebar.js"></script>
+    <script>
+(function () {
+    "use strict";
+    if (typeof d3 === "undefined") return;
+    const svgEl = document.getElementById("d3-canvas");
+    const tooltip = document.getElementById("graph-tooltip");
+    const deps = (window.RV_DATA && window.RV_DATA.deps) ? window.RV_DATA.deps : { nodes: [], edges: [], cycles: [] };
+    const width = svgEl.clientWidth || 920;
+    const height = svgEl.clientHeight || 560;
+
+    const cycleNodes = new Set();
+    (deps.cycles || []).forEach(function (cyc) { cyc.forEach(function (id) { cycleNodes.add(id); }); });
+
+    const folderColor = d3.scaleOrdinal()
+        .domain(["core-audio-theme", "pentatonica", "matrizes-caged-triades", "worship-studio", "montador-cifra", "views", "styles"])
+        .range(["#38bdf8", "#22c55e", "#10b981", "#f59e0b", "#a78bfa", "#64748b", "#94a3b8"]);
+
+    const svg = d3.select(svgEl).attr("viewBox", [0, 0, width, height]);
+    const gRoot = svg.append("g");
+    svg.call(d3.zoom().scaleExtent([0.35, 3]).on("zoom", function (ev) { gRoot.attr("transform", ev.transform); }));
+
+    svg.append("defs").append("marker")
+        .attr("id", "rv-arrow").attr("viewBox", "0 -5 10 10").attr("refX", 24).attr("refY", 0)
+        .attr("markerWidth", 6).attr("markerHeight", 6).attr("orient", "auto")
+        .append("path").attr("d", "M0,-5L10,0L0,5").attr("fill", "#64748b");
+
+    let sim = null;
+    const filters = { language: "all", type: "all", charge: -420, distance: 120 };
+
+    function render() {
+        gRoot.selectAll("*").remove();
+        const nodes = (deps.nodes || []).filter(function (n) {
+            if (filters.language !== "all" && n.language !== filters.language) return false;
+            if (filters.type !== "all" && n.type !== filters.type) return false;
+            return true;
+        }).map(function (n) { return Object.assign({}, n); });
+
+        const allowed = new Set(nodes.map(function (n) { return n.id; }));
+        const links = (deps.edges || []).filter(function (e) {
+            return allowed.has(e.source) && allowed.has(e.target);
+        }).map(function (e) { return Object.assign({}, e); });
+
+        const link = gRoot.append("g").attr("stroke", "#475569").attr("stroke-opacity", 0.55)
+            .selectAll("line").data(links).join("line")
+            .attr("stroke-width", function (d) { return Math.min(4.5, 1 + Math.sqrt(d.weight || 1)); })
+            .attr("marker-end", "url(#rv-arrow)");
+
+        const node = gRoot.append("g").selectAll("g").data(nodes).join("g").style("cursor", "grab");
+
+        node.append("circle")
+            .attr("r", function (d) { return Math.max(9, Math.min(26, 6 + Math.sqrt(d.loc || 20) * 0.65)); })
+            .attr("fill", function (d) { return folderColor(d.folder); })
+            .attr("stroke", function (d) { return cycleNodes.has(d.id) ? "#ef4444" : "#f8fafc"; })
+            .attr("stroke-width", function (d) { return cycleNodes.has(d.id) ? 3 : 1.4; });
+
+        node.append("text")
+            .text(function (d) { return d.name; })
+            .attr("x", 0).attr("y", function (d) { return Math.max(9, Math.min(26, 6 + Math.sqrt(d.loc || 20) * 0.65)) + 13; })
+            .attr("text-anchor", "middle").attr("fill", "#e2e8f0").attr("font-size", "11px").attr("font-weight", "600");
+
+        node.on("mouseover", function (ev, d) {
+            const inCount = links.filter(function (l) { return (l.target.id || l.target) === d.id; }).length;
+            const outCount = links.filter(function (l) { return (l.source.id || l.source) === d.id; }).length;
+            tooltip.innerHTML = "<strong>" + d.id + "</strong><br>"
+                + "LOC: <strong>" + d.loc + "</strong> | Complexidade: <strong>" + d.complexity + "</strong> | Tipo: " + d.type + "<br>"
+                + "Dependências de entrada: " + inCount + " | Saída: " + outCount
+                + (cycleNodes.has(d.id) ? "<br><span style='color:#f87171;font-weight:700;'>Participa de ciclo de acoplamento</span>" : "");
+        });
+
+        if (sim) sim.stop();
+        sim = d3.forceSimulation(nodes)
+            .force("link", d3.forceLink(links).id(function (d) { return d.id; }).distance(filters.distance))
+            .force("charge", d3.forceManyBody().strength(filters.charge))
+            .force("center", d3.forceCenter(width / 2, height / 2))
+            .force("collide", d3.forceCollide().radius(36))
+            .on("tick", function () {
+                link.attr("x1", function (d) { return d.source.x; })
+                    .attr("y1", function (d) { return d.source.y; })
+                    .attr("x2", function (d) { return d.target.x; })
+                    .attr("y2", function (d) { return d.target.y; });
+                node.attr("transform", function (d) { return "translate(" + d.x + "," + d.y + ")"; });
+            });
+
+        node.call(d3.drag()
+            .on("start", function (ev, d) { if (!ev.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+            .on("drag", function (ev, d) { d.fx = ev.x; d.fy = ev.y; })
+            .on("end", function (ev, d) { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+    }
+
+    document.addEventListener("reversa:param-change", function (ev) {
+        const d = ev.detail || {};
+        if (d.param === "language") filters.language = d.value;
+        else if (d.param === "type") filters.type = d.value;
+        else if (d.param === "charge") filters.charge = Number(d.value) || -420;
+        else if (d.param === "distance") filters.distance = Number(d.value) || 120;
+        render();
+    });
+
+    render();
+})();
+</script>
+</body>
+</html>

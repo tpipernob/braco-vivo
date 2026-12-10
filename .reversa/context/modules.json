@@ -1,0 +1,290 @@
+{
+  "generated_at": "2026-12-10T02:05:00Z",
+  "modules": [
+    {
+      "name": "core-audio-theme",
+      "path": "sistema-estudo-guitarra-v30.html#L2097-L2370",
+      "purpose": "Constantes musicais globais, tema claro/escuro em localStorage, navegação entre as 4 abas, motor de síntese Web Audio API, base SVG do braço horizontal e formatação de tablatura ASCII.",
+      "primary_files": [
+        "sistema-estudo-guitarra-v30.html"
+      ],
+      "functions": [
+        { "name": "applyTheme", "file": "sistema-estudo-guitarra-v30.html:2124", "params": ["themeName: 'dark'|'light'"], "returns": "void", "confidence": "confirmed" },
+        { "name": "toggleTheme", "file": "sistema-estudo-guitarra-v30.html:2138", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "switchMainTab", "file": "sistema-estudo-guitarra-v30.html:2142", "params": ["tabName: 'penta'|'chords'|'worship'|'cifra'"], "returns": "void", "confidence": "confirmed" },
+        { "name": "ensureAudio", "file": "sistema-estudo-guitarra-v30.html:2182", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "isAudioMuted", "file": "sistema-estudo-guitarra-v30.html:2192", "params": [], "returns": "boolean", "confidence": "confirmed" },
+        { "name": "playMidiNote", "file": "sistema-estudo-guitarra-v30.html:2209", "params": ["midi: number", "duration?: number", "delaySec?: number"], "returns": "void", "confidence": "confirmed" },
+        { "name": "stopAudio", "file": "sistema-estudo-guitarra-v30.html:2249", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "buildFretboardBase", "file": "sistema-estudo-guitarra-v30.html:2256", "params": ["svg: SVGElement", "anchorStringIdx?: number"], "returns": "FretboardHelpers", "confidence": "confirmed" },
+        { "name": "formatTabLine", "file": "sistema-estudo-guitarra-v30.html:2361", "params": ["stringName: string", "events: TabEvent[]", "totalCols?: number"], "returns": "string", "confidence": "confirmed" },
+        { "name": "init", "file": "sistema-estudo-guitarra-v30.html:7829", "params": [], "returns": "void", "confidence": "confirmed" }
+      ],
+      "entities": [
+        {
+          "name": "GuitarString",
+          "fields": [
+            { "name": "num", "type": "number", "required": true },
+            { "name": "name", "type": "string", "required": true },
+            { "name": "midi", "type": "number", "required": true },
+            { "name": "pc", "type": "number", "required": true }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        { "description": "Trocar de aba interrompe timers de reprodução ativos (stopAudio), mas não encerra o Ambient Pad do Worship Studio.", "location": "sistema-estudo-guitarra-v30.html:2142", "confidence": "confirmed" },
+        { "description": "O tema visual persiste apenas na chave localStorage 'pentatonica_theme' com fallback para 'dark'.", "location": "sistema-estudo-guitarra-v30.html:2134", "confidence": "confirmed" }
+      ],
+      "dependencies": [],
+      "algorithms": [
+        "Conversão MIDI para frequência temperada (440 * 2^((midi - 69)/12))",
+        "Síntese subtrativa de corda pinçada (oscilador triangle + sawtooth desafinado 1.0015x + filtro lowpass exponencial + envelope)"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "name": "pentatonica",
+      "path": "sistema-estudo-guitarra-v30.html#L2371-L3928",
+      "purpose": "Estúdio interativo de escala pentatônica (Maior/Menor), 5 shapes CAGED, pivô na 5ª corda, 7 células geométricas sobreponíveis, mapa fantasma, blue note e gerador de padrões/licks transpostos.",
+      "primary_files": [
+        "sistema-estudo-guitarra-v30.html"
+      ],
+      "functions": [
+        { "name": "getRoots", "file": "sistema-estudo-guitarra-v30.html:2561", "params": [], "returns": "{ minorRoot, majorRoot, activeRoot }", "confidence": "confirmed" },
+        { "name": "getIntervalInfo", "file": "sistema-estudo-guitarra-v30.html:2580", "params": ["pc: number", "includeBlueRegardless?: boolean"], "returns": "IntervalInfo", "confidence": "confirmed" },
+        { "name": "findAllGeometricInstances", "file": "sistema-estudo-guitarra-v30.html:2615", "params": ["geomId: string"], "returns": "GeometricInstance[]", "confidence": "confirmed" },
+        { "name": "getResolvedGeometricCells", "file": "sistema-estudo-guitarra-v30.html:2721", "params": [], "returns": "ResolvedGeomCell[]", "confidence": "confirmed" },
+        { "name": "getCompleteShapePlacements", "file": "sistema-estudo-guitarra-v30.html:2753", "params": ["shapeId: string"], "returns": "ShapePlacement[]", "confidence": "confirmed" },
+        { "name": "getConnectedAnchorPlacements", "file": "sistema-estudo-guitarra-v30.html:2772", "params": [], "returns": "ConnectedPlacement[]", "confidence": "confirmed" },
+        { "name": "getShapeNotes", "file": "sistema-estudo-guitarra-v30.html:2905", "params": ["shapeId: string"], "returns": "FretNote[]", "confidence": "confirmed" },
+        { "name": "renderFretboard", "file": "sistema-estudo-guitarra-v30.html:3060", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "playCurrentShape", "file": "sistema-estudo-guitarra-v30.html:3274", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "renderPracticeModule", "file": "sistema-estudo-guitarra-v30.html:3334", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "refreshAll", "file": "sistema-estudo-guitarra-v30.html:3920", "params": [], "returns": "void", "confidence": "confirmed" }
+      ],
+      "entities": [
+        {
+          "name": "PentaState",
+          "fields": [
+            { "name": "key", "type": "number", "required": true },
+            { "name": "mode", "type": "'minor'|'major'", "required": true },
+            { "name": "anchor", "type": "'all'|'A'|'geom'", "required": true },
+            { "name": "shape", "type": "'all'|'1'|'2'|'3'|'4'|'5'|'diag'|'anchor_both'", "required": true },
+            { "name": "geomIds", "type": "string[]", "required": true },
+            { "name": "wholeNeck", "type": "boolean", "required": true },
+            { "name": "blueNote", "type": "boolean", "required": true },
+            { "name": "ghostMap", "type": "boolean", "required": true },
+            { "name": "bpm", "type": "number", "required": true }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "GeometricCell",
+          "fields": [
+            { "name": "name", "type": "string", "required": true },
+            { "name": "template", "type": "Array<[number, number]>", "required": true },
+            { "name": "passTemplate", "type": "Array<[number, number]>", "required": true },
+            { "name": "maxSpan", "type": "number", "required": true },
+            { "name": "defaultString", "type": "number", "required": true },
+            { "name": "closed", "type": "boolean", "required": true }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        { "description": "Shapes e células geométricas são sempre calculados sobre a tônica menor relativa (minorRoot), mantendo desenhos idênticos entre relativas maior e menor.", "location": "sistema-estudo-guitarra-v30.html:2561", "confidence": "confirmed" },
+        { "description": "Ao ativar o modo geométrico ('geom'), o Mapa Fantasma é habilitado automaticamente e rótulos 'intervals' mudam para 'degrees'.", "location": "sistema-estudo-guitarra-v30.html:3797", "confidence": "confirmed" },
+        { "description": "Pelo menos 1 célula geométrica permanece sempre selecionada em state.geomIds.", "location": "sistema-estudo-guitarra-v30.html:3817", "confidence": "confirmed" }
+      ],
+      "dependencies": ["core-audio-theme"],
+      "algorithms": [
+        "Busca exaustiva de instâncias de células geométricas no braço com restrição de maxSpan e ranking ergonômico",
+        "Alinhamento multi-célula por proximidade do centro de casas em relação à célula primária",
+        "Detecção de pivô compartilhado na 5ª corda conectando shapes adjacentes",
+        "Transposição dinâmica de padrões (seq3, seq4, string skipping) e licks em tablatura ASCII + fila MIDI"
+      ],
+      "complexity": "high"
+    },
+    {
+      "name": "matrizes-caged-triades",
+      "path": "sistema-estudo-guitarra-v30.html#L3929-L5503",
+      "purpose": "Explorador de 5 matrizes CAGED de acordes com variações por grau, motor dinâmico de tríades e 3 inversões (incluindo spread triads) e sequenciador de músicas com voice-leading automático.",
+      "primary_files": [
+        "sistema-estudo-guitarra-v30.html"
+      ],
+      "functions": [
+        { "name": "getMatrixBaseFret", "file": "sistema-estudo-guitarra-v30.html:4242", "params": [], "returns": "number", "confidence": "confirmed" },
+        { "name": "getMatrixChordData", "file": "sistema-estudo-guitarra-v30.html:4251", "params": ["degIdx: number"], "returns": "MatrixChordData", "confidence": "confirmed" },
+        { "name": "buildVerticalMatrixSvg", "file": "sistema-estudo-guitarra-v30.html:4298", "params": ["svgEl: SVGElement", "activeChordData?: MatrixChordData|null", "isMini?: boolean"], "returns": "void", "confidence": "confirmed" },
+        { "name": "getTriadInversionsForDegree", "file": "sistema-estudo-guitarra-v30.html:4475", "params": ["degIdx: number"], "returns": "TriadInversion[3]", "confidence": "confirmed" },
+        { "name": "buildVerticalTriadSvg", "file": "sistema-estudo-guitarra-v30.html:4560", "params": ["svgEl: SVGElement", "invData: TriadInversion"], "returns": "void", "confidence": "confirmed" },
+        { "name": "renderTriadsExplorer", "file": "sistema-estudo-guitarra-v30.html:4702", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "getResolvedSongSteps", "file": "sistema-estudo-guitarra-v30.html:5181", "params": [], "returns": "ResolvedSongStep[]", "confidence": "confirmed" },
+        { "name": "playMcSong", "file": "sistema-estudo-guitarra-v30.html:5324", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "refreshTab2", "file": "sistema-estudo-guitarra-v30.html:5493", "params": [], "returns": "void", "confidence": "confirmed" }
+      ],
+      "entities": [
+        {
+          "name": "MatrixDef",
+          "fields": [
+            { "name": "name", "type": "string", "required": true },
+            { "name": "refStr", "type": "number", "required": true },
+            { "name": "refOffset", "type": "number", "required": true },
+            { "name": "mutedStrings", "type": "number[]", "required": true },
+            { "name": "dots", "type": "MatrixDot[]", "required": true },
+            { "name": "majorChords", "type": "ChordVariant[][]", "required": true }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "McState",
+          "fields": [
+            { "name": "key", "type": "number", "required": true },
+            { "name": "mode", "type": "'major'|'minor'", "required": true },
+            { "name": "subMode", "type": "'matrix'|'triads'", "required": true },
+            { "name": "matrixType", "type": "'am_c'|'em_g'|'dm_f'|'cm_eb'|'gm_bb'", "required": true },
+            { "name": "viewMode", "type": "'single'|'grid'", "required": true },
+            { "name": "triadSet", "type": "'high'|'mid'|'low'|'spread'", "required": true },
+            { "name": "songSeq", "type": "number[]", "required": true },
+            { "name": "muteEnabled", "type": "boolean", "required": true }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        { "description": "Quando a casa base da matriz cai em 0 (corda solta), é deslocada para a casa 12 para manter a forma fechada de 4 casas.", "location": "sistema-estudo-guitarra-v30.html:4247", "confidence": "confirmed" },
+        { "description": "Sequência de música personalizada limita-se a 8 acordes (FIFO: ao adicionar o 9º, remove o primeiro).", "location": "sistema-estudo-guitarra-v30.html:5372", "confidence": "confirmed" },
+        { "description": "mcState.muteEnabled acopla silenciamento de áudio com exibição dos símbolos 'X' de cordas abafadas nos diagramas SVG.", "location": "sistema-estudo-guitarra-v30.html:4363", "confidence": "confirmed" }
+      ],
+      "dependencies": ["core-audio-theme"],
+      "algorithms": [
+        "Geração procedural de 3 inversões de tríades (fechadas e spread) nas casas 1..18 com restrição de abertura <= 4 casas",
+        "Voice-leading automático no sequenciador de tríades minimizando distância média de casas (|avgFret - prevAvg| + |avgFret - 6.5| * 0.4)"
+      ],
+      "complexity": "high"
+    },
+    {
+      "name": "worship-studio",
+      "path": "sistema-estudo-guitarra-v30.html#L5505-L6850",
+      "purpose": "Estúdio de guitarra Worship com 5 categorias de voicings (4 estilos + 5 caixas CAGED Worship), detecção automática de dedos pivô, comparador de transição A/B, sintetizador de Ambient Pad contínuo e sequenciador Worship.",
+      "primary_files": [
+        "sistema-estudo-guitarra-v30.html"
+      ],
+      "functions": [
+        { "name": "startWorshipPad", "file": "sistema-estudo-guitarra-v30.html:5851", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "stopWorshipPad", "file": "sistema-estudo-guitarra-v30.html:5830", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "buildSingleWorshipChord", "file": "sistema-estudo-guitarra-v30.html:5931", "params": ["degIdx: number"], "returns": "WorshipChordData", "confidence": "confirmed" },
+        { "name": "getWorshipChordData", "file": "sistema-estudo-guitarra-v30.html:6048", "params": ["degIdx: number"], "returns": "WorshipChordData", "confidence": "confirmed" },
+        { "name": "buildVerticalWorshipSvg", "file": "sistema-estudo-guitarra-v30.html:6067", "params": ["svgEl: SVGElement", "wData: WorshipChordData", "isMini?: boolean", "transitionStatusMap?: Map"], "returns": "void", "confidence": "confirmed" },
+        { "name": "renderCompareView", "file": "sistema-estudo-guitarra-v30.html:6335", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "playWorshipTransition", "file": "sistema-estudo-guitarra-v30.html:6420", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "renderWorshipDisplay", "file": "sistema-estudo-guitarra-v30.html:6441", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "playWsSong", "file": "sistema-estudo-guitarra-v30.html:6713", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "refreshWorshipTab", "file": "sistema-estudo-guitarra-v30.html:6838", "params": [], "returns": "void", "confidence": "confirmed" }
+      ],
+      "entities": [
+        {
+          "name": "WsState",
+          "fields": [
+            { "name": "key", "type": "number", "required": true },
+            { "name": "mode", "type": "'major'|'minor'", "required": true },
+            { "name": "category", "type": "'upper'|'open'|'spread'|'slash'|'caged'", "required": true },
+            { "name": "cagedBox", "type": "'am_c'|'em_g'|'dm_f'|'cm_eb'|'gm_bb'", "required": true },
+            { "name": "viewMode", "type": "'single'|'compare'|'grid'", "required": true },
+            { "name": "showPivots", "type": "boolean", "required": true },
+            { "name": "padOn", "type": "boolean", "required": true },
+            { "name": "muteEnabled", "type": "boolean", "required": true },
+            { "name": "songSeq", "type": "number[]", "required": true }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "WorshipTemplate",
+          "fields": [
+            { "name": "suffix", "type": "string", "required": true },
+            { "name": "label", "type": "string", "required": true },
+            { "name": "refStr", "type": "number", "required": true },
+            { "name": "rel", "type": "Array<[number, number]>", "required": true },
+            { "name": "role", "type": "string", "required": true },
+            { "name": "tip", "type": "string", "required": true }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        { "description": "Notas compartilhadas na mesma corda e casa entre quaisquer graus do campo harmônico ativo são marcadas automaticamente como dedos pivô (isPivot).", "location": "sistema-estudo-guitarra-v30.html:6052", "confidence": "confirmed" },
+        { "description": "Alterar a tonalidade (setWsKey) com o Ambient Pad ativo reinicia o pad na nova tonalidade, porém stopWorshipPad contém condição de corrida no setTimeout de 400ms sobre a variável global worshipPadNodes.", "location": "sistema-estudo-guitarra-v30.html:5835", "confidence": "confirmed" },
+        { "description": "wsState.muteEnabled acopla silenciamento de áudio com exibição dos marcadores 'X' de cordas abafadas no diagrama vertical.", "location": "sistema-estudo-guitarra-v30.html:6124", "confidence": "confirmed" }
+      ],
+      "dependencies": ["core-audio-theme", "matrizes-caged-triades"],
+      "algorithms": [
+        "Síntese contínua de Ambient Pad (6 osciladores sine+triangle desafinados em tônica, 5ª e oitava com filtro lowpass 520Hz)",
+        "Detecção automática de dedos pivô por interseção de posições (stringIdx, fret) nos 7 graus harmônicos",
+        "Comparação de transição A->B por interseção/diferença de conjuntos (stay vs move)"
+      ],
+      "complexity": "high"
+    },
+    {
+      "name": "montador-cifra",
+      "path": "sistema-estudo-guitarra-v30.html#L6851-L7825",
+      "purpose": "Parser de cifras em texto livre (com filtro de stopwords PT-BR), motor de montagem sobre 60 templates CAGED verificados por estilo musical, suporte a slash-chords, voice-leading automático e gerador de tablatura/áudio.",
+      "primary_files": [
+        "sistema-estudo-guitarra-v30.html"
+      ],
+      "functions": [
+        { "name": "parseNoteToken", "file": "sistema-estudo-guitarra-v30.html:7024", "params": ["tok: string"], "returns": "number|null", "confidence": "confirmed" },
+        { "name": "detectChordQuality", "file": "sistema-estudo-guitarra-v30.html:7035", "params": ["suffix: string"], "returns": "ChordQuality", "confidence": "confirmed" },
+        { "name": "isLikelyChordToken", "file": "sistema-estudo-guitarra-v30.html:7061", "params": ["tok: string", "isChordLine: boolean"], "returns": "ParsedChord|null", "confidence": "confirmed" },
+        { "name": "lineLooksLikeChordLine", "file": "sistema-estudo-guitarra-v30.html:7090", "params": ["line: string"], "returns": "boolean", "confidence": "confirmed" },
+        { "name": "parseCifraText", "file": "sistema-estudo-guitarra-v30.html:7117", "params": ["text: string"], "returns": "ParsedChord[]", "confidence": "confirmed" },
+        { "name": "getEffectiveStyleQuality", "file": "sistema-estudo-guitarra-v30.html:7160", "params": ["quality: ChordQuality", "styleKey: string"], "returns": "ChordQuality", "confidence": "confirmed" },
+        { "name": "buildAccurateChordVoicing", "file": "sistema-estudo-guitarra-v30.html:7168", "params": ["chordObj: ParsedChord", "shapeName: string", "styleKey: string", "chordIdx?: number"], "returns": "ResolvedCifraVoicing", "confidence": "confirmed" },
+        { "name": "resolveAllCifraVoicings", "file": "sistema-estudo-guitarra-v30.html:7262", "params": [], "returns": "ResolvedCifraVoicing[]", "confidence": "confirmed" },
+        { "name": "buildCfVerticalSvg", "file": "sistema-estudo-guitarra-v30.html:7284", "params": ["svgEl: SVGElement", "vData: ResolvedCifraVoicing", "isMini?: boolean"], "returns": "void", "confidence": "confirmed" },
+        { "name": "playCfAllChords", "file": "sistema-estudo-guitarra-v30.html:7590", "params": [], "returns": "void", "confidence": "confirmed" },
+        { "name": "refreshCifraTab", "file": "sistema-estudo-guitarra-v30.html:7775", "params": [], "returns": "void", "confidence": "confirmed" }
+      ],
+      "entities": [
+        {
+          "name": "CfState",
+          "fields": [
+            { "name": "rawText", "type": "string", "required": true },
+            { "name": "parsedChords", "type": "ParsedChord[]", "required": true },
+            { "name": "uniqueOnly", "type": "boolean", "required": true },
+            { "name": "selectedIdx", "type": "number", "required": true },
+            { "name": "style", "type": "'worship'|'caged_classic'|'neosoul'|'rock'|'bass_slash'", "required": true },
+            { "name": "shapeFilter", "type": "'auto'|'C'|'A'|'G'|'E'|'D'", "required": true },
+            { "name": "viewMode", "type": "'single'|'grid'", "required": true },
+            { "name": "muteEnabled", "type": "boolean", "required": true },
+            { "name": "bpm", "type": "number", "required": true }
+          ],
+          "confidence": "confirmed"
+        },
+        {
+          "name": "ParsedChord",
+          "fields": [
+            { "name": "symbol", "type": "string", "required": true },
+            { "name": "rootPc", "type": "number", "required": true },
+            { "name": "bassPc", "type": "number|null", "required": true },
+            { "name": "suffix", "type": "string", "required": true },
+            { "name": "quality", "type": "ChordQuality", "required": true }
+          ],
+          "confidence": "confirmed"
+        }
+      ],
+      "business_rules": [
+        { "description": "Tokens de 1 letra ('A', 'E') só são aceitos como acordes quando a linha inteira é classificada como linha de cifra, evitando colisão com artigos/conjunções em português.", "location": "sistema-estudo-guitarra-v30.html:7067", "confidence": "confirmed" },
+        { "description": "Estilos remapeiam qualidades de acorde: rock (maj/add9->power), neosoul (maj->maj7, min->m7), worship (maj->add9 + recorte opcional para 4 cordas agudas em pestanas >= casa 2).", "location": "sistema-estudo-guitarra-v30.html:7160", "confidence": "confirmed" },
+        { "description": "Acordes com barra (slash chords) injetam o baixo na corda 6 ou 5 mais próxima (dist <= 4) e removem notas nas cordas iguais ou mais graves.", "location": "sistema-estudo-guitarra-v30.html:7194", "confidence": "confirmed" }
+      ],
+      "dependencies": ["core-audio-theme", "worship-studio"],
+      "algorithms": [
+        "Parser heurístico de cifras misturadas com letras PT-BR (PT_STOPWORDS + STRICT_CHORD_RE + classificação de linha)",
+        "Seleção automática de shape CAGED por voice-leading minimizando |avgFret - targetCenterFret| + penalidade de abertura + bônus de corda solta (-0.6)",
+        "Injeção de baixo invertido (slash bass) por proximidade de casa nas cordas graves (5 e 6)"
+      ],
+      "complexity": "high"
+    }
+  ]
+}

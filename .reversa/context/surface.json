@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-10T00:48:00Z",
+  "project_root": "/Users/tiagobonetti/Desktop/Pentatonica",
+  "languages": [
+    {
+      "name": "JavaScript",
+      "extensions": [".html (inline <script>)"],
+      "file_count": 27
+    },
+    {
+      "name": "HTML",
+      "extensions": [".html"],
+      "file_count": 27
+    },
+    {
+      "name": "CSS",
+      "extensions": [".html (inline <style>)"],
+      "file_count": 27
+    }
+  ],
+  "primary_language": "JavaScript (Vanilla ES6+ em HTML monolítico)",
+  "frameworks": [],
+  "package_manager": null,
+  "entry_points": [
+    {
+      "path": "sistema-estudo-guitarra-v30.html",
+      "type": "spa_entry_canonical"
+    }
+  ],
+  "historical_snapshots": [
+    "sistema-estudo-pentatonica.html",
+    "sistema-estudo-pentatonica (1).html",
+    "sistema-estudo-pentatonica-v3.html",
+    "sistema-estudo-pentatonica-v5.html",
+    "sistema-estudo-pentatonica-v6.html",
+    "sistema-estudo-pentatonica-v7.html",
+    "sistema-estudo-guitarra-v8.html",
+    "sistema-estudo-guitarra-v9.html",
+    "sistema-estudo-guitarra-v11.html",
+    "sistema-estudo-guitarra-v12.html",
+    "sistema-estudo-guitarra-v13.html",
+    "sistema-estudo-guitarra-v14.html",
+    "sistema-estudo-guitarra-v15.html",
+    "sistema-estudo-guitarra-v16.html",
+    "sistema-estudo-guitarra-v17.html",
+    "sistema-estudo-guitarra-v18.html",
+    "sistema-estudo-guitarra-v19.html",
+    "sistema-estudo-guitarra-v20.html",
+    "sistema-estudo-guitarra-v21.html",
+    "sistema-estudo-guitarra-v22.html",
+    "sistema-estudo-guitarra-v23.html",
+    "sistema-estudo-guitarra-v25.html",
+    "sistema-estudo-guitarra-v26.html",
+    "sistema-estudo-guitarra-v27.html",
+    "sistema-estudo-guitarra-v28.html",
+    "sistema-estudo-guitarra-v29.html"
+  ],
+  "config_files": [],
+  "ci_cd": [],
+  "database_hints": [],
+  "browser_apis": [
+    "Web Audio API (AudioContext)",
+    "SVG DOM (http://www.w3.org/2000/svg)",
+    "Web Storage API (localStorage: pentatonica_theme)"
+  ],
+  "test_framework": null,
+  "test_file_count": 0,
+  "modules": [
+    "core-audio-theme",
+    "pentatonica",
+    "matrizes-caged-triades",
+    "worship-studio",
+    "montador-cifra"
+  ],
+  "total_files": 27,
+  "organization_suggestion": {
+    "granularity": "feature",
+    "rationale": "O projeto é uma SPA monolítica autocontida em arquivo HTML único (sem pastas de domínio ou roteador externo), dividida internamente em 5 blocos funcionais claros.",
+    "signals": [
+      {
+        "type": "single_file_spa_modules",
+        "evidence": [
+          "sistema-estudo-guitarra-v30.html"
+        ]
+      }
+    ],
+    "features": [
+      "core-audio-theme",
+      "pentatonica",
+      "matrizes-caged-triades",
+      "worship-studio",
+      "montador-cifra"
+    ]
+  }
+}

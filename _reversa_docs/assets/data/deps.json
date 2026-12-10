@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T02:38:43.739801+00:00",
+  "nodes": [
+    {
+      "id": "styles/theme-and-layout.css",
+      "name": "theme-and-layout",
+      "folder": "styles",
+      "loc": 1086,
+      "language": "css",
+      "complexity": 8,
+      "type": "ui",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L10-L1240"
+    },
+    {
+      "id": "views/nav-and-penta.html",
+      "name": "nav-and-penta",
+      "folder": "views",
+      "loc": 166,
+      "language": "html",
+      "complexity": 26,
+      "type": "ui",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L1242-L1419"
+    },
+    {
+      "id": "views/chords-and-triads.html",
+      "name": "chords-and-triads",
+      "folder": "views",
+      "loc": 211,
+      "language": "html",
+      "complexity": 23,
+      "type": "ui",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L1420-L1650"
+    },
+    {
+      "id": "views/worship-and-cifra.html",
+      "name": "worship-and-cifra",
+      "folder": "views",
+      "loc": 408,
+      "language": "html",
+      "complexity": 55,
+      "type": "ui",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L1651-L2095"
+    },
+    {
+      "id": "core-audio-theme/constants-and-theme.js",
+      "name": "constants-and-theme",
+      "folder": "core-audio-theme",
+      "loc": 76,
+      "language": "js",
+      "complexity": 7,
+      "type": "core",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L2097-L2181"
+    },
+    {
+      "id": "core-audio-theme/audio-engine.js",
+      "name": "audio-engine",
+      "folder": "core-audio-theme",
+      "loc": 62,
+      "language": "js",
+      "complexity": 11,
+      "type": "core",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L2182-L2255"
+    },
+    {
+      "id": "core-audio-theme/svg-and-tab-base.js",
+      "name": "svg-and-tab-base",
+      "folder": "core-audio-theme",
+      "loc": 102,
+      "language": "js",
+      "complexity": 18,
+      "type": "core",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L2256-L2370"
+    },
+    {
+      "id": "core-audio-theme/bootstrap-init.js",
+      "name": "bootstrap-init",
+      "folder": "core-audio-theme",
+      "loc": 40,
+      "language": "js",
+      "complexity": 6,
+      "type": "core",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L7826-L7870"
+    },
+    {
+      "id": "pentatonica/scale-and-geom-data.js",
+      "name": "scale-and-geom-data",
+      "folder": "pentatonica",
+      "loc": 185,
+      "language": "js",
+      "complexity": 1,
+      "type": "data",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L2371-L2560"
+    },
+    {
+      "id": "pentatonica/geom-and-shapes-engine.js",
+      "name": "geom-and-shapes-engine",
+      "folder": "pentatonica",
+      "loc": 451,
+      "language": "js",
+      "complexity": 114,
+      "type": "engine",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L2561-L3059"
+    },
+    {
+      "id": "pentatonica/fretboard-and-practice.js",
+      "name": "fretboard-and-practice",
+      "folder": "pentatonica",
+      "loc": 788,
+      "language": "js",
+      "complexity": 143,
+      "type": "ui",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L3060-L3928"
+    },
+    {
+      "id": "matrizes-caged-triades/matrix-and-harmonic-data.js",
+      "name": "matrix-and-harmonic-data",
+      "folder": "matrizes-caged-triades",
+      "loc": 308,
+      "language": "js",
+      "complexity": 1,
+      "type": "data",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L3929-L4241"
+    },
+    {
+      "id": "matrizes-caged-triades/matrix-and-triad-engine.js",
+      "name": "matrix-and-triad-engine",
+      "folder": "matrizes-caged-triades",
+      "loc": 588,
+      "language": "js",
+      "complexity": 116,
+      "type": "engine",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L4242-L4908"
+    },
+    {
+      "id": "matrizes-caged-triades/song-sequencer-ui.js",
+      "name": "song-sequencer-ui",
+      "folder": "matrizes-caged-triades",
+      "loc": 529,
+      "language": "js",
+      "complexity": 68,
+      "type": "ui",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L4909-L5504"
+    },
+    {
+      "id": "worship-studio/worship-data-and-pad.js",
+      "name": "worship-data-and-pad",
+      "folder": "worship-studio",
+      "loc": 388,
+      "language": "js",
+      "complexity": 9,
+      "type": "data",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L5505-L5910"
+    },
+    {
+      "id": "worship-studio/voicings-pivots-compare.js",
+      "name": "voicings-pivots-compare",
+      "folder": "worship-studio",
+      "loc": 805,
+      "language": "js",
+      "complexity": 131,
+      "type": "engine",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L5911-L6850"
+    },
+    {
+      "id": "montador-cifra/caged-templates-and-parser.js",
+      "name": "caged-templates-and-parser",
+      "folder": "montador-cifra",
+      "loc": 270,
+      "language": "js",
+      "complexity": 85,
+      "type": "engine",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L6851-L7146"
+    },
+    {
+      "id": "montador-cifra/voicing-voiceleading-ui.js",
+      "name": "voicing-voiceleading-ui",
+      "folder": "montador-cifra",
+      "loc": 595,
+      "language": "js",
+      "complexity": 143,
+      "type": "ui",
+      "sourceRange": "sistema-estudo-guitarra-v30.html:L7147-L7825"
+    }
+  ],
+  "edges": [
+    {
+      "source": "views/nav-and-penta.html",
+      "target": "core-audio-theme/constants-and-theme.js",
+      "weight": 5
+    },
+    {
+      "source": "views/nav-and-penta.html",
+      "target": "core-audio-theme/audio-engine.js",
+      "weight": 2
+    },
+    {
+      "source": "views/nav-and-penta.html",
+      "target": "pentatonica/fretboard-and-practice.js",
+      "weight": 3
+    },
+    {
+      "source": "views/chords-and-triads.html",
+      "target": "core-audio-theme/audio-engine.js",
+      "weight": 1
+    },
+    {
+      "source": "views/worship-and-cifra.html",
+      "target": "core-audio-theme/audio-engine.js",
+      "weight": 1
+    },
+    {
+      "source": "views/worship-and-cifra.html",
+      "target": "matrizes-caged-triades/song-sequencer-ui.js",
+      "weight": 1
+    },
+    {
+      "source": "views/worship-and-cifra.html",
+      "target": "worship-studio/worship-data-and-pad.js",
+      "weight": 1
+    },
+    {
+      "source": "views/worship-and-cifra.html",
+      "target": "worship-studio/voicings-pivots-compare.js",
+      "weight": 1
+    },
+    {
+      "source": "views/worship-and-cifra.html",
+      "target": "montador-cifra/voicing-voiceleading-ui.js",
+      "weight": 3
+    },
+    {
+      "source": "core-audio-theme/constants-and-theme.js",
+      "target": "core-audio-theme/audio-engine.js",
+      "weight": 3
+    },
+    {
+      "source": "core-audio-theme/constants-and-theme.js",
+      "target": "pentatonica/fretboard-and-practice.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/constants-and-theme.js",
+      "target": "matrizes-caged-triades/song-sequencer-ui.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/constants-and-theme.js",
+      "target": "worship-studio/voicings-pivots-compare.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/constants-and-theme.js",
+      "target": "montador-cifra/voicing-voiceleading-ui.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/audio-engine.js",
+      "target": "pentatonica/scale-and-geom-data.js",
+      "weight": 5
+    },
+    {
+      "source": "core-audio-theme/audio-engine.js",
+      "target": "matrizes-caged-triades/matrix-and-harmonic-data.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/audio-engine.js",
+      "target": "worship-studio/worship-data-and-pad.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/audio-engine.js",
+      "target": "montador-cifra/caged-templates-and-parser.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/svg-and-tab-base.js",
+      "target": "core-audio-theme/constants-and-theme.js",
+      "weight": 7
+    },
+    {
+      "source": "core-audio-theme/bootstrap-init.js",
+      "target": "core-audio-theme/constants-and-theme.js",
+      "weight": 4
+    },
+    {
+      "source": "core-audio-theme/bootstrap-init.js",
+      "target": "pentatonica/scale-and-geom-data.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/bootstrap-init.js",
+      "target": "pentatonica/fretboard-and-practice.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/bootstrap-init.js",
+      "target": "matrizes-caged-triades/matrix-and-harmonic-data.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/bootstrap-init.js",
+      "target": "matrizes-caged-triades/song-sequencer-ui.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/bootstrap-init.js",
+      "target": "worship-studio/worship-data-and-pad.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/bootstrap-init.js",
+      "target": "worship-studio/voicings-pivots-compare.js",
+      "weight": 1
+    },
+    {
+      "source": "core-audio-theme/bootstrap-init.js",
+      "target": "montador-cifra/voicing-voiceleading-ui.js",
+      "weight": 1
+    },
+    {
+      "source": "pentatonica/geom-and-shapes-engine.js",
+      "target": "core-audio-theme/constants-and-theme.js",
+      "weight": 11
+    },
+    {
+      "source": "pentatonica/geom-and-shapes-engine.js",
+      "target": "pentatonica/scale-and-geom-data.js",
+      "weight": 14
+    },
+    {
+      "source": "pentatonica/geom-and-shapes-engine.js",
+      "target": "pentatonica/fretboard-and-practice.js",
+      "weight": 4
+    },
+    {
+      "source": "pentatonica/fretboard-and-practice.js",
+      "target": "core-audio-theme/constants-and-theme.js",
+      "weight": 16
+    },
+    {
+      "source": "pentatonica/fretboard-and-practice.js",
+      "target": "core-audio-theme/audio-engine.js",
+      "weight": 10
+    },
+    {
+      "source": "pentatonica/fretboard-and-practice.js",
+      "target": "core-audio-theme/svg-and-tab-base.js",
+      "weight": 4
+    },
+    {
+      "source": "pentatonica/fretboard-and-practice.js",
+      "target": "pentatonica/scale-and-geom-data.js",
+      "weight": 17
+    },
+    {
+      "source": "pentatonica/fretboard-and-practice.js",
+      "target": "pentatonica/geom-and-shapes-engine.js",
+      "weight": 10
+    },
+    {
+      "source": "matrizes-caged-triades/matrix-and-triad-engine.js",
+      "target": "core-audio-theme/constants-and-theme.js",
+      "weight": 12
+    },
+    {
+      "source": "matrizes-caged-triades/matrix-and-triad-engine.js",
+      "target": "core-audio-theme/audio-engine.js",
+      "weight": 9
+    },
+    {
+      "source": "matrizes-caged-triades/matrix-and-triad-engine.js",
+      "target": "core-audio-theme/svg-and-tab-base.js",
+      "weight": 1
+    },
+    {
+      "source": "matrizes-caged-triades/matrix-and-triad-engine.js",
+      "target": "matrizes-caged-triades/matrix-and-harmonic-data.js",
+      "weight": 14
+    },
+    {
+      "source": "matrizes-caged-triades/song-sequencer-ui.js",
+      "target": "core-audio-theme/constants-and-theme.js",
+      "weight": 12
+    },
+    {
+      "source": "matrizes-caged-triades/song-sequencer-ui.js",
+      "target": "core-audio-theme/audio-engine.js",
+      "weight": 13
+    },
+    {
+      "source": "matrizes-caged-triades/song-sequencer-ui.js",
+      "target": "core-audio-theme/svg-and-tab-base.js",
+      "weight": 1
+    },
+    {
+      "source": "matrizes-caged-triades/song-sequencer-ui.js",
+      "target": "matrizes-caged-triades/matrix-and-harmonic-data.js",
+      "weight": 15
+    },
+    {
+      "source": "matrizes-caged-triades/song-sequencer-ui.js",
+      "target": "matrizes-caged-triades/matrix-and-triad-engine.js",
+      "weight": 20
+    },
+    {
+      "source": "worship-studio/worship-data-and-pad.js",
+      "target": "core-audio-theme/audio-engine.js",
+      "weight": 7
+    },
+    {
+      "source": "worship-studio/voicings-pivots-compare.js",
+      "target": "core-audio-theme/constants-and-theme.js",
+      "weight": 15
+    },
+    {
+      "source": "worship-studio/voicings-pivots-compare.js",
+      "target": "core-audio-theme/audio-engine.js",
+      "weight": 15
+    },
+    {
+      "source": "worship-studio/voicings-pivots-compare.js",
+      "target": "core-audio-theme/svg-and-tab-base.js",
+      "weight": 2
+    },
+    {
+      "source": "worship-studio/voicings-pivots-compare.js",
+      "target": "matrizes-caged-triades/matrix-and-harmonic-data.js",
+      "weight": 4
+    },
+    {
+      "source": "worship-studio/voicings-pivots-compare.js",
+      "target": "worship-studio/worship-data-and-pad.js",
+      "weight": 21
+    },
+    {
+      "source": "montador-cifra/voicing-voiceleading-ui.js",
+      "target": "core-audio-theme/constants-and-theme.js",
+      "weight": 11
+    },
+    {
+      "source": "montador-cifra/voicing-voiceleading-ui.js",
+      "target": "core-audio-theme/audio-engine.js",
+      "weight": 10
+    },
+    {
+      "source": "montador-cifra/voicing-voiceleading-ui.js",
+      "target": "core-audio-theme/svg-and-tab-base.js",
+      "weight": 2
+    },
+    {
+      "source": "montador-cifra/voicing-voiceleading-ui.js",
+      "target": "worship-studio/worship-data-and-pad.js",
+      "weight": 1
+    },
+    {
+      "source": "montador-cifra/voicing-voiceleading-ui.js",
+      "target": "montador-cifra/caged-templates-and-parser.js",
+      "weight": 18
+    }
+  ],
+  "cycles": [
+    [
+      "core-audio-theme/audio-engine.js",
+      "worship-studio/worship-data-and-pad.js",
+      "core-audio-theme/audio-engine.js"
+    ],
+    [
+      "core-audio-theme/constants-and-theme.js",
+      "pentatonica/fretboard-and-practice.js",
+      "core-audio-theme/constants-and-theme.js"
+    ],
+    [
+      "core-audio-theme/constants-and-theme.js",
+      "pentatonica/fretboard-and-practice.js",
+      "core-audio-theme/svg-and-tab-base.js",
+      "core-audio-theme/constants-and-theme.js"
+    ],
+    [
+      "core-audio-theme/constants-and-theme.js",
+      "pentatonica/fretboard-and-practice.js",
+      "pentatonica/geom-and-shapes-engine.js",
+      "core-audio-theme/constants-and-theme.js"
+    ],
+    [
+      "pentatonica/fretboard-and-practice.js",
+      "pentatonica/geom-and-shapes-engine.js",
+      "pentatonica/fretboard-and-practice.js"
+    ],
+    [
+      "core-audio-theme/constants-and-theme.js",
+      "matrizes-caged-triades/song-sequencer-ui.js",
+      "core-audio-theme/constants-and-theme.js"
+    ],
+    [
+      "core-audio-theme/constants-and-theme.js",
+      "matrizes-caged-triades/song-sequencer-ui.js",
+      "matrizes-caged-triades/matrix-and-triad-engine.js",
+      "core-audio-theme/constants-and-theme.js"
+    ],
+    [
+      "core-audio-theme/constants-and-theme.js",
+      "worship-studio/voicings-pivots-compare.js",
+      "core-audio-theme/constants-and-theme.js"
+    ],
+    [
+      "core-audio-theme/constants-and-theme.js",
+      "montador-cifra/voicing-voiceleading-ui.js",
+      "core-audio-theme/constants-and-theme.js"
+    ]
+  ]
+}
