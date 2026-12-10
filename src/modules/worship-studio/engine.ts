@@ -1,4 +1,5 @@
 import { playMidiNote } from "../../core/audio";
+import { renderVerticalBarreSvg, solveChordFingering, type BarreSpan } from "../../core/ergonomics";
 import {
   HARMONIC_FIELDS,
   NOTES,
@@ -44,6 +45,7 @@ export interface WorshipChordData {
   isCagedBox: boolean;
   boxDef: WorshipCagedMatrixDef | null;
   notes: WorshipNote[];
+  barres: BarreSpan[];
   topNoteName: string;
 }
 
@@ -74,10 +76,16 @@ export function buildSingleWorshipChord(wsState: WsState, degIdx: number): Worsh
     }));
 
     const topStrIdx = Math.min(...rawPts.map((p) => p.stringIdx));
+    const cagedSol = solveChordFingering(rawPts);
     const notes: WorshipNote[] = rawPts.map((p) => {
       const pc = (STRINGS[p.stringIdx].pc + p.fret) % 12;
       const iv = (pc - chordRoot + 12) % 12;
       const dotMeta = boxDef.dots.find((d) => d.s === p.stringIdx && d.rel === p.relFret);
+      const finger = cagedSol
+        ? cagedSol.fingersByString[p.stringIdx]
+        : dotMeta
+          ? dotMeta.finger
+          : String(p.relFret + 1);
       return {
         stringIdx: p.stringIdx,
         relFret: p.relFret,
@@ -86,7 +94,7 @@ export function buildSingleWorshipChord(wsState: WsState, degIdx: number): Worsh
         midi: STRINGS[p.stringIdx].midi + p.fret,
         interval: iv,
         degLabel: WORSHIP_INTERVAL_NAMES[iv] || "1",
-        finger: dotMeta ? dotMeta.finger : String(p.relFret + 1),
+        finger,
         isRoot: iv === 0,
         isColor: [3, 4, 10, 11].includes(iv),
         isTopNote: p.stringIdx === topStrIdx,
@@ -113,6 +121,7 @@ export function buildSingleWorshipChord(wsState: WsState, degIdx: number): Worsh
       isCagedBox: true,
       boxDef,
       notes,
+      barres: cagedSol ? cagedSol.barres : [],
       topNoteName: topNoteObj ? `${NOTES[topNoteObj.pc]} (${topNoteObj.degLabel})` : "—",
     };
   }
@@ -139,6 +148,7 @@ export function buildSingleWorshipChord(wsState: WsState, degIdx: number): Worsh
   const maxFret = Math.max(...rawPts.map((p) => p.fret));
   const topStrIdx = Math.min(...rawPts.map((p) => p.stringIdx));
 
+  const freeSol = solveChordFingering(rawPts);
   const notes: WorshipNote[] = rawPts.map((p) => {
     const pc = (STRINGS[p.stringIdx].pc + p.fret) % 12;
     const iv = (pc - chordRoot + 12) % 12;
@@ -149,7 +159,7 @@ export function buildSingleWorshipChord(wsState: WsState, degIdx: number): Worsh
       midi: STRINGS[p.stringIdx].midi + p.fret,
       interval: iv,
       degLabel: WORSHIP_INTERVAL_NAMES[iv] || "1",
-      finger: String(Math.max(1, p.fret - minFret + 1)),
+      finger: freeSol ? freeSol.fingersByString[p.stringIdx] : String(Math.max(1, p.fret - minFret + 1)),
       isRoot: iv === 0,
       isColor: [3, 4, 10, 11].includes(iv),
       isTopNote: p.stringIdx === topStrIdx,
@@ -183,6 +193,7 @@ export function buildSingleWorshipChord(wsState: WsState, degIdx: number): Worsh
     isCagedBox: false,
     boxDef: null,
     notes,
+    barres: freeSol ? freeSol.barres : [],
     topNoteName: topNoteObj ? `${NOTES[topNoteObj.pc]} (${topNoteObj.degLabel})` : "—",
   };
 }
@@ -305,6 +316,16 @@ export function buildVerticalWorshipSvg(
         stroke: "var(--diagram-mute-x)", "stroke-width": "2.2",
       }));
     }
+  });
+
+  renderVerticalBarreSvg({
+    svgEl,
+    barres: wData.barres,
+    baseFret,
+    span,
+    isMini,
+    getColX,
+    getRowY,
   });
 
   const dotRadius = isMini ? 11.5 : 14;

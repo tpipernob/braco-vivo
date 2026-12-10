@@ -60,6 +60,8 @@
   --diagram-string-muted: #4b515d;
   --diagram-label: #f4f1ea;
   --diagram-label-muted: #767c8a;
+  --diagram-barre-fill: rgba(155, 124, 232, 0.28);
+  --diagram-barre-stroke: rgba(196, 181, 253, 0.65);
   --diagram-fret-accent: #e59d3c;
   --diagram-fret-accent-cool: #4da3d9;
   --diagram-ghost-dot: #323744;
@@ -136,6 +138,8 @@
   --diagram-string-muted: #b0aa9e;
   --diagram-label: #1a1917;
   --diagram-label-muted: #8a8478;
+  --diagram-barre-fill: rgba(109, 72, 204, 0.18);
+  --diagram-barre-stroke: rgba(109, 72, 204, 0.52);
   --diagram-fret-accent: #b86c14;
   --diagram-fret-accent-cool: #1a73a8;
   --diagram-ghost-dot: #e2ddd0;

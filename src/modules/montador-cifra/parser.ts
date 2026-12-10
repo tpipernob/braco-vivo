@@ -1,4 +1,10 @@
 import { playMidiNote } from "../../core/audio";
+import {
+  renderVerticalBarreSvg,
+  repairChordVoicing,
+  type BarreSpan,
+  type RepairableNote,
+} from "../../core/ergonomics";
 import { MAX_FRET, NOTES, NOTE_NAMES_PT, STRINGS, WORSHIP_INTERVAL_NAMES } from "../../core/music-theory";
 import {
   CAGED_SHAPE_ORDER,
@@ -42,6 +48,8 @@ export interface CfVoicing {
   hasOpen: boolean;
   avgFret: number;
   notes: CfNote[];
+  barres: BarreSpan[];
+  ergonomicCost: number;
   selectionReason: CfSelectionReason;
   fretDeltaFromPrev: number | null;
   autoSuggestedShape: CagedShapeId;
@@ -199,15 +207,19 @@ export function getEffectiveStyleQuality(quality: ChordQuality, styleKey: CfStyl
   return quality;
 }
 
-export function buildAccurateChordVoicing(
+function buildSingleShapeCandidate(
   chordObj: ParsedChord,
   shapeName: CagedShapeId,
-  styleKey: CfStyleId,
-  chordIdx = 0
-): CfVoicing {
+  styleKey: CfStyleId
+): {
+  effQuality: ChordQuality;
+  points: RepairableNote[];
+  fingersByString: Record<number, string>;
+  barres: BarreSpan[];
+  cost: number;
+} | null {
   const shapeDef = CAGED_TEMPLATES[shapeName] || CAGED_TEMPLATES.A;
   const effQuality = getEffectiveStyleQuality(chordObj.quality, styleKey);
-  const qDef = CHORD_QUALITY_INTERVALS[effQuality] || CHORD_QUALITY_INTERVALS.maj;
   const tplOffsets = shapeDef.qualities[effQuality] || shapeDef.qualities.maj;
 
   const minOff = Math.min(...tplOffsets.map((pair) => pair[1]));
@@ -228,6 +240,7 @@ export function buildAccurateChordVoicing(
     }
   }
 
+  let explicitBassStringIdx: number | null = null;
   if (chordObj.bassPc !== null && chordObj.bassPc !== chordObj.rootPc) {
     const bassPc = chordObj.bassPc;
     const curPressed = pts.map((p) => p.fret).filter((f) => f > 0);
@@ -241,6 +254,7 @@ export function buildAccurateChordVoicing(
     if (chosenBass && chosenBass.dist <= 4) {
       pts = pts.filter((p) => p.stringIdx < chosenBass.stringIdx);
       pts.unshift({ stringIdx: chosenBass.stringIdx, fret: chosenBass.fret });
+      explicitBassStringIdx = chosenBass.stringIdx;
     }
   }
 
@@ -248,30 +262,82 @@ export function buildAccurateChordVoicing(
   pts.forEach((p) => {
     if (!dedup.has(p.stringIdx)) dedup.set(p.stringIdx, p.fret);
   });
-  const finalPts = Array.from(dedup.entries())
-    .map(([stringIdx, fret]) => ({ stringIdx, fret }))
+  const dedupPts: RepairableNote[] = Array.from(dedup.entries())
+    .map(([stringIdx, fret]) => {
+      const pc = (STRINGS[stringIdx].pc + fret) % 12;
+      const interval = (pc - chordObj.rootPc + 12) % 12;
+      return {
+        stringIdx,
+        fret,
+        pc,
+        interval,
+        isBass: explicitBassStringIdx !== null && stringIdx === explicitBassStringIdx,
+      };
+    })
     .sort((a, b) => b.stringIdx - a.stringIdx);
+
+  const minNotes = effQuality === "power" ? 2 : 3;
+  const repaired = repairChordVoicing(dedupPts, minNotes);
+  if (!repaired) return null;
+
+  return {
+    effQuality,
+    points: [...repaired.points].sort((a, b) => b.stringIdx - a.stringIdx),
+    fingersByString: repaired.solution.fingersByString,
+    barres: repaired.solution.barres,
+    cost: repaired.solution.cost,
+  };
+}
+
+export function buildAccurateChordVoicing(
+  chordObj: ParsedChord,
+  shapeName: CagedShapeId,
+  styleKey: CfStyleId,
+  chordIdx = 0
+): CfVoicing {
+  let resolvedShape = shapeName;
+  let candidate = buildSingleShapeCandidate(chordObj, shapeName, styleKey);
+
+  // Último recurso (Decisão 2a): se nenhuma simplificação válida existir no shape pedido,
+  // recorre ao shape CAGED executável mais próximo.
+  if (!candidate) {
+    for (const fallbackShape of CAGED_SHAPE_ORDER) {
+      if (fallbackShape === shapeName) continue;
+      const alt = buildSingleShapeCandidate(chordObj, fallbackShape, styleKey);
+      if (alt) {
+        candidate = alt;
+        resolvedShape = fallbackShape;
+        break;
+      }
+    }
+  }
+
+  const effQuality = candidate ? candidate.effQuality : getEffectiveStyleQuality(chordObj.quality, styleKey);
+  const qDef = CHORD_QUALITY_INTERVALS[effQuality] || CHORD_QUALITY_INTERVALS.maj;
+  const finalPts = candidate ? candidate.points : [];
+  const fingersByString = candidate ? candidate.fingersByString : {};
+  const barres = candidate ? candidate.barres : [];
+  const ergonomicCost = candidate ? candidate.cost : 0;
 
   const frets = finalPts.map((p) => p.fret);
   const pressedFrets = frets.filter((f) => f > 0);
   const minFret = pressedFrets.length > 0 ? Math.min(...pressedFrets) : 1;
   const maxFret = Math.max(...frets, minFret);
-  const topStrIdx = Math.min(...finalPts.map((p) => p.stringIdx));
+  const topStrIdx = finalPts.length > 0 ? Math.min(...finalPts.map((p) => p.stringIdx)) : 0;
 
   const notes: CfNote[] = finalPts.map((p) => {
-    const pc = (STRINGS[p.stringIdx].pc + p.fret) % 12;
-    const iv = (pc - chordObj.rootPc + 12) % 12;
-    const degLbl = qDef.names[iv] || WORSHIP_INTERVAL_NAMES[iv] || "1";
+    const degLbl = qDef.names[p.interval] || WORSHIP_INTERVAL_NAMES[p.interval] || "1";
+    const solvedFinger = fingersByString[p.stringIdx] ?? (p.fret === 0 ? "0" : "1");
     return {
       stringIdx: p.stringIdx,
       fret: p.fret,
-      pc,
+      pc: p.pc,
       midi: STRINGS[p.stringIdx].midi + p.fret,
-      interval: iv,
+      interval: p.interval,
       degLabel: degLbl,
-      finger: p.fret === 0 ? "0" : String(Math.max(1, p.fret - minFret + 1)),
-      isRoot: iv === 0,
-      isColor: [2, 3, 4, 5, 9, 10, 11].includes(iv),
+      finger: solvedFinger,
+      isRoot: p.interval === 0,
+      isColor: [2, 3, 4, 5, 9, 10, 11].includes(p.interval),
       isTopNote: p.stringIdx === topStrIdx,
     };
   });
@@ -285,7 +351,7 @@ export function buildAccurateChordVoicing(
   return {
     chordIdx,
     chordObj,
-    shapeName,
+    shapeName: resolvedShape,
     styleKey,
     effQuality,
     minFret,
@@ -293,9 +359,11 @@ export function buildAccurateChordVoicing(
     hasOpen,
     avgFret,
     notes,
+    barres,
+    ergonomicCost,
     selectionReason: "fixed_shape",
     fretDeltaFromPrev: null,
-    autoSuggestedShape: shapeName,
+    autoSuggestedShape: resolvedShape,
     isManualOverride: false,
   };
 }
@@ -346,7 +414,8 @@ export function resolveVoicingsForChords(
               ? Math.abs(v.avgFret - regionDef.targetFret)
               : 0.55 * Math.abs(v.avgFret - prevAutoCenter) +
                 0.45 * Math.abs(v.avgFret - regionDef.targetFret);
-          return baseDist + spanPenalty + openAdj;
+          const ergonomicAdj = 0.12 * v.ergonomicCost;
+          return baseDist + spanPenalty + openAdj + ergonomicAdj;
         };
         return costOf(a) - costOf(b);
       });
@@ -479,6 +548,16 @@ export function buildCfVerticalSvg(
         stroke: "var(--diagram-mute-x)", "stroke-width": "2",
       }));
     }
+  });
+
+  renderVerticalBarreSvg({
+    svgEl,
+    barres: vData.barres,
+    baseFret,
+    span,
+    isMini,
+    getColX,
+    getRowY,
   });
 
   const dotRadius = isMini ? 11.5 : 14;

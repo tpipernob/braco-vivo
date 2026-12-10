@@ -10,7 +10,7 @@ Estúdio interativo **100% offline** e **mobile-first** para estudo de guitarra 
 - **Aba 2 — Matrizes CAGED & Tríades:** 5 matrizes CAGED fechadas, 3 inversões de tríades (fechadas e *spread*), diagramas verticais e sequenciador de progressões.
 - **Aba 3 — Worship Studio:** voicings modernos, CAGED Worship, detecção automática de dedos pivô, comparador A/B e **Ambient Pad** sintetizado via Web Audio API.
 - **Aba 4 — Montador de Cifra CAGED (PT-BR):** parser de cifras misturadas com letras em português, 60 templates CAGED verificados, baixo invertido (*slash chords*), 5 estilos musicais, **Posicionamento no Braço (CAGED)** com modo **Menor salto** em 3 regiões (**Início c.1–4**, **Meio c.5–8**, **Agudo c.9–12**) ou treino em formato fixo (**Só Shape C/A/G/E/D**), **seletor individual de shape por acorde** com retorno ao automático e explicação clara da condução.
-- **Ergonomia e Visual:** interface mobile-first (**Estúdio Moderno / Luthiaria Sóbria**, temas escuro e claro), dock rápido de áudio em smartphones, foco automático no braço horizontal, ícone/favicon oficial embutido offline e `0` chamadas externas.
+- **Ergonomia Musical e Visual:** motor biomecânico compartilhado (`CSP`) garantindo apenas acordes 100% executáveis (dedos `1–4` reais, sem pestanas atravessando cordas soltas ou casas menores, com barra visual discreta de pestana real nos diagramas), interface mobile-first (**Estúdio Moderno / Luthiaria Sóbria**, temas escuro e claro), dock rápido de áudio em smartphones, foco automático no braço horizontal, ícone/favicon oficial embutido offline e `0` chamadas externas.
 
 ## Estrutura do Projeto
 
@@ -22,14 +22,14 @@ braco-vivo/
 │   ├── main.ts                       # Bootstrap e registro das 4 abas
 │   ├── assets/                       # Ícone vetorial e favicons (SVG + PNG)
 │   ├── styles/main.css               # Folha de estilos mobile-first (temas dark/light)
-│   ├── core/                         # Constantes musicais, áudio Web Audio, SVG base, tema, navegação
+│   ├── core/                         # Constantes musicais, ergonomia CSP (1–4/pestanas), Web Audio, SVG base, tema
 │   ├── ui/                           # Ponte tipada (window-actions.ts) e coordenador mobile-studio.ts
 │   └── modules/
 │       ├── pentatonica/              # Aba 1: Shapes CAGED, pivô na Corda A e 7 células geométricas
 │       ├── matrizes-caged-triades/   # Aba 2: 5 Matrizes CAGED, tríades/inversões e sequenciador
 │       ├── worship-studio/           # Aba 3: Voicings worship, pivôs, comparador A/B e Ambient Pad
 │       └── montador-cifra/           # Aba 4: Parser PT-BR, 60 templates CAGED, regiões e overrides
-├── tests/                            # Suíte automatizada Vitest (35 testes em 5 suítes)
+├── tests/                            # Suíte automatizada Vitest (41 testes em 6 suítes)
 ├── dist/                             # Artefato único offline gerado pelo build (dist/braco-vivo.html)
 ├── archive/                          # 28 snapshots históricos HTML (v1–v31) preservados
 ├── package.json                      # Scripts npm e devDependencies (zero deps em runtime)

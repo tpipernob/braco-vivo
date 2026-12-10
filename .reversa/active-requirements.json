@@ -1,9 +1,9 @@
 {
   "schema-version": 1,
-  "feature-dir": "_reversa_forward/007-cifra-caged-conducao",
-  "feature-id": "007",
-  "short-name": "cifra-caged-conducao",
-  "started-at": "2026-12-10T18:57:00Z",
+  "feature-dir": "_reversa_forward/008-validador-ergonomico",
+  "feature-id": "008",
+  "short-name": "validador-ergonomico",
+  "started-at": "2026-12-10T20:13:00Z",
   "current-stage": "requirements",
   "stages-completed": [],
   "paused-features": []

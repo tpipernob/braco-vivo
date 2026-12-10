@@ -1,4 +1,5 @@
 import { playMidiNote } from "../../core/audio";
+import { renderVerticalBarreSvg, solveChordFingering, type BarreSpan } from "../../core/ergonomics";
 import { HARMONIC_FIELDS, NOTES, NOTE_NAMES_PT, STRINGS } from "../../core/music-theory";
 import type { HarmonicDegree } from "../../core/types";
 import {
@@ -26,6 +27,7 @@ export interface MatrixChordData {
   vIdx: number;
   totalVariants: number;
   activeNotes: MatrixActiveNote[];
+  barres: BarreSpan[];
 }
 
 export interface TriadPoint {
@@ -45,6 +47,7 @@ export interface TriadOccurrence {
   maxFret: number;
   avgFret: number;
   points: TriadPoint[];
+  barres: BarreSpan[];
 }
 
 export interface TriadInversionData {
@@ -97,18 +100,29 @@ export function getMatrixChordDataForState(mcState: McState, degIdx: number): Ma
     6: "b5", 7: "5", 8: "#5", 9: "6", 10: "b7", 11: "7M",
   };
 
-  const activeNotes: MatrixActiveNote[] = variant.dots.map(([s, rel]) => {
-    const fret = baseFret + rel;
-    const pc = (STRINGS[s].pc + fret) % 12;
+  const rawPoints = variant.dots.map(([s, rel]) => ({
+    stringIdx: s,
+    relFret: rel,
+    fret: baseFret + rel,
+  }));
+  const ergonomicSol = solveChordFingering(rawPoints);
+
+  const activeNotes: MatrixActiveNote[] = rawPoints.map((pt) => {
+    const pc = (STRINGS[pt.stringIdx].pc + pt.fret) % 12;
     const iv = (pc - chordRoot + 12) % 12;
-    const dotMeta = matDef.dots.find((d) => d.s === s && d.rel === rel);
+    const dotMeta = matDef.dots.find((d) => d.s === pt.stringIdx && d.rel === pt.relFret);
+    const finger = ergonomicSol
+      ? ergonomicSol.fingersByString[pt.stringIdx]
+      : dotMeta
+        ? dotMeta.finger
+        : String(pt.relFret + 1);
     return {
-      stringIdx: s,
-      relFret: rel,
-      fret,
+      stringIdx: pt.stringIdx,
+      relFret: pt.relFret,
+      fret: pt.fret,
       pc,
-      midi: STRINGS[s].midi + fret,
-      finger: dotMeta ? dotMeta.finger : String(rel + 1),
+      midi: STRINGS[pt.stringIdx].midi + pt.fret,
+      finger,
       chordDeg: degLabelsMap[iv] || "1",
     };
   });
@@ -121,6 +135,7 @@ export function getMatrixChordDataForState(mcState: McState, degIdx: number): Ma
     vIdx,
     totalVariants: variants.length,
     activeNotes,
+    barres: ergonomicSol ? ergonomicSol.barres : [],
   };
 }
 
@@ -232,6 +247,18 @@ export function buildVerticalMatrixSvg(
       }));
     }
   });
+
+  if (activeChordData && activeChordData.barres.length > 0) {
+    renderVerticalBarreSvg({
+      svgEl,
+      barres: activeChordData.barres,
+      baseFret,
+      span: 4,
+      isMini,
+      getColX,
+      getRowY,
+    });
+  }
 
   const dotRadius = isMini ? 11.5 : 14.5;
   matDef.dots.forEach((dot) => {
@@ -369,6 +396,8 @@ export function getTriadInversionsForState(mcState: McState, degIdx: number): Tr
       const minF = Math.min(...frets);
       const maxF = Math.max(...frets);
       if (maxF - minF <= 4) {
+        const triadSol = solveChordFingering(pts);
+        if (!triadSol) continue;
         const enrichedPts: TriadPoint[] = pts.map((p) => {
           const pc = (STRINGS[p.stringIdx].pc + p.fret) % 12;
           const degLbl =
@@ -386,7 +415,7 @@ export function getTriadInversionsForState(mcState: McState, degIdx: number): Tr
             pc,
             midi: STRINGS[p.stringIdx].midi + p.fret,
             degLabel: degLbl,
-            finger: String(p.fret - minF + 1),
+            finger: triadSol.fingersByString[p.stringIdx] || String(p.fret - minF + 1),
             isRoot: p.interval === 0,
             isThird: p.interval === third,
           };
@@ -396,6 +425,7 @@ export function getTriadInversionsForState(mcState: McState, degIdx: number): Tr
           maxFret: maxF,
           avgFret: frets.reduce((a, b) => a + b, 0) / 3,
           points: enrichedPts,
+          barres: triadSol.barres,
         });
       }
     }
@@ -512,6 +542,16 @@ export function buildVerticalTriadSvg(
         stroke: "var(--diagram-mute-x)", "stroke-width": "2.2",
       }));
     }
+  });
+
+  renderVerticalBarreSvg({
+    svgEl,
+    barres: occ.barres,
+    baseFret,
+    span: 4,
+    isMini: true,
+    getColX,
+    getRowY,
   });
 
   occ.points.forEach((pt) => {
