@@ -10,6 +10,7 @@ import {
 import {
   buildAccurateChordVoicing,
   detectChordQuality,
+  getChordShapeCandidates,
   parseCifraText,
   resolveVoicingsForChords,
 } from "../src/modules/montador-cifra/parser";
@@ -103,6 +104,56 @@ describe("Algoritmos Musicais e Parser PT-BR", () => {
     const resolved = resolveVoicingsForChords(chords, "auto", "worship");
     expect(resolved.length).toBe(8);
     expect(resolved.every((v) => v.notes.length >= 3)).toBe(true);
+  });
+
+  it("conduz acordes da cifra nas 3 regiões do braço (open, mid, high) dentro de 0..19 casas e abertura <= 4", () => {
+    const chords = parseCifraText("G D/F# Em7 C G D/F# Em7 C", false);
+    const openList = resolveVoicingsForChords(chords, "auto", "worship", "open");
+    const midList = resolveVoicingsForChords(chords, "auto", "worship", "mid");
+    const highList = resolveVoicingsForChords(chords, "auto", "worship", "high");
+
+    const avg = (list: typeof openList) =>
+      list.reduce((sum, v) => sum + v.avgFret, 0) / list.length;
+
+    expect(avg(openList)).toBeLessThan(avg(midList));
+    expect(avg(midList)).toBeLessThan(avg(highList));
+    expect(avg(openList)).toBeLessThanOrEqual(4.5);
+    expect(avg(midList)).toBeGreaterThanOrEqual(4.5);
+    expect(avg(midList)).toBeLessThanOrEqual(8.5);
+    expect(avg(highList)).toBeGreaterThanOrEqual(8.0);
+
+    for (const list of [openList, midList, highList]) {
+      expect(list[0].selectionReason).toBe("auto_initial");
+      expect(list[0].fretDeltaFromPrev).toBeNull();
+      expect(list[1].selectionReason).toBe("auto_voice_leading");
+      expect(typeof list[1].fretDeltaFromPrev).toBe("number");
+      for (const v of list) {
+        expect(v.minFret).toBeGreaterThanOrEqual(0);
+        expect(v.maxFret).toBeLessThanOrEqual(19);
+        expect(v.maxFret - v.minFret).toBeLessThanOrEqual(4);
+      }
+    }
+  });
+
+  it("lista os 5 candidatos CAGED por acorde e aplica override manual pontual sem afetar demais acordes", () => {
+    const chords = parseCifraText("G D/F# Em7 C", false);
+    const candidates = getChordShapeCandidates(chords[2], "worship");
+    expect(candidates.map((c) => c.shapeName)).toEqual(["C", "A", "G", "E", "D"]);
+    expect(candidates.every((c) => c.rangeLabel.length > 0 && c.maxFret <= 19)).toBe(true);
+
+    const base = resolveVoicingsForChords(chords, "auto", "worship", "open");
+    const altShape = base[2].shapeName === "A" ? "C" : "A";
+    const withOverride = resolveVoicingsForChords(chords, "auto", "worship", "open", { 2: altShape });
+
+    expect(withOverride[0].shapeName).toBe(base[0].shapeName);
+    expect(withOverride[1].shapeName).toBe(base[1].shapeName);
+    expect(withOverride[2].shapeName).toBe(altShape);
+    expect(withOverride[2].isManualOverride).toBe(true);
+    expect(withOverride[2].selectionReason).toBe("manual_override");
+    expect(withOverride[2].autoSuggestedShape).toBe(base[2].shapeName);
+
+    const fixed = resolveVoicingsForChords(chords, "E", "caged_classic", "open");
+    expect(fixed.every((v) => v.shapeName === "E" && v.selectionReason === "fixed_shape")).toBe(true);
   });
 
   it("formata linha ASCII de tablatura preservando colunas", () => {

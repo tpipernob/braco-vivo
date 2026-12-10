@@ -846,26 +846,41 @@ Eu quero estar contigo e te adorar em todo tempo</textarea>
             <button data-cfstyle="bass_slash" onclick="setCfStyle('bass_slash')">Baixo em Evidência</button>
           </div>
         </div>
+
+        <div class="control-block" id="cfPositionBlock">
+          <div class="control-label">
+            <span>Posicionamento no Braço (CAGED)</span>
+            <span id="cfPositionDesc" class="cf-position-desc"></span>
+          </div>
+          <div class="essential-strip" id="cfShapeFilterButtons">
+            <button type="button" class="anchor-btn active-cifra" data-cfshape="auto" aria-pressed="true" onclick="setCfShapeFilter('auto')">Menor salto</button>
+            <button type="button" class="anchor-btn" data-cfshape="C" aria-pressed="false" onclick="setCfShapeFilter('C')">Só Shape C</button>
+            <button type="button" class="anchor-btn" data-cfshape="A" aria-pressed="false" onclick="setCfShapeFilter('A')">Só Shape A</button>
+            <button type="button" class="anchor-btn" data-cfshape="G" aria-pressed="false" onclick="setCfShapeFilter('G')">Só Shape G</button>
+            <button type="button" class="anchor-btn" data-cfshape="E" aria-pressed="false" onclick="setCfShapeFilter('E')">Só Shape E</button>
+            <button type="button" class="anchor-btn" data-cfshape="D" aria-pressed="false" onclick="setCfShapeFilter('D')">Só Shape D</button>
+          </div>
+          <div class="cf-region-row" id="cfRegionGroup">
+            <span class="cf-region-label">Região no braço:</span>
+            <div class="essential-strip" id="cfRegionButtons">
+              <button type="button" class="anchor-btn active-cifra" data-cfregion="open" aria-pressed="true" onclick="setCfRegion('open')">Início (c.1–4)</button>
+              <button type="button" class="anchor-btn" data-cfregion="mid" aria-pressed="false" onclick="setCfRegion('mid')">Meio (c.5–8)</button>
+              <button type="button" class="anchor-btn" data-cfregion="high" aria-pressed="false" onclick="setCfRegion('high')">Agudo (c.9–12)</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 2. Painel "Ajustes" Recolhível -->
       <section id="settingsPanel_cifra" class="settings-drawer" aria-label="Ajustes avançados do Montador de Cifra">
         <div class="control-block">
           <div class="control-label">
-            <span>Filtro de Shape CAGED &amp; Visualização</span>
-          </div>
-          <div class="btn-group" id="cfShapeFilterButtons">
-            <button class="anchor-btn active-cifra" data-cfshape="auto" onclick="setCfShapeFilter('auto')">Auto (Condução)</button>
-            <button class="anchor-btn" data-cfshape="C" onclick="setCfShapeFilter('C')">Shape C</button>
-            <button class="anchor-btn" data-cfshape="A" onclick="setCfShapeFilter('A')">Shape A</button>
-            <button class="anchor-btn" data-cfshape="G" onclick="setCfShapeFilter('G')">Shape G</button>
-            <button class="anchor-btn" data-cfshape="E" onclick="setCfShapeFilter('E')">Shape E</button>
-            <button class="anchor-btn" data-cfshape="D" onclick="setCfShapeFilter('D')">Shape D</button>
+            <span>Visualização da Cifra</span>
           </div>
           <div class="btn-group" id="cfViewButtons">
-            <button class="anchor-btn active-cifra" data-cfview="single" onclick="setCfViewMode('single')">Destaque + Braço</button>
-            <button class="anchor-btn" data-cfview="grid" onclick="setCfViewMode('grid')">Todos Lado a Lado</button>
-            <button id="btnCfUnique" class="anchor-btn" onclick="toggleCfUnique()">Sem Repetição: OFF</button>
+            <button type="button" class="anchor-btn active-cifra" data-cfview="single" aria-pressed="true" onclick="setCfViewMode('single')">Destaque + Braço</button>
+            <button type="button" class="anchor-btn" data-cfview="grid" aria-pressed="false" onclick="setCfViewMode('grid')">Todos Lado a Lado</button>
+            <button type="button" id="btnCfUnique" class="anchor-btn" onclick="toggleCfUnique()">Sem Repetição: OFF</button>
           </div>
         </div>
 
@@ -926,12 +941,19 @@ Eu quero estar contigo e te adorar em todo tempo</textarea>
               <div class="legend-item"><span class="dot-sample dot-cyan"></span> 9ª / 4ª / 6ª / 5ª</div>
               <div class="legend-item"><span class="dot-sample dot-green"></span> Nota do Topo</div>
             </div>
+            <div class="diag-box cf-chord-shape-picker" id="cfChordShapePicker">
+              <div class="cf-picker-header">
+                <h3>Shape deste acorde</h3>
+                <button type="button" id="btnCfResetChordShape" class="cf-reset-shape-btn hidden" onclick="resetCfChordShapeOverride()">Voltar ao automático</button>
+              </div>
+              <div class="cf-chord-shape-buttons" id="cfChordShapeButtons"></div>
+            </div>
             <div class="diag-box">
               <h3>Notas &amp; Graus do Acorde</h3>
               <div class="scale-notes-row" id="cfNotesRow"></div>
             </div>
             <div class="diag-box">
-              <h3>Como o Filtro de Estilo Adaptou Este Acorde</h3>
+              <h3>Por que Este Shape Foi Escolhido</h3>
               <p id="cfStyleAdaptation">—</p>
             </div>
             <div class="diag-box">

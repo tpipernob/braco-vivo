@@ -1,9 +1,9 @@
 {
   "schema-version": 1,
-  "feature-dir": "_reversa_forward/006-limpeza-textos-excessivos",
-  "feature-id": "006",
-  "short-name": "limpeza-textos-excessivos",
-  "started-at": "2026-12-10T18:20:00Z",
+  "feature-dir": "_reversa_forward/007-cifra-caged-conducao",
+  "feature-id": "007",
+  "short-name": "cifra-caged-conducao",
+  "started-at": "2026-12-10T18:57:00Z",
   "current-stage": "requirements",
   "stages-completed": [],
   "paused-features": []

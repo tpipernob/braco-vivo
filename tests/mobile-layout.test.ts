@@ -79,6 +79,41 @@ describe("Redesign Mobile-First — Acessibilidade, Tokens e Ergonomia (004)", (
     buildCfVerticalSvg(svgCf, voicings[0], "degree", false);
     expect(svgCf.innerHTML).toContain("var(--diagram-nut)");
   });
+
+  it("Aba 4 separa Posicionamento CAGED na faixa principal de Visualização em Ajustes e expõe seletor individual (007)", () => {
+    const html = fs.readFileSync(path.resolve(root, "index.html"), "utf-8");
+
+    expect(html).not.toContain("Filtro de Shape CAGED &amp; Visualização");
+    expect(html).not.toContain("Auto (Condução)");
+    expect(html).not.toContain('class="stage-desc"');
+
+    const cifraStart = html.indexOf('id="viewCifra"');
+    const settingsStart = html.indexOf('id="settingsPanel_cifra"', cifraStart);
+    const singleStart = html.indexOf('id="cfSingleSection"', settingsStart);
+    expect(cifraStart).toBeGreaterThan(-1);
+    expect(settingsStart).toBeGreaterThan(cifraStart);
+    expect(singleStart).toBeGreaterThan(settingsStart);
+
+    const quickBarHtml = html.slice(cifraStart, settingsStart);
+    const settingsHtml = html.slice(settingsStart, singleStart);
+    const singleHtml = html.slice(singleStart);
+
+    expect(quickBarHtml).toContain('id="cfPositionBlock"');
+    expect(quickBarHtml).toContain('id="cfShapeFilterButtons"');
+    expect(quickBarHtml).toContain('id="cfRegionButtons"');
+    expect(quickBarHtml).toContain('id="cfPositionDesc"');
+    expect(quickBarHtml).toContain('data-cfregion="open"');
+    expect(quickBarHtml).toContain('data-cfregion="mid"');
+    expect(quickBarHtml).toContain('data-cfregion="high"');
+
+    expect(settingsHtml).not.toContain('id="cfShapeFilterButtons"');
+    expect(settingsHtml).toContain('id="cfViewButtons"');
+    expect(settingsHtml).toContain("Visualização da Cifra");
+
+    expect(singleHtml).toContain('id="cfChordShapePicker"');
+    expect(singleHtml).toContain('id="cfChordShapeButtons"');
+    expect(singleHtml).toContain('id="btnCfResetChordShape"');
+  });
 });
 
 describe("Coordenador Mobile Studio — Ajustes, Dock de Áudio e Foco no Braço", () => {

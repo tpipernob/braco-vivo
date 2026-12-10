@@ -5,9 +5,13 @@ import { formatTabLine } from "../../core/tab-format";
 import type { TabEvent } from "../../core/types";
 import { focusFretboardRegion, setCifraEditorOpen, syncMobileAudioDock } from "../../ui/mobile-studio";
 import {
+  CHORD_QUALITY_LABELS_PT,
+  CIFRA_REGIONS,
   CIFRA_SAMPLES,
   CIFRA_STYLES,
+  type CagedShapeId,
   type CfDotLabel,
+  type CfRegionId,
   type CfShapeFilter,
   type CfState,
   type CfStyleId,
@@ -16,6 +20,8 @@ import {
 } from "./data";
 import {
   buildCfVerticalSvg,
+  formatCompactFretRange,
+  getChordShapeCandidates,
   parseCifraText,
   resolveVoicingsForChords,
   type CfVoicing,
@@ -28,6 +34,8 @@ const cfState: CfState = {
   selectedIdx: 0,
   style: "worship",
   shapeFilter: "auto",
+  region: "open",
+  shapeOverrides: {},
   viewMode: "single",
   dotLabel: "degree",
   muteEnabled: false,
@@ -43,12 +51,21 @@ export function isCfMuted(): boolean {
 }
 
 export function resolveAllCifraVoicings(): CfVoicing[] {
-  return resolveVoicingsForChords(cfState.parsedChords, cfState.shapeFilter, cfState.style);
+  return resolveVoicingsForChords(
+    cfState.parsedChords,
+    cfState.shapeFilter,
+    cfState.style,
+    cfState.region,
+    cfState.shapeOverrides
+  );
 }
 
 export function applyCifraInput(): void {
   const ta = document.getElementById("cfInput") as HTMLTextAreaElement | null;
-  if (ta) cfState.rawText = ta.value;
+  if (ta && ta.value !== cfState.rawText) {
+    cfState.rawText = ta.value;
+    cfState.shapeOverrides = {};
+  }
   cfState.parsedChords = parseCifraText(cfState.rawText, cfState.uniqueOnly);
   if (cfState.selectedIdx >= cfState.parsedChords.length) {
     cfState.selectedIdx = 0;
@@ -87,6 +104,7 @@ export function clearCifraInput(): void {
   }
   cfState.rawText = "";
   cfState.parsedChords = [];
+  cfState.shapeOverrides = {};
   cfState.selectedIdx = 0;
   setCifraEditorOpen(true);
   applyCifraInput();
@@ -95,6 +113,7 @@ export function clearCifraInput(): void {
 export function loadSampleCifra(key: CifraSampleId): void {
   const sample = CIFRA_SAMPLES[key] || CIFRA_SAMPLES.worship;
   cfState.rawText = sample;
+  cfState.shapeOverrides = {};
   const ta = document.getElementById("cfInput") as HTMLTextAreaElement | null;
   if (ta) ta.value = sample;
   applyCifraInput();
@@ -102,21 +121,53 @@ export function loadSampleCifra(key: CifraSampleId): void {
 
 export function setCfStyle(stKey: CfStyleId): void {
   cfState.style = stKey;
-  applyCifraInput();
+  refreshCifraTab();
 }
 
 export function setCfShapeFilter(shKey: CfShapeFilter): void {
   cfState.shapeFilter = shKey;
-  applyCifraInput();
+  cfState.shapeOverrides = {};
+  refreshCifraTab();
+}
+
+export function setCfRegion(regionKey: CfRegionId): void {
+  cfState.region = regionKey;
+  cfState.shapeFilter = "auto";
+  cfState.shapeOverrides = {};
+  refreshCifraTab();
+}
+
+export function setCfChordShapeOverride(shape: CagedShapeId, chordIdx?: number): void {
+  const targetIdx = typeof chordIdx === "number" ? chordIdx : cfState.selectedIdx;
+  const list = resolveAllCifraVoicings();
+  const current = list[targetIdx];
+  if (!current) return;
+
+  if (shape === current.autoSuggestedShape) {
+    delete cfState.shapeOverrides[targetIdx];
+  } else {
+    cfState.shapeOverrides[targetIdx] = shape;
+  }
+  cfState.selectedIdx = targetIdx;
+  refreshCifraTab();
+  playCfSelectedChord();
+}
+
+export function resetCfChordShapeOverride(chordIdx?: number): void {
+  const targetIdx = typeof chordIdx === "number" ? chordIdx : cfState.selectedIdx;
+  delete cfState.shapeOverrides[targetIdx];
+  refreshCifraTab();
+  playCfSelectedChord();
 }
 
 export function setCfViewMode(vMode: CfViewMode): void {
   cfState.viewMode = vMode;
-  applyCifraInput();
+  refreshCifraTab();
 }
 
 export function toggleCfUnique(): void {
   cfState.uniqueOnly = !cfState.uniqueOnly;
+  cfState.shapeOverrides = {};
   const btn = document.getElementById("btnCfUnique");
   if (btn) {
     btn.textContent = cfState.uniqueOnly ? "Sem Repetição: ON" : "Sem Repetição: OFF";
@@ -225,7 +276,7 @@ export function playCfAllChords(): void {
         renderCfGrid(list);
         playCfVoicing(vData, 0, `#cfMiniSvg_${idx}`);
       } else {
-        renderCfDetail(vData);
+        renderCfDetail(vData, idx > 0 ? list[idx - 1] : null);
         playCfVoicing(vData, 0, "#cfVerticalSvg");
       }
     }, idx * measureMs);
@@ -238,15 +289,61 @@ export function playCfAllChords(): void {
   addPlaybackTimer(endTimer);
 }
 
-export function renderCfDetail(vData: CfVoicing | null): void {
+function buildChordExplanation(vData: CfVoicing, prevVoicing: CfVoicing | null): string {
+  const reg = CIFRA_REGIONS[cfState.region] || CIFRA_REGIONS.open;
+  const posRange = vData.hasOpen
+    ? `cordas soltas + casas ${vData.minFret}–${vData.maxFret}`
+    : `casas ${vData.minFret}–${vData.maxFret}`;
+
+  let reasonText: string;
+  if (vData.selectionReason === "manual_override") {
+    reasonText = `Shape ${vData.shapeName} escolhido manualmente para este acorde (${posRange}; sugestão automática: Shape ${vData.autoSuggestedShape}).`;
+  } else if (vData.selectionReason === "fixed_shape") {
+    reasonText = `Shape ${vData.shapeName} aplicado em modo treino (${posRange}) — todos os acordes da cifra seguem este mesmo formato.`;
+  } else if (vData.selectionReason === "auto_initial" || !prevVoicing || vData.fretDeltaFromPrev === null) {
+    reasonText = `Shape ${vData.shapeName} escolhido como ponto de partida na região ${reg.label} (${reg.rangeLabel})${
+      vData.hasOpen ? ", aproveitando cordas soltas" : ""
+    }.`;
+  } else {
+    const delta = vData.fretDeltaFromPrev;
+    const absDelta = Math.abs(delta);
+    const moveText =
+      delta === 0
+        ? "mantendo a mão praticamente na mesma casa"
+        : delta > 0
+          ? `subindo cerca de ${absDelta} ${absDelta === 1 ? "casa" : "casas"}`
+          : `descendo cerca de ${absDelta} ${absDelta === 1 ? "casa" : "casas"}`;
+    reasonText = `Shape ${vData.shapeName} escolhido automaticamente na região ${reg.label} (${reg.rangeLabel}) por ficar mais próximo de ${prevVoicing.chordObj.symbol}, ${moveText}.`;
+  }
+
+  const qualityLabel = CHORD_QUALITY_LABELS_PT[vData.effQuality] || "maior";
+  const bassPart =
+    vData.chordObj.bassPc !== null && vData.chordObj.bassPc !== vData.chordObj.rootPc
+      ? `, com baixo invertido em ${NOTES[vData.chordObj.bassPc]}`
+      : "";
+
+  return `${reasonText} Voicing montado como ${qualityLabel}${bassPart}.`;
+}
+
+export function renderCfDetail(vData: CfVoicing | null, prevVoicing: CfVoicing | null = null): void {
   const svgEl = document.getElementById("cfVerticalSvg") as unknown as SVGSVGElement | null;
   if (!svgEl) return;
+  const pickerEl = document.getElementById("cfChordShapePicker");
+  const pickerButtonsEl = document.getElementById("cfChordShapeButtons");
+  const resetBtn = document.getElementById("btnCfResetChordShape");
+
   if (!vData) {
     svgEl.innerHTML = "";
     const titleEl = document.getElementById("cfStageTitle");
     const subEl = document.getElementById("cfStageSub");
+    const adaptEl = document.getElementById("cfStyleAdaptation");
+    const notesRow = document.getElementById("cfNotesRow");
     if (titleEl) titleEl.textContent = "Nenhum acorde";
     if (subEl) subEl.textContent = "Digite ou cole uma cifra acima";
+    if (adaptEl) adaptEl.textContent = "—";
+    if (notesRow) notesRow.innerHTML = "";
+    if (pickerEl) pickerEl.classList.add("hidden");
+    if (pickerButtonsEl) pickerButtonsEl.innerHTML = "";
     return;
   }
 
@@ -254,8 +351,28 @@ export function renderCfDetail(vData: CfVoicing | null): void {
   const posRange = vData.hasOpen ? `Solta + casas ${vData.minFret}–${vData.maxFret}` : `Casas ${vData.minFret}–${vData.maxFret}`;
   const titleEl = document.getElementById("cfStageTitle");
   const subEl = document.getElementById("cfStageSub");
-  if (titleEl) titleEl.textContent = `${vData.chordObj.symbol} (Shape ${vData.shapeName})`;
-  if (subEl) subEl.textContent = `${CIFRA_STYLES[cfState.style].name} • ${posRange}`;
+  if (titleEl) {
+    titleEl.textContent = `${vData.chordObj.symbol} (Shape ${vData.shapeName}${vData.isManualOverride ? " · manual" : ""})`;
+  }
+  if (subEl) subEl.textContent = `${CIFRA_STYLES[cfState.style].name.split("(")[0].trim()} • ${posRange}`;
+
+  if (pickerEl && pickerButtonsEl) {
+    pickerEl.classList.remove("hidden");
+    if (resetBtn) {
+      resetBtn.classList.toggle("hidden", !vData.isManualOverride);
+    }
+    const candidates = getChordShapeCandidates(vData.chordObj, cfState.style);
+    pickerButtonsEl.innerHTML = candidates
+      .map((cand) => {
+        const isActive = cand.shapeName === vData.shapeName;
+        const isAutoSuggested = cand.shapeName === vData.autoSuggestedShape && vData.isManualOverride;
+        const cls = ["cf-chord-shape-btn", isActive ? "active-cifra" : "", isAutoSuggested ? "is-auto-hint" : ""]
+          .filter(Boolean)
+          .join(" ");
+        return `<button type="button" class="${cls}" data-cfchordshape="${cand.shapeName}" aria-pressed="${isActive ? "true" : "false"}" onclick="setCfChordShapeOverride('${cand.shapeName}')"><strong>${cand.shapeName}</strong><span>${cand.rangeLabel}${isAutoSuggested ? " · auto" : ""}</span></button>`;
+      })
+      .join("");
+  }
 
   const sortedNotes = [...vData.notes].sort((a, b) => b.stringIdx - a.stringIdx);
   const notesRow = document.getElementById("cfNotesRow");
@@ -268,12 +385,10 @@ export function renderCfDetail(vData: CfVoicing | null): void {
       .join("");
   }
 
-  const fretsSummary = sortedNotes.map((n) => `${STRINGS[n.stringIdx].name}${n.fret} (${NOTES[n.pc]}·${n.degLabel})`).join(" · ");
-  const bassNoteMsg = vData.chordObj.bassPc !== null ? ` • Baixo invertido em ${NOTES[vData.chordObj.bassPc]}` : "";
   const adaptEl = document.getElementById("cfStyleAdaptation");
   const tipEl = document.getElementById("cfPlayTip");
   if (adaptEl) {
-    adaptEl.textContent = `Shape CAGED "${vData.shapeName}" (${vData.effQuality})${bassNoteMsg} • Notas: ${fretsSummary}.`;
+    adaptEl.textContent = buildChordExplanation(vData, prevVoicing);
   }
   if (tipEl) tipEl.textContent = CIFRA_STYLES[cfState.style].tip;
 
@@ -349,7 +464,7 @@ export function renderCfGrid(list: CfVoicing[]): void {
         <div class="mini-box-card ${selCls}" onclick="selectAndPlayCfGridCard(${idx})">
           <div class="mini-box-header">
             <span style="color: #a78bfa;">${idx + 1}. ${item.chordObj.symbol}</span>
-            <span style="font-size: 0.72rem; color: var(--text-muted);">Shape ${item.shapeName}</span>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">Shape ${item.shapeName}${item.isManualOverride ? " · manual" : ""}</span>
           </div>
           <div class="vertical-box-frame" style="padding: 6px 8px;">
             <svg id="cfMiniSvg_${idx}" width="215" height="255" viewBox="0 0 215 255"></svg>
@@ -391,11 +506,12 @@ export function renderCfCardsAndTab(list: CfVoicing[]): void {
         .map((n) => `${STRINGS[n.stringIdx].name}${n.fret}`)
         .join(" · ");
       const activeCls = idx === cfState.selectedIdx ? "playing-chord" : "";
-      const badgePos = item.hasOpen ? `Solta+${item.minFret}` : `c.${item.minFret}–${item.maxFret}`;
+      const manualCls = item.isManualOverride ? "is-manual-shape" : "";
+      const badgePos = formatCompactFretRange(item.minFret, item.maxFret, item.hasOpen);
       return `
-        <div class="prog-chord-card ${activeCls}" onclick="selectCfChord(${idx})">
+        <div class="prog-chord-card ${activeCls} ${manualCls}" onclick="selectCfChord(${idx})">
           <div class="prog-card-top">
-            <span>${idx + 1}. Shape ${item.shapeName}</span>
+            <span>${idx + 1}. Shape ${item.shapeName}${item.isManualOverride ? " · manual" : ""}</span>
             <span>${badgePos}</span>
           </div>
           <div class="prog-card-chord">${item.chordObj.symbol}</div>
@@ -424,9 +540,15 @@ export function renderCfCardsAndTab(list: CfVoicing[]): void {
   if (headerLine) headerLine.textContent = list.map((i) => `${i.chordObj.symbol}[${i.shapeName}]`).join("  →  ");
   if (tabPre) tabPre.textContent = STRINGS.map((st, idx) => formatTabLine(st.name, tabLines[idx], totalCols)).join("\n");
   if (tabDesc) {
-    tabDesc.textContent = `Filtro ativo: ${CIFRA_STYLES[cfState.style].name} • Shape: ${
-      cfState.shapeFilter === "auto" ? "Condução automática (menor salto no braço)" : cfState.shapeFilter
-    }.`;
+    const reg = CIFRA_REGIONS[cfState.region] || CIFRA_REGIONS.open;
+    const manualCount = list.filter((i) => i.isManualOverride).length;
+    const manualNote =
+      manualCount > 0 ? ` • ${manualCount} ${manualCount === 1 ? "ajuste manual" : "ajustes manuais"}` : "";
+    const posSummary =
+      cfState.shapeFilter === "auto"
+        ? `Menor salto — ${reg.label} (${reg.rangeLabel})`
+        : `Treino fixo no Shape ${cfState.shapeFilter}`;
+    tabDesc.textContent = `Estilo: ${CIFRA_STYLES[cfState.style].name.split("(")[0].trim()} • Posição: ${posSummary}${manualNote}.`;
   }
 }
 
@@ -435,27 +557,52 @@ export function refreshCifraTab(): void {
     const ta = document.getElementById("cfInput") as HTMLTextAreaElement | null;
     if (ta && ta.value !== cfState.rawText) {
       cfState.rawText = ta.value;
+      cfState.shapeOverrides = {};
       cfState.parsedChords = parseCifraText(cfState.rawText, cfState.uniqueOnly);
     } else if (!cfState.parsedChords || cfState.parsedChords.length === 0) {
       cfState.parsedChords = parseCifraText(cfState.rawText, cfState.uniqueOnly);
     }
 
     const stInfo = CIFRA_STYLES[cfState.style];
+    const regInfo = CIFRA_REGIONS[cfState.region] || CIFRA_REGIONS.open;
     const stylePill = document.getElementById("cfStylePill");
     const styleDesc = document.getElementById("cfStyleDesc");
     const tabStyleTitle = document.getElementById("cfTabStyleTitle");
+    const positionDesc = document.getElementById("cfPositionDesc");
+    const regionGroup = document.getElementById("cfRegionGroup");
+
     if (stylePill) stylePill.innerHTML = `Estilo: <strong>${stInfo.name.split("(")[0].trim()}</strong>`;
     if (styleDesc) styleDesc.textContent = stInfo.desc;
     if (tabStyleTitle) tabStyleTitle.textContent = stInfo.name;
+    if (positionDesc) {
+      positionDesc.textContent =
+        cfState.shapeFilter === "auto"
+          ? regInfo.desc
+          : `Modo treino: todos os acordes da cifra são montados somente no Shape ${cfState.shapeFilter} para memorizar este desenho ao longo do braço.`;
+    }
+    if (regionGroup) {
+      regionGroup.classList.toggle("hidden", cfState.shapeFilter !== "auto");
+    }
 
     document.querySelectorAll("#cfStyleButtons button").forEach((btn) => {
-      btn.classList.toggle("active-cifra", btn.getAttribute("data-cfstyle") === cfState.style);
+      const active = btn.getAttribute("data-cfstyle") === cfState.style;
+      btn.classList.toggle("active-cifra", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
     document.querySelectorAll("#cfShapeFilterButtons button").forEach((btn) => {
-      btn.classList.toggle("active-cifra", btn.getAttribute("data-cfshape") === cfState.shapeFilter);
+      const active = btn.getAttribute("data-cfshape") === cfState.shapeFilter;
+      btn.classList.toggle("active-cifra", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    document.querySelectorAll("#cfRegionButtons button").forEach((btn) => {
+      const active = btn.getAttribute("data-cfregion") === cfState.region;
+      btn.classList.toggle("active-cifra", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
     document.querySelectorAll("#cfViewButtons button").forEach((btn) => {
-      btn.classList.toggle("active-cifra", btn.getAttribute("data-cfview") === cfState.viewMode);
+      const active = btn.getAttribute("data-cfview") === cfState.viewMode;
+      btn.classList.toggle("active-cifra", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
 
     const list = resolveAllCifraVoicings();
@@ -472,7 +619,9 @@ export function refreshCifraTab(): void {
     } else {
       singleSec?.classList.remove("hidden");
       gridSec?.classList.add("hidden");
-      renderCfDetail(list[cfState.selectedIdx] || null);
+      const activeVoicing = list[cfState.selectedIdx] || null;
+      const prevVoicing = cfState.selectedIdx > 0 ? list[cfState.selectedIdx - 1] || null : null;
+      renderCfDetail(activeVoicing, prevVoicing);
     }
     syncMobileAudioDock();
   } catch (err) {

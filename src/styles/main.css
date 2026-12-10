@@ -800,6 +800,8 @@ button.active-mute:hover:not(:disabled),
 button.active-worship:hover:not(:disabled),
 button.active-pivot:hover:not(:disabled),
 button.active-cifra:hover:not(:disabled) {
+  background: var(--accent-cifra);
+  border-color: var(--accent-cifra);
   filter: brightness(1.06);
 }
 
@@ -906,7 +908,10 @@ button.active-cifra {
   border-color: var(--accent-cifra);
 }
 
-[data-theme="light"] button.active-cifra {
+[data-theme="light"] button.active-cifra,
+[data-theme="light"] button.active-cifra:hover:not(:disabled) {
+  background: var(--accent-cifra);
+  border-color: var(--accent-cifra);
   color: #ffffff;
 }
 
@@ -950,7 +955,8 @@ button.btn-play-worship {
   color: #1c1104;
 }
 
-button.btn-play-cifra {
+button.btn-play-cifra,
+button.btn-play-cifra:hover:not(:disabled) {
   background: var(--accent-cifra);
   border-color: var(--accent-cifra);
   color: #120c24;
@@ -959,7 +965,8 @@ button.btn-play-cifra {
 [data-theme="light"] button.btn-play,
 [data-theme="light"] button.btn-play-green,
 [data-theme="light"] button.btn-play-worship,
-[data-theme="light"] button.btn-play-cifra {
+[data-theme="light"] button.btn-play-cifra,
+[data-theme="light"] button.btn-play-cifra:hover:not(:disabled) {
   color: #ffffff;
 }
 
@@ -1609,6 +1616,153 @@ pre.tab-pre {
 .prog-chord-card.playing-chord {
   border-color: var(--accent-secondary);
   background: rgba(56, 161, 105, 0.16);
+}
+
+.prog-chord-card.is-manual-shape {
+  border-color: var(--accent-cifra);
+}
+
+/* ========================================================================= */
+/* Posicionamento CAGED & Seletor Individual por Acorde (Aba 4 - Feature 007)*/
+/* ========================================================================= */
+
+.cf-position-desc {
+  color: var(--accent-cifra);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+#cfPositionBlock .anchor-btn {
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+.cf-region-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cf-region-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.cf-chord-shape-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cf-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cf-picker-header h3 {
+  margin: 0;
+}
+
+.cf-reset-shape-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 1px solid var(--accent-cifra);
+  background: transparent;
+  color: var(--accent-cifra);
+}
+
+.cf-reset-shape-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.cf-chord-shape-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 6px;
+}
+
+.cf-chord-shape-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  line-height: 1.15;
+}
+
+.cf-chord-shape-btn strong {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.cf-chord-shape-btn span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.86;
+  white-space: nowrap;
+}
+
+.cf-chord-shape-btn.active-cifra,
+.cf-chord-shape-btn.active-cifra:hover:not(:disabled) {
+  background: var(--accent-cifra);
+  border-color: var(--accent-cifra);
+  color: #120c24;
+}
+
+[data-theme="light"] .cf-chord-shape-btn.active-cifra,
+[data-theme="light"] .cf-chord-shape-btn.active-cifra:hover:not(:disabled) {
+  background: var(--accent-cifra);
+  border-color: var(--accent-cifra);
+  color: #ffffff;
+}
+
+.cf-chord-shape-btn.is-auto-hint {
+  border-style: dashed;
+  border-color: var(--accent-cifra);
+}
+
+[data-theme="light"] .cf-position-desc,
+[data-theme="light"] .cf-reset-shape-btn {
+  color: #6d28d9;
+}
+
+[data-theme="light"] .cf-reset-shape-btn,
+[data-theme="light"] .cf-chord-shape-btn.is-auto-hint,
+[data-theme="light"] .prog-chord-card.is-manual-shape {
+  border-color: #6d28d9;
+}
+
+@media (min-width: 768px) {
+  .cf-region-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cf-chord-shape-buttons {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .cf-reset-shape-btn {
+    min-height: 36px;
+  }
 }
 
 .prog-card-top {

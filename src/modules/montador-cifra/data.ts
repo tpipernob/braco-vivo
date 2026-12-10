@@ -2,8 +2,33 @@ export type CifraSampleId = "worship" | "mpb" | "rock";
 export type CfStyleId = "worship" | "caged_classic" | "neosoul" | "rock" | "bass_slash";
 export type CagedShapeId = "C" | "A" | "G" | "E" | "D";
 export type CfShapeFilter = "auto" | CagedShapeId;
+export type CfRegionId = "open" | "mid" | "high";
+export type CfSelectionReason =
+  | "auto_initial"
+  | "auto_voice_leading"
+  | "fixed_shape"
+  | "manual_override";
 export type CfViewMode = "single" | "grid";
 export type CfDotLabel = "degree" | "note" | "finger";
+
+export interface CfRegionDef {
+  id: CfRegionId;
+  shortLabel: string;
+  label: string;
+  rangeLabel: string;
+  targetFret: number;
+  openBonus: number;
+  desc: string;
+}
+
+export interface CfShapeCandidateSummary {
+  shapeName: CagedShapeId;
+  minFret: number;
+  maxFret: number;
+  hasOpen: boolean;
+  rangeLabel: string;
+  avgFret: number;
+}
 
 export type ChordQuality =
   | "maj"
@@ -50,11 +75,58 @@ export interface CfState {
   selectedIdx: number;
   style: CfStyleId;
   shapeFilter: CfShapeFilter;
+  region: CfRegionId;
+  shapeOverrides: Partial<Record<number, CagedShapeId>>;
   viewMode: CfViewMode;
   dotLabel: CfDotLabel;
   muteEnabled: boolean;
   bpm: number;
 }
+
+export const CIFRA_REGIONS: Record<CfRegionId, CfRegionDef> = {
+  open: {
+    id: "open",
+    shortLabel: "Início (c.1–4)",
+    label: "Início / Aberto",
+    rangeLabel: "casas 1–4",
+    targetFret: 2.5,
+    openBonus: -0.6,
+    desc: "Combina os shapes CAGED mais próximos nas casas 1–4 (com cordas soltas) para evitar saltos de mão.",
+  },
+  mid: {
+    id: "mid",
+    shortLabel: "Meio (c.5–8)",
+    label: "Meio do braço",
+    rangeLabel: "casas 5–8",
+    targetFret: 6.5,
+    openBonus: 1.5,
+    desc: "Combina os shapes CAGED mais próximos no meio do braço (casas 5–8) mantendo a mão na mesma região.",
+  },
+  high: {
+    id: "high",
+    shortLabel: "Agudo (c.9–12)",
+    label: "Região aguda",
+    rangeLabel: "casas 9–12",
+    targetFret: 10.5,
+    openBonus: 2.5,
+    desc: "Combina os shapes CAGED mais próximos na região aguda (casas 9–12) sem saltos bruscos de mão.",
+  },
+};
+
+export const CHORD_QUALITY_LABELS_PT: Record<ChordQuality, string> = {
+  maj: "maior",
+  min: "menor",
+  sus4: "suspenso com 4ª",
+  sus2: "suspenso com 2ª/9ª",
+  dom7: "com 7ª menor",
+  maj7: "com 7ª maior",
+  m7: "menor com 7ª",
+  add9: "maior com 9ª adicionada",
+  m9: "menor com 7ª e 9ª",
+  dim: "diminuto",
+  m7b5: "meio-diminuto",
+  power: "power chord (1ª e 5ª)",
+};
 
 export const CIFRA_SAMPLES: Record<CifraSampleId, string> = {
   worship: "G            D/F#          Em7           C\nLugar de segurança, onde posso descansar\nG            D/F#          Em7           C\nEu quero estar contigo e te adorar em todo tempo",
@@ -71,7 +143,7 @@ export const CIFRA_STYLES: Record<CfStyleId, CifraStyleDef> = {
   "caged_classic": {
     name: "CAGED Clássico (Shapes C–A–G–E–D)",
     desc: "Monta cada acorde da cifra nos 5 shapes tradicionais CAGED (C, A, G, E, D) com intervalos exatos do acorde.",
-    tip: "Escolha um shape CAGED fixo (ex.: Shape A ou Shape E) ou deixe em Auto para condução suave no braço."
+    tip: "Use Menor salto para tocar na mesma região do braço ou escolha Só Shape C/A/G/E/D para treinar um formato fixo."
   },
   "neosoul": {
     name: "Pop / MPB / Neo-Soul (7ª/9ª/6/9)",

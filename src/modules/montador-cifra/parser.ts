@@ -1,13 +1,17 @@
 import { playMidiNote } from "../../core/audio";
-import { NOTES, NOTE_NAMES_PT, STRINGS, WORSHIP_INTERVAL_NAMES } from "../../core/music-theory";
+import { MAX_FRET, NOTES, NOTE_NAMES_PT, STRINGS, WORSHIP_INTERVAL_NAMES } from "../../core/music-theory";
 import {
   CAGED_SHAPE_ORDER,
   CAGED_TEMPLATES,
   CHORD_QUALITY_INTERVALS,
+  CIFRA_REGIONS,
   PT_STOPWORDS,
   STRICT_CHORD_RE,
   type CagedShapeId,
   type CfDotLabel,
+  type CfRegionId,
+  type CfSelectionReason,
+  type CfShapeCandidateSummary,
   type CfShapeFilter,
   type CfStyleId,
   type ChordQuality,
@@ -38,6 +42,17 @@ export interface CfVoicing {
   hasOpen: boolean;
   avgFret: number;
   notes: CfNote[];
+  selectionReason: CfSelectionReason;
+  fretDeltaFromPrev: number | null;
+  autoSuggestedShape: CagedShapeId;
+  isManualOverride: boolean;
+}
+
+export function formatCompactFretRange(minFret: number, maxFret: number, hasOpen: boolean): string {
+  if (hasOpen) {
+    return minFret === maxFret ? `Solta+${minFret}` : `Solta–${maxFret}`;
+  }
+  return minFret === maxFret ? `c.${minFret}` : `c.${minFret}–${maxFret}`;
 }
 
 export function parseNoteToken(tok: string): number | null {
@@ -278,32 +293,92 @@ export function buildAccurateChordVoicing(
     hasOpen,
     avgFret,
     notes,
+    selectionReason: "fixed_shape",
+    fretDeltaFromPrev: null,
+    autoSuggestedShape: shapeName,
+    isManualOverride: false,
   };
+}
+
+export function getChordShapeCandidates(
+  chordObj: ParsedChord,
+  styleKey: CfStyleId
+): CfShapeCandidateSummary[] {
+  return CAGED_SHAPE_ORDER.map((shapeName) => {
+    const v = buildAccurateChordVoicing(chordObj, shapeName, styleKey, 0);
+    return {
+      shapeName: v.shapeName,
+      minFret: v.minFret,
+      maxFret: v.maxFret,
+      hasOpen: v.hasOpen,
+      rangeLabel: formatCompactFretRange(v.minFret, v.maxFret, v.hasOpen),
+      avgFret: v.avgFret,
+    };
+  });
 }
 
 export function resolveVoicingsForChords(
   parsedChords: readonly ParsedChord[],
   shapeFilter: CfShapeFilter,
-  style: CfStyleId
+  style: CfStyleId,
+  region: CfRegionId = "open",
+  shapeOverrides: Partial<Record<number, CagedShapeId>> = {}
 ): CfVoicing[] {
-  let targetCenterFret = 2.5;
+  const regionDef = CIFRA_REGIONS[region] || CIFRA_REGIONS.open;
+  let prevAutoCenter: number | null = null;
+  let prevActualCenter: number | null = null;
+
   return parsedChords.map((ch, idx) => {
+    const manualShape = shapeOverrides[idx];
+    let autoBest: CfVoicing;
+
     if (shapeFilter !== "auto") {
-      return buildAccurateChordVoicing(ch, shapeFilter, style, idx);
+      autoBest = buildAccurateChordVoicing(ch, shapeFilter, style, idx);
+    } else {
+      const candidates = CAGED_SHAPE_ORDER.map((sh) => buildAccurateChordVoicing(ch, sh, style, idx));
+      candidates.sort((a, b) => {
+        const costOf = (v: CfVoicing): number => {
+          const span = v.maxFret - v.minFret;
+          const spanPenalty = (span > 4 ? 8 : 0) + (v.maxFret > MAX_FRET ? 20 : 0);
+          const openAdj = v.hasOpen ? regionDef.openBonus : 0;
+          const baseDist =
+            prevAutoCenter === null
+              ? Math.abs(v.avgFret - regionDef.targetFret)
+              : 0.55 * Math.abs(v.avgFret - prevAutoCenter) +
+                0.45 * Math.abs(v.avgFret - regionDef.targetFret);
+          return baseDist + spanPenalty + openAdj;
+        };
+        return costOf(a) - costOf(b);
+      });
+      autoBest = candidates[0];
     }
 
-    const candidates = CAGED_SHAPE_ORDER.map((sh) => buildAccurateChordVoicing(ch, sh, style, idx));
-    candidates.sort((a, b) => {
-      const spanA = a.maxFret - a.minFret;
-      const spanB = b.maxFret - b.minFret;
-      const distA = Math.abs(a.avgFret - targetCenterFret) + (spanA > 4 ? 8 : 0) + (a.hasOpen ? -0.6 : 0);
-      const distB = Math.abs(b.avgFret - targetCenterFret) + (spanB > 4 ? 8 : 0) + (b.hasOpen ? -0.6 : 0);
-      return distA - distB;
-    });
+    const isManualOverride = Boolean(manualShape && manualShape !== autoBest.shapeName);
+    const chosen = isManualOverride && manualShape
+      ? buildAccurateChordVoicing(ch, manualShape, style, idx)
+      : autoBest;
 
-    const best = candidates[0];
-    targetCenterFret = best.avgFret;
-    return best;
+    const selectionReason: CfSelectionReason = isManualOverride
+      ? "manual_override"
+      : shapeFilter !== "auto"
+        ? "fixed_shape"
+        : idx === 0
+          ? "auto_initial"
+          : "auto_voice_leading";
+
+    const fretDeltaFromPrev =
+      prevActualCenter === null ? null : Math.round(chosen.avgFret - prevActualCenter);
+
+    prevAutoCenter = autoBest.avgFret;
+    prevActualCenter = chosen.avgFret;
+
+    return {
+      ...chosen,
+      selectionReason,
+      fretDeltaFromPrev,
+      autoSuggestedShape: autoBest.shapeName,
+      isManualOverride,
+    };
   });
 }
 
