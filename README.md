@@ -55,3 +55,7 @@ Após executar `npm run build`, abra `dist/braco-vivo.html` diretamente no naveg
 - Branch principal: `main`
 - Arquivos ignorados automaticamente pelo `.gitignore`: `node_modules/`, `dist/`, `.DS_Store`, `.reversa/config.user.toml` e temporários.
 - Os 28 snapshots históricos (`v1`–`v31`) ficam preservados e versionados em `archive/`.
+
+## Publicação Automática (GitHub Pages)
+
+- Todo `push` na branch `main` aciona o workflow `.github/workflows/deploy-pages.yml`, que executa `npm run check` (tipagem, build e testes) e publica `dist/braco-vivo.html` como `index.html` no GitHub Pages: https://tpipernob.github.io/braco-vivo/
