@@ -3,8 +3,13 @@ import type { MainTabId, TabRegistration } from "./types";
 
 let activeMainTab: MainTabId = "penta";
 const tabRegistry = new Map<MainTabId, TabRegistration>();
+let tabChangeListener: ((tabName: MainTabId) => void) | null = null;
 
 setActiveTabResolver(() => activeMainTab);
+
+export function setTabChangeListener(listener: ((tabName: MainTabId) => void) | null): void {
+  tabChangeListener = listener;
+}
 
 export function getActiveMainTab(): MainTabId {
   return activeMainTab;
@@ -47,6 +52,11 @@ export function switchMainTab(tabName: MainTabId): void {
   btnWorship?.classList.remove("active-tab-worship");
   btnCifra?.classList.remove("active-tab-cifra");
 
+  btnPenta?.setAttribute("aria-selected", tabName === "penta" ? "true" : "false");
+  btnChords?.setAttribute("aria-selected", tabName === "chords" ? "true" : "false");
+  btnWorship?.setAttribute("aria-selected", tabName === "worship" ? "true" : "false");
+  btnCifra?.setAttribute("aria-selected", tabName === "cifra" ? "true" : "false");
+
   if (tabName === "penta") {
     viewPenta?.classList.remove("hidden");
     btnPenta?.classList.add("active-tab-penta");
@@ -62,4 +72,5 @@ export function switchMainTab(tabName: MainTabId): void {
   }
 
   tabRegistry.get(tabName)?.onEnter();
+  tabChangeListener?.(tabName);
 }

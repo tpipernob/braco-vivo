@@ -3,6 +3,7 @@ import { buildFretboardBase } from "../../core/fretboard-svg";
 import { NOTES, STRINGS } from "../../core/music-theory";
 import { formatTabLine } from "../../core/tab-format";
 import type { TabEvent } from "../../core/types";
+import { focusFretboardRegion, setCifraEditorOpen, syncMobileAudioDock } from "../../ui/mobile-studio";
 import {
   CIFRA_SAMPLES,
   CIFRA_STYLES,
@@ -69,6 +70,9 @@ export function applyCifraInput(): void {
 
 export function handleMontarCifraClick(): void {
   applyCifraInput();
+  if (cfState.parsedChords.length > 0) {
+    setCifraEditorOpen(false);
+  }
   const cardsSec = document.getElementById("cfChordsCards");
   if (cardsSec && typeof cardsSec.scrollIntoView === "function") {
     cardsSec.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -84,6 +88,7 @@ export function clearCifraInput(): void {
   cfState.rawText = "";
   cfState.parsedChords = [];
   cfState.selectedIdx = 0;
+  setCifraEditorOpen(true);
   applyCifraInput();
 }
 
@@ -166,6 +171,9 @@ export function updateCfBpm(val: string | number): void {
   cfState.bpm = parseInt(String(val), 10);
   const el = document.getElementById("cfBpmVal");
   if (el) el.textContent = String(cfState.bpm);
+  const slider = document.getElementById("cfBpmSlider") as HTMLInputElement | null;
+  if (slider && slider.value !== String(cfState.bpm)) slider.value = String(cfState.bpm);
+  syncMobileAudioDock();
 }
 
 export function playCfVoicing(vData: CfVoicing | null, delayOffsetSec = 0, svgSelector = "#cfVerticalSvg"): void {
@@ -323,6 +331,8 @@ export function renderCfDetail(vData: CfVoicing | null): void {
 
     fbSvg.appendChild(g);
   });
+
+  focusFretboardRegion("cfFretboardSvg", vData.notes.map((pt) => pt.fret));
 }
 
 export function renderCfGrid(list: CfVoicing[]): void {
@@ -464,6 +474,7 @@ export function refreshCifraTab(): void {
       gridSec?.classList.add("hidden");
       renderCfDetail(list[cfState.selectedIdx] || null);
     }
+    syncMobileAudioDock();
   } catch (err) {
     const fb = document.getElementById("cfParseFeedback");
     if (fb) {

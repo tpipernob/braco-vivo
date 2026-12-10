@@ -3,6 +3,7 @@ import type { FretboardBaseContext } from "./types";
 
 export function buildFretboardBase(svg: SVGSVGElement, anchorStringIdx = -1): FretboardBaseContext {
   svg.innerHTML = "";
+  svg.setAttribute("data-fret-count", String(MAX_FRET + 1));
   const width = 1240;
   const height = 270;
   const leftMargin = 56;

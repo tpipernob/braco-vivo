@@ -346,20 +346,20 @@ export function buildCfVerticalSvg(
 
   svgEl.appendChild(createSvgEl("line", {
     x1: leftPad, y1: topPad, x2: width - rightPad, y2: topPad,
-    stroke: "#0f172a", "stroke-width": baseFret === 1 ? (isMini ? "5" : "6.5") : (isMini ? "3.5" : "4.5"),
+    stroke: "var(--diagram-nut)", "stroke-width": baseFret === 1 ? (isMini ? "5" : "6.5") : (isMini ? "3.5" : "4.5"),
   }));
 
   for (let r = 0; r < span; r++) {
     const yBottom = topPad + (r + 1) * rowStep;
     svgEl.appendChild(createSvgEl("line", {
       x1: leftPad, y1: yBottom, x2: width - rightPad, y2: yBottom,
-      stroke: "#64748b", "stroke-width": "1.3",
+      stroke: "var(--diagram-fret)", "stroke-width": "1.3",
     }));
 
     const fretNumTxt = createSvgEl("text", {
       x: leftPad - (isMini ? 16 : 20),
       y: topPad + r * rowStep + rowStep / 2 + 4,
-      fill: r === 0 ? "#7c3aed" : "#64748b",
+      fill: r === 0 ? "var(--accent-cifra)" : "var(--diagram-label-muted)",
       "font-size": isMini ? "10" : "11",
       "font-weight": r === 0 ? "800" : "600",
       "text-anchor": "middle",
@@ -377,14 +377,14 @@ export function buildCfVerticalSvg(
 
     svgEl.appendChild(createSvgEl("line", {
       x1: x, y1: topPad, x2: x, y2: topPad + gridH,
-      stroke: isMuted ? "#94a3b8" : "#334155",
+      stroke: isMuted ? "var(--diagram-string-muted)" : "var(--diagram-string)",
       "stroke-dasharray": isMuted ? "3 2" : "none",
       "stroke-width": (1.8 - colIdx * 0.14).toFixed(2),
     }));
 
     const lbl = createSvgEl("text", {
       x, y: height - (isMini ? 8 : 10),
-      fill: isMuted ? "#94a3b8" : "#0f172a",
+      fill: isMuted ? "var(--diagram-label-muted)" : "var(--diagram-label)",
       "font-size": isMini ? "12" : "14",
       "font-weight": "700",
       "text-anchor": "middle",
@@ -397,11 +397,11 @@ export function buildCfVerticalSvg(
       const xY = topPad - (isMini ? 17 : 21);
       svgEl.appendChild(createSvgEl("line", {
         x1: x - xSize, y1: xY - xSize, x2: x + xSize, y2: xY + xSize,
-        stroke: "#94a3b8", "stroke-width": "2",
+        stroke: "var(--diagram-mute-x)", "stroke-width": "2",
       }));
       svgEl.appendChild(createSvgEl("line", {
         x1: x + xSize, y1: xY - xSize, x2: x - xSize, y2: xY + xSize,
-        stroke: "#94a3b8", "stroke-width": "2",
+        stroke: "var(--diagram-mute-x)", "stroke-width": "2",
       }));
     }
   });
@@ -433,9 +433,9 @@ export function buildCfVerticalSvg(
 
     g.appendChild(createSvgEl("circle", {
       cx, cy, r: isOpen ? dotRadius - 2 : dotRadius,
-      fill: isOpen ? "#ffffff" : fillColor,
-      stroke: isOpen ? fillColor : "#0f172a",
-      "stroke-width": isOpen ? "2.4" : "1.3",
+      fill: isOpen ? "var(--diagram-open-fill)" : fillColor,
+      stroke: isOpen ? fillColor : "var(--diagram-dot-stroke)",
+      "stroke-width": isOpen ? "2.4" : "1.5",
       class: "note-circle",
     }));
 
@@ -445,7 +445,7 @@ export function buildCfVerticalSvg(
 
     const txt = createSvgEl("text", {
       x: cx, y: cy + (isMini ? 3.5 : 4.5),
-      fill: isOpen ? "#0f172a" : "#ffffff",
+      fill: isOpen ? "var(--diagram-label)" : "#ffffff",
       "font-size": isMini ? "10" : "11.5",
       "font-weight": "800",
       "text-anchor": "middle",
@@ -454,16 +454,18 @@ export function buildCfVerticalSvg(
     g.appendChild(txt);
 
     if (!isMini) {
-      g.addEventListener("mouseenter", () => {
+      const updateReadout = (): void => {
         const fretStr = pt.fret === 0 ? "corda solta (0)" : `casa ${pt.fret}`;
         const readout = document.getElementById("cfHoverReadout");
         if (readout) {
           readout.innerHTML =
             `<strong>${NOTES[pt.pc]} (${NOTE_NAMES_PT[NOTES[pt.pc]]})</strong> • Grau: <strong>${pt.degLabel}</strong> • ${STRINGS[pt.stringIdx].num}ª corda (${STRINGS[pt.stringIdx].name}), ${fretStr}`;
         }
-      });
+      };
+      g.addEventListener("mouseenter", updateReadout);
       g.addEventListener("click", (e) => {
         e.stopPropagation();
+        updateReadout();
         playMidiNote(pt.midi, 0.85);
         g.classList.add("playing");
         setTimeout(() => g.classList.remove("playing"), 450);

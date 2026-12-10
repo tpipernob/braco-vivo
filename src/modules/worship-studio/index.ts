@@ -3,6 +3,7 @@ import { buildFretboardBase } from "../../core/fretboard-svg";
 import { HARMONIC_FIELDS, MAX_FRET, NOTES, NOTE_NAMES_PT, STRINGS } from "../../core/music-theory";
 import { formatTabLine } from "../../core/tab-format";
 import type { ScaleMode, TabEvent } from "../../core/types";
+import { focusFretboardRegion, syncMobileAudioDock } from "../../ui/mobile-studio";
 import {
   WORSHIP_CAGED_MATRICES,
   WORSHIP_PRESETS,
@@ -42,6 +43,7 @@ const wsState: WsState = {
 
 setPadStateListener((on) => {
   wsState.padOn = on;
+  syncMobileAudioDock();
 });
 
 export function getWsState(): WsState {
@@ -491,6 +493,8 @@ export function renderWorshipDisplay(): void {
 
     fbSvg.appendChild(g);
   });
+
+  focusFretboardRegion("wsFretboardSvg", wData.notes.map((pt) => pt.fret));
 }
 
 export function playWorshipVoicing(wData: WorshipChordData | null, delayOffsetSec = 0): void {
@@ -750,6 +754,9 @@ export function updateWsBpm(val: string | number): void {
   wsState.bpm = parseInt(String(val), 10);
   const el = document.getElementById("wsBpmVal");
   if (el) el.textContent = String(wsState.bpm);
+  const slider = document.getElementById("wsBpmSlider") as HTMLInputElement | null;
+  if (slider && slider.value !== String(wsState.bpm)) slider.value = String(wsState.bpm);
+  syncMobileAudioDock();
 }
 
 export function refreshWorshipTab(): void {
@@ -758,6 +765,7 @@ export function refreshWorshipTab(): void {
   renderWorshipDegreeGrid();
   renderWorshipDisplay();
   renderWorshipSongSection();
+  syncMobileAudioDock();
 }
 
 export function initWsKeyButtons(): void {

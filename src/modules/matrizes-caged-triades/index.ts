@@ -3,6 +3,7 @@ import { buildFretboardBase } from "../../core/fretboard-svg";
 import { HARMONIC_FIELDS, NOTES, NOTE_NAMES_PT, STRINGS } from "../../core/music-theory";
 import { formatTabLine } from "../../core/tab-format";
 import type { ScaleMode, TabEvent } from "../../core/types";
+import { focusFretboardRegion, syncMobileAudioDock } from "../../ui/mobile-studio";
 import {
   MATRIX_DEFS,
   SONG_PRESETS,
@@ -223,6 +224,10 @@ export function renderTriadsExplorer(): void {
         fbSvg.appendChild(g);
       });
     });
+
+    if (activeInv.primary) {
+      focusFretboardRegion("triadFretboardSvg", activeInv.primary.points.map((p) => p.fret));
+    }
   }
 }
 
@@ -871,6 +876,9 @@ export function updateMcBpm(val: string | number): void {
   mcState.bpm = parseInt(String(val), 10);
   const el = document.getElementById("mcBpmVal");
   if (el) el.textContent = String(mcState.bpm);
+  const slider = document.getElementById("mcBpmSlider") as HTMLInputElement | null;
+  if (slider && slider.value !== String(mcState.bpm)) slider.value = String(mcState.bpm);
+  syncMobileAudioDock();
 }
 
 export function refreshTab2(): void {
@@ -883,6 +891,7 @@ export function refreshTab2(): void {
     renderTriadsExplorer();
   }
   renderMatrixSongSection();
+  syncMobileAudioDock();
 }
 
 export function initMcKeyButtons(): void {

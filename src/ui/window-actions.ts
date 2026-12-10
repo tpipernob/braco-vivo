@@ -5,12 +5,32 @@ import * as mc from "../modules/matrizes-caged-triades";
 import * as cf from "../modules/montador-cifra";
 import * as penta from "../modules/pentatonica";
 import * as ws from "../modules/worship-studio";
+import {
+  centerActiveFretboard,
+  mobileDockPlay,
+  mobileDockStop,
+  mobileDockToggleBpm,
+  mobileDockToggleMute,
+  mobileDockTogglePad,
+  mobileDockUpdateBpm,
+  toggleCifraEditor,
+  toggleMobileSettings,
+} from "./mobile-studio";
 
 export const WINDOW_ACTIONS = {
-  // Core navigation, theme & global audio
+  // Core navigation, theme, mobile studio ergonomics & global audio
   switchMainTab,
   toggleTheme,
   stopAudio,
+  toggleMobileSettings,
+  toggleCifraEditor,
+  mobileDockPlay,
+  mobileDockStop,
+  mobileDockToggleMute,
+  mobileDockTogglePad,
+  mobileDockToggleBpm,
+  mobileDockUpdateBpm,
+  centerActiveFretboard,
 
   // Aba 1: Pentatônica
   setKey: penta.setKey,

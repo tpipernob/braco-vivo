@@ -247,20 +247,20 @@ export function buildVerticalWorshipSvg(
 
   svgEl.appendChild(createSvgEl("line", {
     x1: leftPad, y1: topPad, x2: width - rightPad, y2: topPad,
-    stroke: "#0f172a", "stroke-width": isMini ? "4" : "5",
+    stroke: "var(--diagram-nut)", "stroke-width": isMini ? "4" : "5",
   }));
 
   for (let r = 0; r < span; r++) {
     const yBottom = topPad + (r + 1) * rowStep;
     svgEl.appendChild(createSvgEl("line", {
       x1: leftPad, y1: yBottom, x2: width - rightPad, y2: yBottom,
-      stroke: "#64748b", "stroke-width": "1.3",
+      stroke: "var(--diagram-fret)", "stroke-width": "1.3",
     }));
 
     const fretNumTxt = createSvgEl("text", {
       x: leftPad - (isMini ? 16 : 20),
       y: topPad + r * rowStep + rowStep / 2 + 4,
-      fill: r === 0 ? "#d97706" : "#64748b",
+      fill: r === 0 ? "var(--diagram-fret-accent)" : "var(--diagram-label-muted)",
       "font-size": isMini ? "10" : "11",
       "font-weight": r === 0 ? "800" : "600",
       "text-anchor": "middle",
@@ -278,14 +278,14 @@ export function buildVerticalWorshipSvg(
 
     svgEl.appendChild(createSvgEl("line", {
       x1: x, y1: topPad, x2: x, y2: topPad + gridH,
-      stroke: isMuted ? "#94a3b8" : "#334155",
+      stroke: isMuted ? "var(--diagram-string-muted)" : "var(--diagram-string)",
       "stroke-dasharray": isMuted ? "3 2" : "none",
       "stroke-width": (1.8 - colIdx * 0.14).toFixed(2),
     }));
 
     const lbl = createSvgEl("text", {
       x, y: height - (isMini ? 8 : 10),
-      fill: isMuted ? "#94a3b8" : "#0f172a",
+      fill: isMuted ? "var(--diagram-label-muted)" : "var(--diagram-label)",
       "font-size": isMini ? "12" : "14",
       "font-weight": "700",
       "text-anchor": "middle",
@@ -298,11 +298,11 @@ export function buildVerticalWorshipSvg(
       const xY = topPad - (isMini ? 13 : 16);
       svgEl.appendChild(createSvgEl("line", {
         x1: x - xSize, y1: xY - xSize, x2: x + xSize, y2: xY + xSize,
-        stroke: "#d97706", "stroke-width": "2.2",
+        stroke: "var(--diagram-mute-x)", "stroke-width": "2.2",
       }));
       svgEl.appendChild(createSvgEl("line", {
         x1: x + xSize, y1: xY - xSize, x2: x - xSize, y2: xY + xSize,
-        stroke: "#d97706", "stroke-width": "2.2",
+        stroke: "var(--diagram-mute-x)", "stroke-width": "2.2",
       }));
     }
   });
@@ -327,12 +327,12 @@ export function buildVerticalWorshipSvg(
       });
       bgG.appendChild(createSvgEl("circle", {
         cx, cy, r: dotRadius - 2,
-        fill: "#1e293b",
+        fill: "var(--diagram-ghost-dot)",
         class: "note-circle",
       }));
       const bgTxt = createSvgEl("text", {
         x: cx, y: cy + (isMini ? 3.5 : 4),
-        fill: "#ffffff",
+        fill: "var(--diagram-ghost-text)",
         "font-size": isMini ? "9.5" : "10.5",
         "font-weight": "700",
         "text-anchor": "middle",
@@ -381,8 +381,8 @@ export function buildVerticalWorshipSvg(
     g.appendChild(createSvgEl("circle", {
       cx, cy, r: dotRadius,
       fill: fillColor,
-      stroke: "#0f172a",
-      "stroke-width": "1.3",
+      stroke: "var(--diagram-dot-stroke)",
+      "stroke-width": "1.5",
       class: "note-circle",
     }));
 
@@ -402,20 +402,22 @@ export function buildVerticalWorshipSvg(
     g.appendChild(txt);
 
     if (!isMini) {
-      g.addEventListener("mouseenter", () => {
-        const topTag = pt.isTopNote ? " • <strong style='color:#22c55e;'>Topo</strong>" : "";
+      const updateReadout = (): void => {
+        const topTag = pt.isTopNote ? " • <strong style='color:var(--accent-secondary);'>Topo</strong>" : "";
         const pivTag =
           wsState.showPivots && pt.isPivot
-            ? ` • <strong style='color:#a78bfa;'>Pivô (${pt.sharedWith.slice(0, 3).join(", ")})</strong>`
+            ? ` • <strong style='color:var(--accent-anchor);'>Pivô (${pt.sharedWith.slice(0, 3).join(", ")})</strong>`
             : "";
         const readout = document.getElementById("wsHoverReadout");
         if (readout) {
           readout.innerHTML =
             `<strong>${NOTES[pt.pc]} (${NOTE_NAMES_PT[NOTES[pt.pc]]})</strong> • Grau: <strong>${pt.degLabel}</strong> • ${STRINGS[pt.stringIdx].num}ª corda (${STRINGS[pt.stringIdx].name}), casa ${pt.fret}${topTag}${pivTag}`;
         }
-      });
+      };
+      g.addEventListener("mouseenter", updateReadout);
       g.addEventListener("click", (e) => {
         e.stopPropagation();
+        updateReadout();
         playMidiNote(pt.midi, 0.85);
         g.classList.add("playing");
         setTimeout(() => g.classList.remove("playing"), 450);

@@ -3,6 +3,7 @@ import { buildFretboardBase } from "../../core/fretboard-svg";
 import { MAX_FRET, NOTES, NOTE_NAMES_PT, STRINGS } from "../../core/music-theory";
 import { formatTabLine } from "../../core/tab-format";
 import type { ScaleMode, TabEvent } from "../../core/types";
+import { focusFretboardRegion, syncMobileAudioDock } from "../../ui/mobile-studio";
 import {
   ANCHOR_MAP,
   GEOMETRIC_CELLS,
@@ -78,6 +79,7 @@ export function togglePentaMute(): void {
     btn.classList.toggle("active-mute", state.pentaMute);
   }
   if (state.pentaMute) stopAudio();
+  syncMobileAudioDock();
 }
 
 export function updateOctaveButton(): void {
@@ -388,6 +390,16 @@ export function renderFretboard(): void {
 
     svg.appendChild(g);
   });
+
+  if (state.shape === "all" && state.anchor !== "geom") {
+    const firstBox = getCompleteShapePlacementsForState(state, "1")[0];
+    focusFretboardRegion(
+      "fretboardSvg",
+      firstBox ? [firstBox.minF, firstBox.maxF] : activeNotes.map((n) => n.fret)
+    );
+  } else {
+    focusFretboardRegion("fretboardSvg", activeNotes.map((n) => n.fret));
+  }
 }
 
 export function playCurrentShape(): void {
@@ -1117,6 +1129,9 @@ export function updateBpm(val: string | number): void {
   state.bpm = parseInt(String(val), 10);
   const el = document.getElementById("bpmVal");
   if (el) el.textContent = String(state.bpm);
+  const slider = document.getElementById("bpmSlider") as HTMLInputElement | null;
+  if (slider && slider.value !== String(state.bpm)) slider.value = String(state.bpm);
+  syncMobileAudioDock();
 }
 
 export function setPattern(pat: PatternType): void {
@@ -1134,6 +1149,7 @@ export function refreshAll(): void {
   updateDiagnostics();
   renderFretboard();
   renderPracticeModule();
+  syncMobileAudioDock();
 }
 
 export function initPentaKeyButtons(): void {

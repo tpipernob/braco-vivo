@@ -2,16 +2,16 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#111214" />
   <title>Braço Vivo — Estúdio Interativo de Guitarra</title>
   <link rel="stylesheet" href="/src/styles/main.css" />
 </head>
-<body>
+<body data-active-tab="penta">
   <div class="container">
-    <!-- TOP MODULE NAVIGATION -->
+    <!-- TOP HEADER + ADAPTIVE NAVIGATION (Bottom Bar on Mobile, Top Bar on Desktop) -->
     <nav class="main-nav" aria-label="Navegação Principal">
       <div class="nav-header-row">
         <div class="nav-brand">
@@ -23,31 +23,81 @@
               <line x1="8" y1="3" x2="8" y2="21" stroke-opacity="0.55" />
               <line x1="16" y1="3" x2="16" y2="21" stroke-opacity="0.55" />
               <circle cx="12" cy="6" r="2.2" fill="currentColor" stroke="none" />
-              <circle cx="12" cy="18" r="2.2" fill="#ef4444" stroke="none" />
+              <circle cx="12" cy="18" r="2.2" fill="#e05246" stroke="none" />
             </svg>
           </span>
-          <span class="nav-brand-name">Braço Vivo</span>
-          <span class="nav-brand-sep" aria-hidden="true">&bull;</span>
-          <span class="nav-brand-tagline">Estúdio Interativo de Guitarra</span>
+          <div class="nav-brand-text">
+            <span class="nav-brand-name">Braço Vivo</span>
+            <span class="nav-brand-sep" aria-hidden="true">&bull;</span>
+            <span class="nav-brand-tagline">Estúdio Interativo de Guitarra</span>
+          </div>
         </div>
         <div class="nav-right">
-          <button id="btnThemeToggle" class="btn-theme" onclick="toggleTheme()" aria-label="Alternar tema claro ou escuro">
-            &#9728;&#65039; Tema Claro
+          <button id="btnThemeToggle" class="btn-theme" onclick="toggleTheme()" aria-label="Alternar tema claro ou escuro" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true">&#9728;&#65039;</span><span class="theme-label">Claro</span>
           </button>
         </div>
       </div>
-      <div class="nav-tabs">
-        <button id="navTabPenta" class="nav-tab-btn active-tab-penta" onclick="switchMainTab('penta')">
-          &#127928; Escala Pentatônica (CAGED &amp; Células)
+
+      <div class="nav-tabs" role="tablist" aria-label="Módulos do Estúdio">
+        <button id="navTabPenta" class="nav-tab-btn active-tab-penta" role="tab" aria-selected="true" onclick="switchMainTab('penta')">
+          <span class="nav-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="2" y1="7" x2="22" y2="7" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <line x1="2" y1="17" x2="22" y2="17" />
+              <line x1="8" y1="4" x2="8" y2="20" stroke-opacity="0.5" />
+              <line x1="16" y1="4" x2="16" y2="20" stroke-opacity="0.5" />
+              <circle cx="5" cy="7" r="2" fill="currentColor" stroke="none" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+              <circle cx="19" cy="17" r="2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="nav-tab-label-short">Pentatônica</span>
+          <span class="nav-tab-label-long">Pentatônica &amp; Células</span>
         </button>
-        <button id="navTabChords" class="nav-tab-btn" onclick="switchMainTab('chords')">
-          &#127929; Matrizes CAGED (5 Caixas) &amp; Tríades
+
+        <button id="navTabChords" class="nav-tab-btn" role="tab" aria-selected="false" onclick="switchMainTab('chords')">
+          <span class="nav-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <line x1="9.3" y1="4" x2="9.3" y2="20" />
+              <line x1="14.7" y1="4" x2="14.7" y2="20" />
+              <line x1="4" y1="10" x2="20" y2="10" />
+              <line x1="4" y1="15" x2="20" y2="15" />
+              <circle cx="9.3" cy="12.5" r="1.8" fill="currentColor" stroke="none" />
+              <circle cx="14.7" cy="17.5" r="1.8" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="nav-tab-label-short">Acordes</span>
+          <span class="nav-tab-label-long">Matrizes CAGED &amp; Tríades</span>
         </button>
-        <button id="navTabWorship" class="nav-tab-btn" onclick="switchMainTab('worship')">
-          &#10024; Worship Studio (Voicings &amp; Arranjos)
+
+        <button id="navTabWorship" class="nav-tab-btn" role="tab" aria-selected="false" onclick="switchMainTab('worship')">
+          <span class="nav-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18" />
+              <path d="M8 7v10" />
+              <path d="M16 7v10" />
+              <path d="M4 10v4" />
+              <path d="M20 10v4" />
+            </svg>
+          </span>
+          <span class="nav-tab-label-short">Worship</span>
+          <span class="nav-tab-label-long">Worship Studio</span>
         </button>
-        <button id="navTabCifra" class="nav-tab-btn" onclick="switchMainTab('cifra')">
-          &#127932; Cifra CAGED por Estilo
+
+        <button id="navTabCifra" class="nav-tab-btn" role="tab" aria-selected="false" onclick="switchMainTab('cifra')">
+          <span class="nav-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 4h9l3 3v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" />
+              <line x1="8" y1="10" x2="16" y2="10" />
+              <line x1="8" y1="14" x2="16" y2="14" />
+              <line x1="8" y1="18" x2="13" y2="18" />
+            </svg>
+          </span>
+          <span class="nav-tab-label-short">Cifra</span>
+          <span class="nav-tab-label-long">Cifra CAGED</span>
         </button>
       </div>
     </nav>
@@ -56,73 +106,86 @@
     <!-- TAB 1: ESCALA PENTATÔNICA                                             -->
     <!-- ===================================================================== -->
     <div id="viewPenta" class="tab-view">
-      <header class="sub-header">
-        <div class="title-group">
-          <h1>
-            Estúdio Pentatônica CAGED &amp; Células Geométricas
-            <span class="title-badge">Solo &amp; Improviso</span>
-          </h1>
-          <p>Shapes CAGED, referências na corda A (5ª), 7 Células Geométricas replicáveis por todo o braço e Mapa Fantasma.</p>
-        </div>
-        <div class="header-status">
-          <div class="pill-info" id="activeScalePill">Escala: <strong>Lá Menor (Am)</strong></div>
-          <div class="pill-info" id="relativeScalePill">Relativa: <strong>Dó Maior (C)</strong></div>
-        </div>
-      </header>
-
-      <section class="controls-grid" aria-label="Controles da Pentatônica">
-        <div class="control-block col-keys">
-          <div class="control-label">
-            <span>1. Tonalidade</span>
-            <span id="keyHint" style="color: var(--accent-primary); font-weight: 600;">Tônica = A</span>
+      <!-- 1. Faixa Essencial (Palco Primeiro) -->
+      <section class="stage-quick-bar" aria-label="Seleção rápida da Pentatônica">
+        <div class="stage-top-row">
+          <div class="stage-title-wrap">
+            <h1>
+              Pentatônica CAGED &amp; Células
+              <span class="title-badge">Solo &amp; Improviso</span>
+            </h1>
+            <p class="stage-desc">Shapes CAGED, pivô na 5ª corda (A), 7 Células Geométricas replicáveis e Mapa Fantasma.</p>
           </div>
-          <div class="btn-group" id="keyButtons"></div>
-        </div>
-
-        <div class="control-block col-mode">
-          <div class="control-label">
-            <span>2. Modo da Pentatônica</span>
-          </div>
-          <div class="btn-group">
-            <button id="btnModeMinor" class="active-mode" onclick="setMode('minor')">Pentatônica Menor</button>
-            <button id="btnModeMajor" onclick="setMode('major')">Pentatônica Maior</button>
+          <div class="stage-actions-right">
+            <div class="header-status">
+              <div class="pill-info" id="activeScalePill">Escala: <strong>Lá Menor (Am)</strong></div>
+              <div class="pill-info" id="relativeScalePill">Relativa: <strong>Dó Maior (C)</strong></div>
+            </div>
+            <button type="button" id="btnSettings_penta" class="settings-toggle-btn" aria-expanded="false" aria-controls="settingsPanel_penta" onclick="toggleMobileSettings('penta')">
+              <span aria-hidden="true">&#9881;</span><span class="settings-toggle-text">Ajustes</span>
+            </button>
           </div>
         </div>
 
-        <div class="control-block col-shapes">
+        <div class="key-strip-block">
           <div class="control-label">
-            <span>3. Modo de Estudo: Desenhos CAGED / Células Geométricas</span>
+            <span>Tonalidade</span>
+            <span id="keyHint" style="color: var(--accent-primary); font-weight: 700;">Tônica = A</span>
+          </div>
+          <div class="key-strip" id="keyButtons"></div>
+        </div>
+
+        <div class="essential-row">
+          <div class="essential-strip" aria-label="Modo da Pentatônica">
+            <button id="btnModeMinor" class="active-mode" onclick="setMode('minor')">Menor</button>
+            <button id="btnModeMajor" onclick="setMode('major')">Maior</button>
+          </div>
+
+          <div class="anchor-bar" id="anchorButtons" aria-label="Visão de estudo">
+            <span class="anchor-tag">Visão:</span>
+            <button class="anchor-btn active-anchor" data-anchor="all" onclick="setAnchor('all')">Shapes (1–5)</button>
+            <button class="anchor-btn" data-anchor="A" onclick="setAnchor('A')">Corda A (5ª)</button>
+            <button class="anchor-btn" data-anchor="geom" onclick="setAnchor('geom')">&#9670; Células (7)</button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="control-label">
+            <span>Desenhos / Padrões</span>
             <span id="anchorFretHint" style="color: var(--accent-anchor); font-weight: 700;"></span>
           </div>
-          <div class="anchor-bar" id="anchorButtons">
-            <span class="anchor-tag">Visão:</span>
-            <button class="anchor-btn active-anchor" data-anchor="all" onclick="setAnchor('all')">Shapes CAGED (1–5)</button>
-            <button class="anchor-btn" data-anchor="A" onclick="setAnchor('A')">Tônica na Corda A (5ª)</button>
-            <button class="anchor-btn" data-anchor="geom" onclick="setAnchor('geom')">&#9670; Células Geométricas (7 Padrões)</button>
+          <div class="essential-strip" id="shapeButtons"></div>
+        </div>
+      </section>
+
+      <!-- 2. Painel "Ajustes" (Recolhido por padrão no mobile, aberto no desktop) -->
+      <section id="settingsPanel_penta" class="settings-drawer" aria-label="Ajustes avançados da Pentatônica">
+        <div class="control-block">
+          <div class="control-label">
+            <span>Exibição no Braço</span>
           </div>
-          <div class="btn-group" id="shapeButtons"></div>
+          <div class="btn-group">
+            <button id="btnLabelToggle" onclick="toggleLabelMode()">Rótulo: Intervalos</button>
+            <button id="btnBlueNote" onclick="toggleBlueNote()">Blue Note: OFF</button>
+            <button id="btnGhostMap" onclick="toggleGhostMap()">Mapa Fantasma: OFF</button>
+            <button id="btnOctaveToggle" onclick="toggleOctaveBox()">Oitava: Padrão</button>
+            <button id="btnPentaMute" onclick="togglePentaMute()">Mudo: OFF</button>
+          </div>
           <div class="geom-toolbar" id="geomToolbar" style="display: none;">
             <span class="geom-toolbar-info" id="geomInstanceInfo">Posição atual: —</span>
             <div class="btn-group">
               <button type="button" id="btnGeomSelectAll" onclick="selectAllGeomCells()">Selecionar Todos (7)</button>
               <button type="button" id="btnGeomResetOne" onclick="resetGeomCellsToSingle()">Apenas 1</button>
-              <button type="button" id="btnWholeNeck" onclick="toggleWholeNeck()">Aplicar em Todo o Braço: OFF</button>
+              <button type="button" id="btnWholeNeck" onclick="toggleWholeNeck()">Todo o Braço: OFF</button>
             </div>
           </div>
         </div>
 
-        <div class="control-block col-tools">
+        <div class="control-block">
           <div class="control-label">
-            <span>4. Exibição &amp; Áudio</span>
+            <span>Áudio &amp; Andamento</span>
           </div>
-          <div class="btn-group">
-            <button id="btnLabelToggle" onclick="toggleLabelMode()">Rótulo: Intervalos</button>
-            <button id="btnPentaMute" class="active-mute" onclick="togglePentaMute()">Mudo: OFF</button>
-            <button id="btnBlueNote" onclick="toggleBlueNote()">Blue Note: OFF</button>
-            <button id="btnGhostMap" onclick="toggleGhostMap()">Mapa Fantasma: OFF</button>
-            <button id="btnOctaveToggle" onclick="toggleOctaveBox()">Oitava: Padrão</button>
-          </div>
-          <div class="audio-bar" style="margin-top: 2px;">
+          <div class="audio-bar">
             <button class="btn-play" id="btnPlayMain" onclick="playCurrentShape()">&#9654; Ouvir Shape</button>
             <button class="btn-stop" onclick="stopAudio()">&#9632; Parar</button>
             <div class="bpm-control">
@@ -133,8 +196,23 @@
         </div>
       </section>
 
+      <!-- 3. Palco Principal: Braço Horizontal -->
       <section class="fretboard-card">
+        <div class="fretboard-region-bar">
+          <span>Região em foco: <strong class="fret-region-pill" data-fret-region-for="fretboardSvg">Casas 5–9</strong> &bull; Arraste para explorar</span>
+          <button type="button" class="btn-center-neck" onclick="centerActiveFretboard('fretboardSvg')">Centralizar</button>
+        </div>
+
+        <div class="fretboard-scroll">
+          <div class="fretboard-wrapper">
+            <svg id="fretboardSvg" class="fretboard-svg" viewBox="0 0 1240 270" role="img" aria-label="Braço da guitarra Pentatônica"></svg>
+          </div>
+        </div>
+
         <div class="fretboard-topbar">
+          <div class="hover-readout" id="hoverReadout">
+            Toque em qualquer nota no braço para ouvir e destacar oitavas.
+          </div>
           <div class="legend" id="legendContainer">
             <div class="legend-item"><span class="dot-sample dot-root"></span> Tônica (1 / T)</div>
             <div class="legend-item"><span class="dot-sample dot-scale"></span> Nota da Escala</div>
@@ -142,15 +220,6 @@
             <div class="legend-item" id="legendGeomLine" style="display: none; flex-wrap: wrap; gap: 10px;"><span class="dot-geom-line" id="legendGeomLineSample"></span> Conexão Geométrica</div>
             <div class="legend-item" id="legendPassBlock" style="display: none;"><span class="dot-pass-block"></span> Bloco Pivô / Passagem</div>
             <div class="legend-item"><span class="dot-sample dot-blue"></span> Blue Note (b5 / b3)</div>
-          </div>
-          <div class="hover-readout" id="hoverReadout">
-            Clique em qualquer nota no braço para ouvir e destacar oitavas.
-          </div>
-        </div>
-
-        <div class="fretboard-scroll">
-          <div class="fretboard-wrapper">
-            <svg id="fretboardSvg" class="fretboard-svg" viewBox="0 0 1240 270" role="img" aria-label="Braço da guitarra Pentatônica"></svg>
           </div>
         </div>
 
@@ -170,12 +239,13 @@
         </div>
       </section>
 
+      <!-- 4. Prática & Tablaturas -->
       <section class="practice-card">
         <div class="practice-header">
-          <h2>5. Padrões de Digitação &amp; Licks Transpostos para <span id="practiceKeyTitle" style="color: var(--accent-primary);">Lá Menor (Am)</span></h2>
+          <h2>Padrões de Digitação &amp; Licks para <span id="practiceKeyTitle" style="color: var(--accent-primary);">Lá Menor (Am)</span></h2>
           <div class="btn-group" id="patternButtons">
-            <button class="active" data-pat="seq3" onclick="setPattern('seq3')">Sequência 3 Notas</button>
-            <button data-pat="seq4" onclick="setPattern('seq4')">Sequência 4 Notas</button>
+            <button class="active" data-pat="seq3" onclick="setPattern('seq3')">3 Notas</button>
+            <button data-pat="seq4" onclick="setPattern('seq4')">4 Notas</button>
             <button data-pat="skip" onclick="setPattern('skip')">Salto de Cordas</button>
           </div>
         </div>
@@ -184,7 +254,7 @@
           <div class="tab-box">
             <div class="tab-header">
               <span class="tab-title" id="patternTitle">Sequência de 3 Notas (Tercinas) — Shape 1</span>
-              <button style="padding: 4px 10px; font-size: 0.76rem;" onclick="playPracticeSequence('pattern')">&#9654; Ouvir Padrão</button>
+              <button onclick="playPracticeSequence('pattern')">&#9654; Ouvir Padrão</button>
             </div>
             <pre class="tab-pre" id="patternTab"></pre>
             <p class="tab-desc" id="patternDesc"></p>
@@ -193,7 +263,7 @@
           <div class="tab-box">
             <div class="tab-header">
               <span class="tab-title" id="lickTitle">Lick Característico — Shape 1</span>
-              <button style="padding: 4px 10px; font-size: 0.76rem;" onclick="playPracticeSequence('lick')">&#9654; Ouvir Lick</button>
+              <button onclick="playPracticeSequence('lick')">&#9654; Ouvir Lick</button>
             </div>
             <pre class="tab-pre" id="lickTab"></pre>
             <p class="tab-desc" id="lickDesc"></p>
@@ -206,127 +276,116 @@
     <!-- TAB 2: MATRIZES CAGED (5 CAIXAS) & EXPLORADOR DE TRÍADES              -->
     <!-- ===================================================================== -->
     <div id="viewChords" class="tab-view hidden">
-      <header class="sub-header">
-        <div class="title-group">
-          <h1>
-            Matrizes CAGED (5 Caixas) &amp; Explorador de Tríades
-            <span class="title-badge title-badge-green">Diagramas Verticais + Inversões</span>
-          </h1>
-          <p>Explore as 5 matrizes verticais CAGED (todos os 7 graus na mesma caixa de 4 casas) ou estude as Tríades e Inversões em cada grupo de cordas.</p>
-        </div>
-        <div class="header-status">
-          <div class="pill-info" id="mcFieldPill">Tom: <strong>Fá Maior (F)</strong></div>
-          <div class="pill-info" id="mcBoxFretPill">Caixa: <strong>Casas 5 a 8</strong></div>
-        </div>
-      </header>
-
-      <section class="controls-grid" aria-label="Controles das Matrizes CAGED e Tríades">
-        <!-- Key Selection -->
-        <div class="control-block col-keys">
-          <div class="control-label">
-            <span>1. Tom da Música</span>
-            <span id="mcKeyHint" style="color: #22c55e; font-weight: 700;">Tom = F</span>
+      <!-- 1. Faixa Essencial -->
+      <section class="stage-quick-bar" aria-label="Seleção rápida de Matrizes e Tríades">
+        <div class="stage-top-row">
+          <div class="stage-title-wrap">
+            <h1>
+              Matrizes CAGED &amp; Tríades
+              <span class="title-badge title-badge-green">5 Caixas + Inversões</span>
+            </h1>
+            <p class="stage-desc">Explore os 7 graus do campo harmônico na mesma caixa de 4 casas ou estude Tríades e Inversões por grupo de cordas.</p>
           </div>
-          <div class="btn-group" id="mcKeyButtons"></div>
-        </div>
-
-        <!-- Harmonic Field Mode -->
-        <div class="control-block col-mode">
-          <div class="control-label">
-            <span>2. Campo Harmônico</span>
-          </div>
-          <div class="btn-group">
-            <button id="btnMcModeMajor" class="active-mode" onclick="setMcMode('major')">Campo Maior (I a vii°)</button>
-            <button id="btnMcModeMinor" onclick="setMcMode('minor')">Campo Menor (i a bVII)</button>
+          <div class="stage-actions-right">
+            <div class="header-status">
+              <div class="pill-info" id="mcFieldPill">Tom: <strong>Fá Maior (F)</strong></div>
+              <div class="pill-info" id="mcBoxFretPill">Caixa: <strong>Casas 5 a 8</strong></div>
+            </div>
+            <button type="button" id="btnSettings_chords" class="settings-toggle-btn" aria-expanded="false" aria-controls="settingsPanel_chords" onclick="toggleMobileSettings('chords')">
+              <span aria-hidden="true">&#9881;</span><span class="settings-toggle-text">Ajustes</span>
+            </button>
           </div>
         </div>
 
-        <!-- Sub-mode selector: 5 CAGED Matrices vs Triads & Inversions -->
-        <div class="control-block col-shapes">
+        <div class="key-strip-block">
           <div class="control-label">
-            <span>3. Ferramenta de Estudo: As 5 Matrizes CAGED ou Tríades &amp; Inversões</span>
+            <span>Tom da Música</span>
+            <span id="mcKeyHint" style="color: var(--accent-secondary); font-weight: 700;">Tom = F</span>
+          </div>
+          <div class="key-strip" id="mcKeyButtons"></div>
+        </div>
+
+        <div class="essential-row">
+          <div class="essential-strip" aria-label="Campo Harmônico">
+            <button id="btnMcModeMajor" class="active-mode" onclick="setMcMode('major')">Maior (I–vii°)</button>
+            <button id="btnMcModeMinor" onclick="setMcMode('minor')">Menor (i–bVII)</button>
+          </div>
+
+          <div class="anchor-bar" id="mcSubModeButtons" aria-label="Ferramenta de Estudo">
+            <span class="anchor-tag">Modo:</span>
+            <button class="anchor-btn active-green" data-sub="matrix" onclick="setMcSubMode('matrix')">&#9638; 5 Matrizes CAGED</button>
+            <button class="anchor-btn" data-sub="triads" onclick="setMcSubMode('triads')">&#9650; Tríades &amp; Inversões</button>
+          </div>
+        </div>
+
+        <div id="mcMatrixControlsWrap" class="control-block">
+          <div class="control-label">
+            <span>Caixa CAGED</span>
             <span id="mcMatrixLocationHint" style="color: var(--accent-primary); font-weight: 700;"></span>
           </div>
-          <div class="anchor-bar" id="mcSubModeButtons">
-            <span class="anchor-tag">Modo:</span>
-            <button class="anchor-btn active-green" data-sub="matrix" onclick="setMcSubMode('matrix')">&#9638; 5 Matrizes CAGED (Caixas de 4 Casas)</button>
-            <button class="anchor-btn" data-sub="triads" onclick="setMcSubMode('triads')">&#9650; Tríades &amp; Inversões (Fechadas e Spread)</button>
-          </div>
-
-          <!-- Controls when in 5 CAGED Matrices mode -->
-          <div id="mcMatrixControlsWrap" style="display: flex; flex-direction: column; gap: 8px;">
-            <div class="btn-group" id="mcMatrixTypeButtons">
-              <button data-mtype="am_c" class="active-green" onclick="setMcMatrixType('am_c')">1. Matriz Am / C</button>
-              <button data-mtype="em_g" onclick="setMcMatrixType('em_g')">2. Matriz Em / G</button>
-              <button data-mtype="dm_f" onclick="setMcMatrixType('dm_f')">3. Matriz Dm / F</button>
-              <button data-mtype="cm_eb" onclick="setMcMatrixType('cm_eb')">4. Matriz Cm / Eb</button>
-              <button data-mtype="gm_bb" onclick="setMcMatrixType('gm_bb')">5. Matriz Gm / Bb</button>
-            </div>
-          </div>
-
-          <!-- Controls when in Triads & Inversions mode -->
-          <div id="mcTriadControlsWrap" class="hidden" style="display: flex; flex-direction: column; gap: 8px;">
-            <div class="btn-group" id="mcTriadSetButtons">
-              <button data-tset="high" class="active-green" onclick="setTriadSet('high')">Tríades Agudas (e–B–G)</button>
-              <button data-tset="mid" onclick="setTriadSet('mid')">Tríades Médias (B–G–D)</button>
-              <button data-tset="low" onclick="setTriadSet('low')">Tríades Graves (G–D–A)</button>
-              <button data-tset="spread" onclick="setTriadSet('spread')">Spread Triads / Abertas (e–G–D)</button>
-            </div>
-          </div>
-
-          <!-- Shared View Mode Bar (works for BOTH Matrices and Triads!) -->
-          <div class="btn-group" id="mcSharedViewButtons" style="margin-top: 2px;">
-            <span class="anchor-tag">Exibição:</span>
-            <button class="anchor-btn active-green" data-viewmode="single" onclick="setMcViewMode('single')">Destaque (1 Acorde / 3 Inversões)</button>
-            <button class="anchor-btn" data-viewmode="grid" onclick="setMcViewMode('grid')">Todos os 7 Acordes Lado a Lado</button>
+          <div class="essential-strip" id="mcMatrixTypeButtons">
+            <button data-mtype="am_c" class="active-green" onclick="setMcMatrixType('am_c')">1. Am / C</button>
+            <button data-mtype="em_g" onclick="setMcMatrixType('em_g')">2. Em / G</button>
+            <button data-mtype="dm_f" onclick="setMcMatrixType('dm_f')">3. Dm / F</button>
+            <button data-mtype="cm_eb" onclick="setMcMatrixType('cm_eb')">4. Cm / Eb</button>
+            <button data-mtype="gm_bb" onclick="setMcMatrixType('gm_bb')">5. Gm / Bb</button>
           </div>
         </div>
 
-        <!-- Tools & Audio -->
-        <div class="control-block col-tools">
+        <div id="mcTriadControlsWrap" class="control-block hidden">
           <div class="control-label">
-            <span>4. Rótulo, Mute &amp; Áudio</span>
+            <span>Conjunto de Cordas</span>
+          </div>
+          <div class="essential-strip" id="mcTriadSetButtons">
+            <button data-tset="high" class="active-green" onclick="setTriadSet('high')">Agudas (e–B–G)</button>
+            <button data-tset="mid" onclick="setTriadSet('mid')">Médias (B–G–D)</button>
+            <button data-tset="low" onclick="setTriadSet('low')">Graves (G–D–A)</button>
+            <button data-tset="spread" onclick="setTriadSet('spread')">Spread (e–G–D)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Painel "Ajustes" Recolhível -->
+      <section id="settingsPanel_chords" class="settings-drawer" aria-label="Ajustes avançados de Matrizes e Tríades">
+        <div class="control-block">
+          <div class="control-label">
+            <span>Exibição &amp; Rótulos</span>
+          </div>
+          <div class="btn-group" id="mcSharedViewButtons">
+            <button class="anchor-btn active-green" data-viewmode="single" onclick="setMcViewMode('single')">Destaque (1 Acorde / 3 Inversões)</button>
+            <button class="anchor-btn" data-viewmode="grid" onclick="setMcViewMode('grid')">Todos os 7 Lado a Lado</button>
           </div>
           <div class="btn-group">
             <button id="btnMcDotLabel" onclick="toggleMcDotLabel()">Bolinhas: Dedos (1–4)</button>
-            <button id="btnMcMuteToggle" class="active-mute" onclick="toggleMcMute()" title="Silencia todo o áudio ao clicar ou alterar acordes">Mudo: ON (Sem Som)</button>
             <button id="btnMcAltVariant" onclick="cycleMcVariant()">Variação 1/4</button>
+            <button id="btnMcMuteToggle" onclick="toggleMcMute()" title="Silencia todo o áudio ao clicar ou alterar acordes">Mudo: OFF</button>
           </div>
-          <div class="audio-bar" style="margin-top: 2px;">
+        </div>
+
+        <div class="control-block">
+          <div class="control-label">
+            <span>Áudio &amp; Batida</span>
+          </div>
+          <div class="audio-bar">
             <button class="btn-play-green" onclick="playActiveTab2Chord()">&#9654; Ouvir Acorde</button>
             <button id="btnMcPlayFeel" onclick="toggleMcPlayFeel()">Som: Dedilhado</button>
             <button class="btn-stop" onclick="stopAudio()">&#9632; Parar</button>
           </div>
         </div>
-
-        <!-- Degree Selector -->
-        <div class="control-block col-full">
-          <div class="control-label">
-            <span id="mcDegreeBarTitle">5. Selecione a Matriz Base (Tônicas) ou Qualquer Acorde do Campo Harmônico</span>
-            <span id="mcMuteHint" style="color: var(--accent-blue-note); font-weight: 700;">Mute (X) ativo nas cordas fora do acorde</span>
-          </div>
-          <div class="degree-grid" id="mcDegreeGrid"></div>
-        </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- SUB-VIEW A: 5 CAGED MATRICES                                        -->
-      <!-- =================================================================== -->
-      <div id="subViewMatrix" style="display: flex; flex-direction: column; gap: 16px;">
-        <!-- Main Vertical Diagram Showcase -->
-        <section class="matrix-showcase-card" id="mcSingleShowcase">
-          <div class="fretboard-topbar">
-            <div class="legend">
-              <div class="legend-item"><span class="dot-sample dot-green"></span> Nota do Acorde Ativo (Verde)</div>
-              <div class="legend-item"><span class="dot-sample dot-cyan"></span> Tônica Menor (vi / i)</div>
-              <div class="legend-item"><span class="dot-sample dot-gold"></span> Tônica Maior (I / bIII)</div>
-              <div class="legend-item"><span class="dot-sample dot-dark"></span> Demais Notas da Matriz</div>
-            </div>
-            <div class="hover-readout" id="mcHoverReadout">
-              Clique em qualquer bolinha do diagrama para ouvir a nota isolada.
-            </div>
-          </div>
+      <!-- 3. Trilho de Graus Harmônicos (1 linha rolável no mobile!) -->
+      <section class="degree-strip-card" aria-label="Graus do Campo Harmônico">
+        <div class="control-label">
+          <span id="mcDegreeBarTitle">Acordes do Campo Harmônico</span>
+          <span id="mcMuteHint" style="color: var(--accent-blue-note); font-weight: 700;">Mute (X) sempre visível</span>
+        </div>
+        <div class="degree-grid" id="mcDegreeGrid"></div>
+      </section>
 
+      <!-- 4A. SUB-VIEW A: 5 CAGED MATRICES -->
+      <div id="subViewMatrix" style="display: flex; flex-direction: column; gap: 12px;">
+        <section class="matrix-showcase-card" id="mcSingleShowcase">
           <div class="matrix-main-layout">
             <div class="diagram-stage">
               <div class="diagram-stage-title" id="mcStageTitle">Matriz Base — Tônicas</div>
@@ -337,6 +396,15 @@
             </div>
 
             <div class="matrix-info-panel">
+              <div class="hover-readout" id="mcHoverReadout">
+                Toque em qualquer bolinha do diagrama para ouvir a nota isolada.
+              </div>
+              <div class="legend">
+                <div class="legend-item"><span class="dot-sample dot-green"></span> Acorde Ativo</div>
+                <div class="legend-item"><span class="dot-sample dot-cyan"></span> Tônica Menor (vi / i)</div>
+                <div class="legend-item"><span class="dot-sample dot-gold"></span> Tônica Maior (I / bIII)</div>
+                <div class="legend-item"><span class="dot-sample dot-dark"></span> Notas da Matriz</div>
+              </div>
               <div class="diag-box">
                 <h3>Notas &amp; Dedilhado do Acorde</h3>
                 <div class="scale-notes-row" id="mcNotesRow"></div>
@@ -353,12 +421,11 @@
           </div>
         </section>
 
-        <!-- All 7 Chords Side-by-Side Grid View (Matrices) -->
         <section class="matrix-showcase-card hidden" id="mcAllGridShowcase">
           <div class="fretboard-topbar">
             <div>
-              <strong style="font-size: 1rem;">Mapa Completo dos 7 Acordes na Mesma Caixa</strong>
-              <span style="font-size: 0.82rem; color: var(--text-muted); margin-left: 8px;">Clique em qualquer diagrama para ouvir o acorde</span>
+              <strong>Mapa Completo dos 7 Acordes na Mesma Caixa</strong>
+              <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 6px;">Toque em qualquer diagrama para ouvir</span>
             </div>
             <div class="legend">
               <div class="legend-item"><span class="dot-sample dot-green"></span> Acorde</div>
@@ -370,16 +437,13 @@
         </section>
       </div>
 
-      <!-- =================================================================== -->
-      <!-- SUB-VIEW B: TRIADS & INVERSIONS EXPLORER                            -->
-      <!-- =================================================================== -->
-      <div id="subViewTriads" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
-        <!-- Single Degree: 3 Inversions + Full Neck Fretboard -->
+      <!-- 4B. SUB-VIEW B: TRIADS & INVERSIONS EXPLORER -->
+      <div id="subViewTriads" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
         <section class="matrix-showcase-card" id="triadSingleSection">
           <div class="fretboard-topbar">
             <div>
-              <strong style="font-size: 1rem;" id="triadShowcaseHeader">Tríades de Fá Maior (F) — 3 Inversões no Braço</strong>
-              <span style="font-size: 0.82rem; color: var(--text-muted); margin-left: 8px;">Clique em cada inversão para ouvir e destacar no braço</span>
+              <strong id="triadShowcaseHeader">Tríades de Fá Maior (F) — 3 Inversões no Braço</strong>
+              <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 6px;">Toque em cada inversão para ouvir</span>
             </div>
             <div class="legend">
               <div class="legend-item"><span class="dot-sample dot-root"></span> Tônica (1)</div>
@@ -390,6 +454,10 @@
 
           <div class="triads-3-grid" id="triads3Grid"></div>
 
+          <div class="fretboard-region-bar">
+            <span>Região em foco: <strong class="fret-region-pill" data-fret-region-for="triadFretboardSvg">Casas 3–10</strong> &bull; Arraste para explorar</span>
+            <button type="button" class="btn-center-neck" onclick="centerActiveFretboard('triadFretboardSvg')">Centralizar</button>
+          </div>
           <div class="fretboard-scroll">
             <div class="fretboard-wrapper">
               <svg id="triadFretboardSvg" class="fretboard-svg" viewBox="0 0 1240 270" role="img" aria-label="Mapa de tríades no braço"></svg>
@@ -397,12 +465,11 @@
           </div>
         </section>
 
-        <!-- All 7 Degrees Side-by-Side for Triads -->
         <section class="matrix-showcase-card hidden" id="triadAll7Section">
           <div class="fretboard-topbar">
             <div>
-              <strong style="font-size: 1rem;" id="triadAll7Header">Todos os 7 Acordes em Tríades Lado a Lado</strong>
-              <span style="font-size: 0.82rem; color: var(--text-muted); margin-left: 8px;">Clique em qualquer acorde para ouvir</span>
+              <strong id="triadAll7Header">Todos os 7 Acordes em Tríades Lado a Lado</strong>
+              <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 6px;">Toque para ouvir</span>
             </div>
             <div class="legend">
               <div class="legend-item"><span class="dot-sample dot-root"></span> Tônica (1)</div>
@@ -414,21 +481,21 @@
         </section>
       </div>
 
-      <!-- Song Progression Builder (works for BOTH Matrices and Triads!) -->
+      <!-- 5. Sequenciador de Progressões -->
       <section class="practice-card">
         <div class="practice-header">
-          <h2>6. Progressão na Mesma Região — <span id="mcSongZoneTitle" style="color: #22c55e;">Fá Maior</span></h2>
+          <h2>Progressão na Mesma Região — <span id="mcSongZoneTitle" style="color: var(--accent-secondary);">Fá Maior</span></h2>
           <div class="btn-group" id="mcProgPresets"></div>
         </div>
 
         <div class="geom-toolbar">
           <span class="geom-toolbar-info" id="mcSongHint">
-            Clique nos presets acima ou em <strong>"+ Música"</strong> nos cards para montar a sequência da sua música na igreja.
+            Toque nos presets acima ou em <strong>"+ Música"</strong> nos cards para montar sua sequência (máx. 8 acordes).
           </span>
           <div class="btn-group">
-            <button onclick="clearMcSong()" style="font-size: 0.78rem; padding: 5px 10px;">Limpar Sequência</button>
+            <button onclick="clearMcSong()">Limpar Sequência</button>
             <div class="bpm-control">
-              <span>Andamento: <strong id="mcBpmVal">74</strong> BPM</span>
+              <span>BPM: <strong id="mcBpmVal">74</strong></span>
               <input type="range" id="mcBpmSlider" min="50" max="135" value="74" oninput="updateMcBpm(this.value)" />
             </div>
           </div>
@@ -438,8 +505,8 @@
 
         <div class="tab-box">
           <div class="tab-header">
-            <span class="tab-title" id="mcSongTabTitle" style="color: #22c55e;">Tablatura da Progressão</span>
-            <button class="btn-play-green" style="padding: 5px 14px; font-size: 0.8rem;" onclick="playMcSong()">&#9654; Tocar Progressão</button>
+            <span class="tab-title" id="mcSongTabTitle" style="color: var(--accent-secondary);">Tablatura da Progressão</span>
+            <button class="btn-play-green" onclick="playMcSong()">&#9654; Tocar Progressão</button>
           </div>
           <pre class="tab-pre" id="mcSongTab"></pre>
           <p class="tab-desc" id="mcSongDesc"></p>
@@ -447,118 +514,107 @@
       </section>
     </div>
 
-
     <!-- ===================================================================== -->
-    <!-- TAB 3: WORSHIP STUDIO (VOICINGS, CAGED WORSHIP, PIVÔS & COMPARAÇÃO) -->
+    <!-- TAB 3: WORSHIP STUDIO (VOICINGS, CAGED WORSHIP, PIVÔS & COMPARAÇÃO)   -->
     <!-- ===================================================================== -->
     <div id="viewWorship" class="tab-view hidden">
-      <header class="sub-header">
-        <div class="title-group">
-          <h1>
-            Worship Studio — Voicings, CAGED Worship &amp; Transições
-            <span class="title-badge title-badge-worship">Guitarra Worship</span>
-          </h1>
-          <p>Voicings worship com banda, 5 Matrizes CAGED adaptadas, dedos pivô em comum e comparação direta entre 2 acordes (ex.: I → IV ou I → vi).</p>
-        </div>
-        <div class="header-status">
-          <div class="pill-info" id="wsFieldPill">Tom: <strong>Sol Maior (G)</strong></div>
-          <div class="pill-info" id="wsStylePill">Estilo: <strong>Agudos Sem Baixo</strong></div>
-        </div>
-      </header>
-
-      <section class="controls-grid" aria-label="Controles Worship Studio">
-        <!-- 1. Key -->
-        <div class="control-block col-keys">
-          <div class="control-label">
-            <span>1. Tom da Música</span>
-            <span id="wsKeyHint" style="color: #f59e0b; font-weight: 700;">Tom = G</span>
+      <!-- 1. Faixa Essencial -->
+      <section class="stage-quick-bar" aria-label="Seleção rápida do Worship Studio">
+        <div class="stage-top-row">
+          <div class="stage-title-wrap">
+            <h1>
+              Worship Studio
+              <span class="title-badge title-badge-worship">Voicings &amp; Pivôs</span>
+            </h1>
+            <p class="stage-desc">Voicings modernos com banda, 5 Matrizes CAGED Worship, dedos pivô em comum, Pad contínuo e comparação A → B.</p>
           </div>
-          <div class="btn-group" id="wsKeyButtons"></div>
-        </div>
-
-        <!-- 2. Mode -->
-        <div class="control-block col-mode">
-          <div class="control-label">
-            <span>2. Campo Harmônico</span>
-          </div>
-          <div class="btn-group">
-            <button id="btnWsModeMajor" class="active-mode" onclick="setWsMode('major')">Campo Maior (I a vii°)</button>
-            <button id="btnWsModeMinor" onclick="setWsMode('minor')">Campo Menor (i a bVII)</button>
+          <div class="stage-actions-right">
+            <div class="header-status">
+              <div class="pill-info" id="wsFieldPill">Tom: <strong>Sol Maior (G)</strong></div>
+              <div class="pill-info" id="wsStylePill">Estilo: <strong>Agudos Sem Baixo</strong></div>
+            </div>
+            <button type="button" id="btnSettings_worship" class="settings-toggle-btn" aria-expanded="false" aria-controls="settingsPanel_worship" onclick="toggleMobileSettings('worship')">
+              <span aria-hidden="true">&#9881;</span><span class="settings-toggle-text">Ajustes</span>
+            </button>
           </div>
         </div>
 
-        <!-- 3. Worship Approach / CAGED Worship / 2-Chord Comparison -->
-        <div class="control-block col-shapes">
+        <div class="key-strip-block">
           <div class="control-label">
-            <span>3. Abordagem Worship / Matrizes CAGED Worship</span>
+            <span>Tom da Música</span>
+            <span id="wsKeyHint" style="color: var(--accent-worship); font-weight: 700;">Tom = G</span>
+          </div>
+          <div class="key-strip" id="wsKeyButtons"></div>
+        </div>
+
+        <div class="essential-row">
+          <div class="essential-strip" aria-label="Campo Harmônico Worship">
+            <button id="btnWsModeMajor" class="active-mode" onclick="setWsMode('major')">Maior (I–vii°)</button>
+            <button id="btnWsModeMinor" onclick="setWsMode('minor')">Menor (i–bVII)</button>
+          </div>
+
+          <div class="essential-strip" id="wsCategoryButtons" aria-label="Abordagem Worship">
+            <button data-wcat="upper" class="active-worship" onclick="setWsCategory('upper')">1. Agudos</button>
+            <button data-wcat="open" onclick="setWsCategory('open')">2. Cordas Soltas</button>
+            <button data-wcat="spread" onclick="setWsCategory('spread')">3. Spread &amp; Quartal</button>
+            <button data-wcat="slash" onclick="setWsCategory('slash')">4. Inversões</button>
+            <button data-wcat="caged" onclick="setWsCategory('caged')">&#9638; 5. CAGED Worship</button>
+          </div>
+        </div>
+
+        <div class="essential-strip hidden" id="wsCagedBoxButtons" aria-label="Caixa CAGED Worship">
+          <span class="anchor-tag">Caixa:</span>
+          <button data-wcbox="am_c" class="active-worship" onclick="setWsCagedBox('am_c')">1. Am / C</button>
+          <button data-wcbox="em_g" onclick="setWsCagedBox('em_g')">2. Em / G</button>
+          <button data-wcbox="dm_f" onclick="setWsCagedBox('dm_f')">3. Dm / F</button>
+          <button data-wcbox="cm_eb" onclick="setWsCagedBox('cm_eb')">4. Cm / Eb</button>
+          <button data-wcbox="gm_bb" onclick="setWsCagedBox('gm_bb')">5. Gm / Bb</button>
+        </div>
+      </section>
+
+      <!-- 2. Painel "Ajustes" Recolhível -->
+      <section id="settingsPanel_worship" class="settings-drawer" aria-label="Ajustes avançados do Worship Studio">
+        <div class="control-block">
+          <div class="control-label">
+            <span>Exibição, Rótulo &amp; Pivôs</span>
             <span id="wsStyleHint" style="color: var(--accent-primary); font-weight: 700;"></span>
           </div>
-          <div class="btn-group" id="wsCategoryButtons">
-            <button data-wcat="upper" class="active-worship" onclick="setWsCategory('upper')">1. Agudos Sem Baixo (D–G–B–e)</button>
-            <button data-wcat="open" onclick="setWsCategory('open')">2. Cordas Soltas &amp; Pedal Notes</button>
-            <button data-wcat="spread" onclick="setWsCategory('spread')">3. Spread &amp; Quartal</button>
-            <button data-wcat="slash" onclick="setWsCategory('slash')">4. Inversões &amp; Passagens</button>
-            <button data-wcat="caged" onclick="setWsCategory('caged')">&#9638; 5. Matrizes CAGED Worship (5 Caixas)</button>
-          </div>
-          <div class="btn-group hidden" id="wsCagedBoxButtons" style="margin-top: 2px;">
-            <span class="anchor-tag">Caixa CAGED:</span>
-            <button data-wcbox="am_c" class="active-worship" onclick="setWsCagedBox('am_c')">1. Caixa Am / C</button>
-            <button data-wcbox="em_g" onclick="setWsCagedBox('em_g')">2. Caixa Em / G</button>
-            <button data-wcbox="dm_f" onclick="setWsCagedBox('dm_f')">3. Caixa Dm / F</button>
-            <button data-wcbox="cm_eb" onclick="setWsCagedBox('cm_eb')">4. Caixa Cm / Eb</button>
-            <button data-wcbox="gm_bb" onclick="setWsCagedBox('gm_bb')">5. Caixa Gm / Bb</button>
-          </div>
-          <div class="btn-group" id="wsViewButtons" style="margin-top: 2px;">
-            <span class="anchor-tag">Exibição:</span>
-            <button class="anchor-btn active-worship" data-wview="single" onclick="setWsViewMode('single')">Destaque + Mapa no Braço</button>
-            <button class="anchor-btn" data-wview="compare" onclick="setWsViewMode('compare')">&#8644; Comparar 2 Acordes (A → B)</button>
-            <button class="anchor-btn" data-wview="grid" onclick="setWsViewMode('grid')">Todos os 7 Lado a Lado</button>
-          </div>
-        </div>
-
-        <!-- 4. Tools, Ambient Pad & Audio -->
-        <div class="control-block col-tools">
-          <div class="control-label">
-            <span>4. Rótulo, Pivôs, Mudo &amp; Áudio</span>
+          <div class="btn-group" id="wsViewButtons">
+            <button class="anchor-btn active-worship" data-wview="single" onclick="setWsViewMode('single')">Destaque + Braço</button>
+            <button class="anchor-btn" data-wview="compare" onclick="setWsViewMode('compare')">&#8644; Comparar A → B</button>
+            <button class="anchor-btn" data-wview="grid" onclick="setWsViewMode('grid')">Todos os 7</button>
           </div>
           <div class="btn-group">
             <button id="btnWsDotLabel" onclick="toggleWsDotLabel()">Bolinhas: Graus (1, 3, 9)</button>
             <button id="btnWsPivot" class="active-pivot" onclick="toggleWsPivot()">Dedos Pivô: ON</button>
-            <button id="btnWsMute" onclick="toggleWsMute()">Mudo: OFF</button>
             <button id="btnWsVariant" onclick="cycleWsVariant()">Variação 1/4</button>
+            <button id="btnWsMute" onclick="toggleWsMute()">Mudo: OFF</button>
           </div>
-          <div class="audio-bar" style="margin-top: 2px;">
+        </div>
+
+        <div class="control-block">
+          <div class="control-label">
+            <span>Áudio &amp; Ambient Pad</span>
+          </div>
+          <div class="audio-bar">
             <button class="btn-play-worship" onclick="playActiveWorshipChord()">&#9654; Ouvir Voicing</button>
             <button id="btnWsPad" onclick="toggleWorshipPad()">&#9729;&#65039; Pad: OFF</button>
             <button class="btn-stop" onclick="stopAllWorshipAudio()">&#9632; Parar</button>
           </div>
         </div>
-
-        <!-- 5. All 7 Worship Degrees -->
-        <div class="control-block col-full">
-          <div class="control-label">
-            <span>5. Os 7 Acordes Worship do Tom (Clique para visualizar ou "+ Música")</span>
-            <span id="wsTopNoteBadge" style="color: #22c55e; font-weight: 700;">Nota Melódica do Topo: —</span>
-          </div>
-          <div class="degree-grid degree-grid-7" id="wsDegreeGrid"></div>
-        </div>
       </section>
 
-      <!-- Single Showcase + Full Neck Map -->
-      <section class="matrix-showcase-card" id="wsSingleShowcase">
-        <div class="fretboard-topbar">
-          <div class="legend">
-            <div class="legend-item"><span class="dot-sample dot-root"></span> Tônica (1)</div>
-            <div class="legend-item"><span class="dot-sample dot-gold"></span> Terça / Sétima</div>
-            <div class="legend-item"><span class="dot-sample dot-cyan"></span> Nona / Quarta / Sexta</div>
-            <div class="legend-item"><span class="dot-sample dot-green"></span> Nota Melódica do Topo</div>
-            <div class="legend-item"><span class="dot-pivot-ring"></span> Dedo Pivô (Em Comum)</div>
-          </div>
-          <div class="hover-readout" id="wsHoverReadout">
-            Clique em qualquer bolinha do diagrama ou no braço para ouvir a nota.
-          </div>
+      <!-- 3. Trilho dos 7 Acordes Worship -->
+      <section class="degree-strip-card" aria-label="Os 7 Acordes Worship">
+        <div class="control-label">
+          <span>Os 7 Acordes Worship do Tom</span>
+          <span id="wsTopNoteBadge" style="color: var(--accent-secondary); font-weight: 700;">Nota Melódica do Topo: —</span>
         </div>
+        <div class="degree-grid degree-grid-7" id="wsDegreeGrid"></div>
+      </section>
 
+      <!-- 4A. Destaque + Mapa no Braço -->
+      <section class="matrix-showcase-card" id="wsSingleShowcase">
         <div class="matrix-main-layout">
           <div class="diagram-stage">
             <div class="diagram-stage-title" id="wsStageTitle">I — Gadd9</div>
@@ -569,6 +625,16 @@
           </div>
 
           <div class="matrix-info-panel">
+            <div class="hover-readout" id="wsHoverReadout">
+              Toque em qualquer bolinha do diagrama ou no braço para ouvir a nota.
+            </div>
+            <div class="legend">
+              <div class="legend-item"><span class="dot-sample dot-root"></span> Tônica (1)</div>
+              <div class="legend-item"><span class="dot-sample dot-gold"></span> Terça / Sétima</div>
+              <div class="legend-item"><span class="dot-sample dot-cyan"></span> 9ª / 4ª / 6ª</div>
+              <div class="legend-item"><span class="dot-sample dot-green"></span> Nota do Topo</div>
+              <div class="legend-item"><span class="dot-pivot-ring"></span> Dedo Pivô</div>
+            </div>
             <div class="diag-box">
               <h3>Notas, Graus &amp; Dedilhado</h3>
               <div class="scale-notes-row" id="wsNotesRow"></div>
@@ -588,6 +654,10 @@
           </div>
         </div>
 
+        <div class="fretboard-region-bar">
+          <span>Região em foco: <strong class="fret-region-pill" data-fret-region-for="wsFretboardSvg">Casas 3–7</strong> &bull; Arraste para explorar</span>
+          <button type="button" class="btn-center-neck" onclick="centerActiveFretboard('wsFretboardSvg')">Centralizar</button>
+        </div>
         <div class="fretboard-scroll">
           <div class="fretboard-wrapper">
             <svg id="wsFretboardSvg" class="fretboard-svg" viewBox="0 0 1240 270" role="img" aria-label="Mapa Worship no braço"></svg>
@@ -595,16 +665,16 @@
         </div>
       </section>
 
-      <!-- Direct 2-Chord Transition Comparison View (Acorde A -> Acorde B) -->
+      <!-- 4B. Comparação Direta A -> B -->
       <section class="matrix-showcase-card hidden" id="wsCompareShowcase">
         <div class="fretboard-topbar">
           <div>
-            <strong style="font-size: 1rem;">Comparação Direta de Transição (Acorde A → Acorde B)</strong>
-            <span style="font-size: 0.82rem; color: var(--text-muted); margin-left: 8px;">Anel lilás = dedo que FICA PARADO • Destaque âmbar = dedo que MOVE</span>
+            <strong>Comparação Direta de Transição (Acorde A → Acorde B)</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 6px;">Lilás = fica parado • Âmbar = move</span>
           </div>
           <div class="btn-group">
-            <button class="btn-play-worship" style="padding: 5px 12px; font-size: 0.78rem;" onclick="playWorshipTransition()">&#9654; Ouvir Transição (A → B)</button>
-            <button style="padding: 5px 12px; font-size: 0.78rem;" onclick="swapCompareChords()">&#8645; Inverter A ↔ B</button>
+            <button class="btn-play-worship" onclick="playWorshipTransition()">&#9654; Ouvir A → B</button>
+            <button onclick="swapCompareChords()">&#8645; Inverter A ↔ B</button>
           </div>
         </div>
 
@@ -624,7 +694,7 @@
 
           <div class="compare-arrow-box">
             <span>→</span>
-            <span style="font-size: 0.72rem; color: var(--text-muted); text-align: center; max-width: 110px;" id="wsCmpSummaryBadge">0 pivôs</span>
+            <span style="font-size: 0.78rem; color: var(--text-muted); text-align: center;" id="wsCmpSummaryBadge">0 pivôs</span>
           </div>
 
           <div class="diagram-stage">
@@ -652,12 +722,12 @@
         </div>
       </section>
 
-      <!-- All 7 Worship Chords Side-by-Side Grid -->
+      <!-- 4C. Todos os 7 Lado a Lado -->
       <section class="matrix-showcase-card hidden" id="wsAll7Showcase">
         <div class="fretboard-topbar">
           <div>
-            <strong style="font-size: 1rem;" id="wsAll7Header">Todos os 7 Acordes Worship Lado a Lado</strong>
-            <span style="font-size: 0.82rem; color: var(--text-muted); margin-left: 8px;">Clique em qualquer diagrama para ouvir</span>
+            <strong id="wsAll7Header">Todos os 7 Acordes Worship Lado a Lado</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 6px;">Toque para ouvir</span>
           </div>
           <div class="legend">
             <div class="legend-item"><span class="dot-sample dot-root"></span> Tônica (1)</div>
@@ -668,21 +738,21 @@
         <div class="all-boxes-grid" id="wsAll7Grid"></div>
       </section>
 
-      <!-- Worship Song Progression Builder -->
+      <!-- 5. Progressões Worship -->
       <section class="practice-card">
         <div class="practice-header">
-          <h2>6. Progressões Worship Prontas &amp; Montador — <span id="wsSongTitle" style="color: #f59e0b;">Sol Maior (G)</span></h2>
+          <h2>Progressões Worship — <span id="wsSongTitle" style="color: var(--accent-worship);">Sol Maior (G)</span></h2>
           <div class="btn-group" id="wsProgPresets"></div>
         </div>
 
         <div class="geom-toolbar">
           <span class="geom-toolbar-info">
-            Selecione uma progressão worship acima ou clique em <strong>"+ Música"</strong> nos cards. Ative o <strong>Pad</strong> para praticar junto!
+            Selecione um preset ou toque em <strong>"+ Música"</strong> nos cards. Ative o <strong>Pad</strong> para praticar junto.
           </span>
           <div class="btn-group">
-            <button onclick="clearWsSong()" style="font-size: 0.78rem; padding: 5px 10px;">Limpar Sequência</button>
+            <button onclick="clearWsSong()">Limpar Sequência</button>
             <div class="bpm-control">
-              <span>Andamento: <strong id="wsBpmVal">72</strong> BPM</span>
+              <span>BPM: <strong id="wsBpmVal">72</strong></span>
               <input type="range" id="wsBpmSlider" min="50" max="130" value="72" oninput="updateWsBpm(this.value)" />
             </div>
           </div>
@@ -692,8 +762,8 @@
 
         <div class="tab-box">
           <div class="tab-header">
-            <span class="tab-title" id="wsSongTabTitle" style="color: #f59e0b;">Tablatura Worship</span>
-            <button class="btn-play-worship" style="padding: 5px 14px; font-size: 0.8rem;" onclick="playWsSong()">&#9654; Tocar Progressão Worship</button>
+            <span class="tab-title" id="wsSongTabTitle" style="color: var(--accent-worship);">Tablatura Worship</span>
+            <button class="btn-play-worship" onclick="playWsSong()">&#9654; Tocar Progressão Worship</button>
           </div>
           <pre class="tab-pre" id="wsSongTab"></pre>
           <p class="tab-desc" id="wsSongDesc"></p>
@@ -701,63 +771,76 @@
       </section>
     </div>
 
-
     <!-- ===================================================================== -->
     <!-- TAB 4: MONTADOR DE CIFRA CAGED POR ESTILO                             -->
     <!-- ===================================================================== -->
     <div id="viewCifra" class="tab-view hidden">
-      <header class="sub-header">
-        <div class="title-group">
-          <h1>
-            Montador de Cifra CAGED por Estilo
-            <span class="title-badge title-badge-cifra">Cifra → CAGED</span>
-          </h1>
-          <p>Cole ou digite a cifra da música, escolha o <strong>Estilo</strong> como filtro e veja os acordes montados com shapes CAGED, diagrama vertical, braço e tablatura.</p>
+      <!-- 1. Faixa Essencial + Editor Recolhível (RF-08) -->
+      <section class="stage-quick-bar" aria-label="Controles rápidos do Montador de Cifra">
+        <div class="stage-top-row">
+          <div class="stage-title-wrap">
+            <h1>
+              Montador de Cifra CAGED
+              <span class="title-badge title-badge-cifra">Cifra → CAGED</span>
+            </h1>
+            <p class="stage-desc">Cole a cifra com letra, filtre por estilo musical e explore voicings CAGED, diagrama vertical, braço e tablatura.</p>
+          </div>
+          <div class="stage-actions-right">
+            <div class="header-status">
+              <div class="pill-info" id="cfStylePill">Estilo: <strong>Worship Moderno</strong></div>
+              <div class="pill-info" id="cfCountPill">Acordes: <strong>0</strong></div>
+            </div>
+            <button type="button" id="btnToggleCfEditor" class="btn-play-cifra" aria-expanded="false" aria-controls="cfEditorPanel" onclick="toggleCifraEditor()">Editar Cifra</button>
+            <button type="button" id="btnSettings_cifra" class="settings-toggle-btn" aria-expanded="false" aria-controls="settingsPanel_cifra" onclick="toggleMobileSettings('cifra')">
+              <span aria-hidden="true">&#9881;</span><span class="settings-toggle-text">Ajustes</span>
+            </button>
+          </div>
         </div>
-        <div class="header-status">
-          <div class="pill-info" id="cfStylePill">Estilo: <strong>Worship Moderno</strong></div>
-          <div class="pill-info" id="cfCountPill">Acordes: <strong>0</strong></div>
-        </div>
-      </header>
 
-      <section class="controls-grid" aria-label="Controles do Montador de Cifra CAGED">
-        <!-- 1. Cifra Input -->
-        <div class="control-block col-full">
+        <span id="cfParseFeedback" class="cifra-feedback-line"></span>
+
+        <!-- Editor recolhível da cifra -->
+        <div id="cfEditorPanel" class="cifra-editor-panel is-collapsed" data-editor-open="false">
           <div class="control-label">
-            <span>1. Digite ou Cole a Cifra (Com Letra e Acordes)</span>
+            <span>Digite ou Cole a Cifra (Com Letra e Acordes)</span>
             <div class="btn-group">
-              <button type="button" style="padding:4px 10px;font-size:0.76rem;" onclick="loadSampleCifra('worship')">Exemplo Worship (G)</button>
-              <button type="button" style="padding:4px 10px;font-size:0.76rem;" onclick="loadSampleCifra('mpb')">Exemplo MPB / Neo-Soul</button>
-              <button type="button" style="padding:4px 10px;font-size:0.76rem;" onclick="loadSampleCifra('rock')">Exemplo Rock / Drive</button>
-              <button type="button" style="padding:4px 10px;font-size:0.76rem;" onclick="clearCifraInput()">Limpar</button>
+              <button type="button" onclick="loadSampleCifra('worship')">Exemplo Worship</button>
+              <button type="button" onclick="loadSampleCifra('mpb')">Exemplo MPB</button>
+              <button type="button" onclick="loadSampleCifra('rock')">Exemplo Rock</button>
+              <button type="button" onclick="clearCifraInput()">Limpar</button>
             </div>
           </div>
           <textarea id="cfInput" class="cifra-textarea" oninput="applyCifraInput()" placeholder="Cole aqui a cifra completa (com letra e acordes)...">A            A4            F#m           E
 Abençoa Senhor a minha vida e faz brilhar a tua luz
 D            A             E             A
 Eu quero estar contigo e te adorar em todo tempo</textarea>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;">
-            <button type="button" id="btnMontarCifraMain" class="btn-play-cifra" style="padding:9px 20px;font-size:0.9rem;font-weight:800;" onclick="handleMontarCifraClick()">&#10003; Montar Cifra Agora</button>
-            <span id="cfParseFeedback" style="font-size:0.84rem;color:#22c55e;font-weight:700;"></span>
+          <div class="audio-bar">
+            <button type="button" id="btnMontarCifraMain" class="btn-play-cifra" onclick="handleMontarCifraClick()">&#10003; Montar Cifra Agora</button>
           </div>
         </div>
 
-        <!-- 2. Style Filter -->
-        <div class="control-block col-shapes">
+        <div class="control-block">
           <div class="control-label">
-            <span>2. Filtro de Estilo (Altera os Voicings da Cifra na Hora)</span>
+            <span>Estilo Musical</span>
             <span id="cfStyleDesc" style="color: var(--accent-primary); font-weight: 700;"></span>
           </div>
-          <div class="btn-group" id="cfStyleButtons">
-            <button data-cfstyle="worship" class="active-cifra" onclick="setCfStyle('worship')">Worship Moderno (add9/maj9/m11)</button>
-            <button data-cfstyle="caged_classic" onclick="setCfStyle('caged_classic')">CAGED Clássico (Shapes C–A–G–E–D)</button>
-            <button data-cfstyle="neosoul" onclick="setCfStyle('neosoul')">Pop / MPB / Neo-Soul (7ª/9ª/6/9)</button>
-            <button data-cfstyle="rock" onclick="setCfStyle('rock')">Rock / Drive (5ª / 7ª / Sus4)</button>
-            <button data-cfstyle="bass_slash" onclick="setCfStyle('bass_slash')">Baixo em Evidência (Inversões)</button>
+          <div class="essential-strip" id="cfStyleButtons">
+            <button data-cfstyle="worship" class="active-cifra" onclick="setCfStyle('worship')">Worship Moderno</button>
+            <button data-cfstyle="caged_classic" onclick="setCfStyle('caged_classic')">CAGED Clássico</button>
+            <button data-cfstyle="neosoul" onclick="setCfStyle('neosoul')">Pop / MPB / Neo-Soul</button>
+            <button data-cfstyle="rock" onclick="setCfStyle('rock')">Rock / Drive</button>
+            <button data-cfstyle="bass_slash" onclick="setCfStyle('bass_slash')">Baixo em Evidência</button>
           </div>
+        </div>
+      </section>
 
-          <div class="btn-group" id="cfShapeFilterButtons" style="margin-top: 2px;">
-            <span class="anchor-tag">Shape CAGED:</span>
+      <!-- 2. Painel "Ajustes" Recolhível -->
+      <section id="settingsPanel_cifra" class="settings-drawer" aria-label="Ajustes avançados do Montador de Cifra">
+        <div class="control-block">
+          <div class="control-label">
+            <span>Filtro de Shape CAGED &amp; Visualização</span>
+          </div>
+          <div class="btn-group" id="cfShapeFilterButtons">
             <button class="anchor-btn active-cifra" data-cfshape="auto" onclick="setCfShapeFilter('auto')">Auto (Condução)</button>
             <button class="anchor-btn" data-cfshape="C" onclick="setCfShapeFilter('C')">Shape C</button>
             <button class="anchor-btn" data-cfshape="A" onclick="setCfShapeFilter('A')">Shape A</button>
@@ -765,65 +848,51 @@ Eu quero estar contigo e te adorar em todo tempo</textarea>
             <button class="anchor-btn" data-cfshape="E" onclick="setCfShapeFilter('E')">Shape E</button>
             <button class="anchor-btn" data-cfshape="D" onclick="setCfShapeFilter('D')">Shape D</button>
           </div>
-          <div class="btn-group" id="cfViewButtons" style="margin-top: 2px;">
-            <span class="anchor-tag">Visualização:</span>
-            <button class="anchor-btn active-cifra" data-cfview="single" onclick="setCfViewMode('single')">Destaque + Mapa no Braço</button>
-            <button class="anchor-btn" data-cfview="grid" onclick="setCfViewMode('grid')">Todos os Acordes Lado a Lado</button>
+          <div class="btn-group" id="cfViewButtons">
+            <button class="anchor-btn active-cifra" data-cfview="single" onclick="setCfViewMode('single')">Destaque + Braço</button>
+            <button class="anchor-btn" data-cfview="grid" onclick="setCfViewMode('grid')">Todos Lado a Lado</button>
             <button id="btnCfUnique" class="anchor-btn" onclick="toggleCfUnique()">Sem Repetição: OFF</button>
           </div>
         </div>
 
-        <!-- 3. Display & Audio -->
-        <div class="control-block col-tools">
+        <div class="control-block">
           <div class="control-label">
-            <span>3. Rótulo, Mudo &amp; Áudio</span>
+            <span>Rótulo, Mudo &amp; Áudio</span>
           </div>
           <div class="btn-group">
             <button id="btnCfDotLabel" onclick="toggleCfDotLabel()">Bolinhas: Graus</button>
             <button id="btnCfMute" onclick="toggleCfMute()">Mudo: OFF</button>
           </div>
-          <div class="audio-bar" style="margin-top: 2px;">
+          <div class="audio-bar">
             <button class="btn-play-cifra" onclick="playCfSelectedChord()">&#9654; Ouvir Acorde</button>
             <button class="btn-play-cifra" onclick="playCfAllChords()">&#9654;&#9654; Tocar Cifra</button>
             <button class="btn-stop" onclick="stopAudio()">&#9632; Parar</button>
           </div>
         </div>
-
-        <!-- 4. Parsed Chords Strip -->
-        <div class="control-block col-full">
-          <div class="control-label">
-            <span>4. Acordes Identificados na Cifra (Clique para inspecionar no diagrama e no braço)</span>
-            <span id="cfActiveShapeBadge" style="color: #22c55e; font-weight: 700;">Shape: —</span>
-          </div>
-          <div class="prog-cards-row" id="cfChordsCards"></div>
-        </div>
       </section>
 
-      <!-- All Chords Grid View -->
+      <!-- 3. Trilho de Acordes Identificados -->
+      <section class="degree-strip-card" aria-label="Acordes identificados na cifra">
+        <div class="control-label">
+          <span>Acordes Identificados (Toque para inspecionar)</span>
+          <span id="cfActiveShapeBadge" style="color: var(--accent-secondary); font-weight: 700;">Shape: —</span>
+        </div>
+        <div class="prog-cards-row" id="cfChordsCards"></div>
+      </section>
+
+      <!-- 4A. Todos os Acordes em Grade -->
       <section class="matrix-showcase-card hidden" id="cfAllGridSection">
         <div class="fretboard-topbar">
           <div>
-            <strong style="font-size: 1rem;">Todos os Acordes da Cifra Lado a Lado</strong>
-            <span style="font-size: 0.82rem; color: var(--text-muted); margin-left: 8px;">Clique em qualquer card para ouvir</span>
+            <strong>Todos os Acordes da Cifra Lado a Lado</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 6px;">Toque em qualquer card para ouvir</span>
           </div>
         </div>
         <div class="all-boxes-grid" id="cfAllGrid"></div>
       </section>
 
-      <!-- Selected Chord Detail: Vertical Box + Info + 19-Fret Neck -->
+      <!-- 4B. Detalhe do Acorde + Braço -->
       <section class="matrix-showcase-card" id="cfSingleSection">
-        <div class="fretboard-topbar">
-          <div class="legend">
-            <div class="legend-item"><span class="dot-sample dot-root"></span> Tônica (1)</div>
-            <div class="legend-item"><span class="dot-sample dot-gold"></span> Terça / Sétima</div>
-            <div class="legend-item"><span class="dot-sample dot-cyan"></span> Nona / Quarta / Sexta / 5ª</div>
-            <div class="legend-item"><span class="dot-sample dot-green"></span> Nota Melódica do Topo</div>
-          </div>
-          <div class="hover-readout" id="cfHoverReadout">
-            Clique em qualquer bolinha para ouvir a nota isolada.
-          </div>
-        </div>
-
         <div class="matrix-main-layout">
           <div class="diagram-stage">
             <div class="diagram-stage-title" id="cfStageTitle">—</div>
@@ -834,6 +903,15 @@ Eu quero estar contigo e te adorar em todo tempo</textarea>
           </div>
 
           <div class="matrix-info-panel">
+            <div class="hover-readout" id="cfHoverReadout">
+              Toque em qualquer bolinha para ouvir a nota isolada.
+            </div>
+            <div class="legend">
+              <div class="legend-item"><span class="dot-sample dot-root"></span> Tônica (1)</div>
+              <div class="legend-item"><span class="dot-sample dot-gold"></span> Terça / Sétima</div>
+              <div class="legend-item"><span class="dot-sample dot-cyan"></span> 9ª / 4ª / 6ª / 5ª</div>
+              <div class="legend-item"><span class="dot-sample dot-green"></span> Nota do Topo</div>
+            </div>
             <div class="diag-box">
               <h3>Notas &amp; Graus do Acorde</h3>
               <div class="scale-notes-row" id="cfNotesRow"></div>
@@ -849,6 +927,10 @@ Eu quero estar contigo e te adorar em todo tempo</textarea>
           </div>
         </div>
 
+        <div class="fretboard-region-bar">
+          <span>Região em foco: <strong class="fret-region-pill" data-fret-region-for="cfFretboardSvg">Casas 1–5</strong> &bull; Arraste para explorar</span>
+          <button type="button" class="btn-center-neck" onclick="centerActiveFretboard('cfFretboardSvg')">Centralizar</button>
+        </div>
         <div class="fretboard-scroll">
           <div class="fretboard-wrapper">
             <svg id="cfFretboardSvg" class="fretboard-svg" viewBox="0 0 1240 270" role="img" aria-label="Mapa da cifra no braço"></svg>
@@ -856,10 +938,10 @@ Eu quero estar contigo e te adorar em todo tempo</textarea>
         </div>
       </section>
 
-      <!-- Full Cifra Tablature -->
+      <!-- 5. Tablatura da Cifra -->
       <section class="practice-card">
         <div class="practice-header">
-          <h2>5. Tablatura da Cifra Montada — <span id="cfTabStyleTitle" style="color: #a78bfa;">Worship Moderno</span></h2>
+          <h2>Tablatura da Cifra — <span id="cfTabStyleTitle" style="color: var(--accent-cifra);">Worship Moderno</span></h2>
           <div class="bpm-control">
             <span>BPM: <strong id="cfBpmVal">78</strong></span>
             <input type="range" id="cfBpmSlider" min="50" max="140" value="78" oninput="updateCfBpm(this.value)" />
@@ -867,8 +949,8 @@ Eu quero estar contigo e te adorar em todo tempo</textarea>
         </div>
         <div class="tab-box">
           <div class="tab-header">
-            <span class="tab-title" id="cfTabHeaderLine" style="color: #a78bfa;">Tablatura CAGED</span>
-            <button class="btn-play-cifra" style="padding: 5px 14px; font-size: 0.8rem;" onclick="playCfAllChords()">&#9654; Tocar Cifra Completa</button>
+            <span class="tab-title" id="cfTabHeaderLine" style="color: var(--accent-cifra);">Tablatura CAGED</span>
+            <button class="btn-play-cifra" onclick="playCfAllChords()">&#9654; Tocar Cifra Completa</button>
           </div>
           <pre class="tab-pre" id="cfTabPre"></pre>
           <p class="tab-desc" id="cfTabDesc"></p>
@@ -880,6 +962,34 @@ Eu quero estar contigo e te adorar em todo tempo</textarea>
       Braço Vivo — Estúdio Interativo de Guitarra &bull; Arquivo autônomo HTML5 + Web Audio API &bull; Funciona offline em computadores, tablets e smartphones.
     </footer>
   </div>
+
+  <!-- BARRA RÁPIDA FIXA DE ÁUDIO NO MOBILE (L-03 / RF-05) -->
+  <aside id="mobileAudioDock" class="mobile-audio-dock" data-tab="penta" aria-label="Controles rápidos de áudio">
+    <div id="dockBpmPopover" class="dock-bpm-popover hidden" role="dialog" aria-label="Ajustar andamento">
+      <div class="dock-bpm-popover-header">
+        <span>Andamento: <strong id="dockBpmVal">95</strong> BPM</span>
+        <button type="button" style="min-height: 34px; padding: 4px 10px;" onclick="mobileDockToggleBpm()">Fechar</button>
+      </div>
+      <input type="range" id="dockBpmSlider" min="55" max="170" value="95" oninput="mobileDockUpdateBpm(this.value)" />
+    </div>
+    <div class="mobile-audio-dock-inner">
+      <button type="button" id="dockPlayBtn" class="dock-btn dock-btn-play" onclick="mobileDockPlay()" aria-label="Ouvir Shape">
+        <span aria-hidden="true">&#9654;</span><span class="dock-btn-label">Ouvir</span>
+      </button>
+      <button type="button" id="dockStopBtn" class="dock-btn dock-btn-stop" onclick="mobileDockStop()" aria-label="Parar áudio">
+        <span aria-hidden="true">&#9632;</span>
+      </button>
+      <button type="button" id="dockPadBtn" class="dock-btn dock-btn-pad hidden" onclick="mobileDockTogglePad()" aria-label="Alternar Ambient Pad" aria-pressed="false">
+        <span aria-hidden="true">&#9729;</span><span class="dock-btn-label">Pad</span>
+      </button>
+      <button type="button" id="dockMuteBtn" class="dock-btn dock-btn-mute" onclick="mobileDockToggleMute()" aria-label="Silenciar áudio" aria-pressed="false">
+        <span class="dock-btn-label">Som</span>
+      </button>
+      <button type="button" id="dockBpmBtn" class="dock-btn dock-btn-bpm" onclick="mobileDockToggleBpm()" aria-expanded="false" aria-controls="dockBpmPopover" aria-label="Ajustar andamento em BPM">
+        <span class="dock-bpm-num">95</span><span style="font-size: 0.66rem; opacity: 0.8;">BPM</span>
+      </button>
+    </div>
+  </aside>
 
   <script type="module" src="/src/main.ts"></script>
 </body>

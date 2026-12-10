@@ -96,10 +96,14 @@ describe("Integridade do Bundle Offline Single-File e Ponte UI", () => {
     expect(win.__BRACO_VIVO_API__).toBeDefined();
     expect(win.__PENTATONICA_API__).toBeUndefined();
 
-    // Verifica que todas as 81 funções da ponte UI foram expostas em window
+    // Verifica que todas as funções da ponte UI (incluindo ações mobile-first) foram expostas em window
     for (const key of Object.keys(WINDOW_ACTIONS)) {
       expect(typeof win[key]).toBe("function");
     }
+    expect(typeof win.toggleMobileSettings).toBe("function");
+    expect(typeof win.toggleCifraEditor).toBe("function");
+    expect(typeof win.mobileDockPlay).toBe("function");
+    expect(typeof win.centerActiveFretboard).toBe("function");
 
     // Verifica bootstrap das 4 abas
     expect(dom.window.document.querySelectorAll("#keyButtons .key-btn").length).toBe(12);

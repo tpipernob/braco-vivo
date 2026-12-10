@@ -1,9 +1,9 @@
 {
   "schema-version": 1,
-  "feature-dir": "_reversa_forward/003-renomeacao-braco-vivo",
-  "feature-id": "003",
-  "short-name": "renomeacao-braco-vivo",
-  "started-at": "2026-12-10T14:09:30Z",
+  "feature-dir": "_reversa_forward/004-redesign-mobile-first",
+  "feature-id": "004",
+  "short-name": "redesign-mobile-first",
+  "started-at": "2026-12-10T16:37:00Z",
   "current-stage": "requirements",
   "stages-completed": [],
   "paused-features": []

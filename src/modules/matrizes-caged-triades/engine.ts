@@ -163,20 +163,20 @@ export function buildVerticalMatrixSvg(
 
   svgEl.appendChild(createSvgEl("line", {
     x1: leftPad, y1: topPad, x2: width - rightPad, y2: topPad,
-    stroke: "#0f172a", "stroke-width": isMini ? "4" : "5",
+    stroke: "var(--diagram-nut)", "stroke-width": isMini ? "4" : "5",
   }));
 
   for (let r = 0; r < 4; r++) {
     const yBottom = topPad + (r + 1) * rowStep;
     svgEl.appendChild(createSvgEl("line", {
       x1: leftPad, y1: yBottom, x2: width - rightPad, y2: yBottom,
-      stroke: "#64748b", "stroke-width": "1.3",
+      stroke: "var(--diagram-fret)", "stroke-width": "1.3",
     }));
 
     const fretNumTxt = createSvgEl("text", {
       x: leftPad - (isMini ? 16 : 20),
       y: topPad + r * rowStep + rowStep / 2 + 4,
-      fill: r === 0 ? "#0284c7" : "#64748b",
+      fill: r === 0 ? "var(--diagram-fret-accent-cool)" : "var(--diagram-label-muted)",
       "font-size": isMini ? "10" : "11",
       "font-weight": r === 0 ? "800" : "600",
       "text-anchor": "middle",
@@ -203,14 +203,14 @@ export function buildVerticalMatrixSvg(
 
     svgEl.appendChild(createSvgEl("line", {
       x1: x, y1: topPad, x2: x, y2: topPad + gridH,
-      stroke: showMuteX ? "#94a3b8" : "#334155",
+      stroke: showMuteX ? "var(--diagram-string-muted)" : "var(--diagram-string)",
       "stroke-dasharray": showMuteX ? "3 2" : "none",
       "stroke-width": (1.8 - colIdx * 0.14).toFixed(2),
     }));
 
     const lbl = createSvgEl("text", {
       x, y: height - (isMini ? 8 : 10),
-      fill: showMuteX ? "#94a3b8" : "#0f172a",
+      fill: showMuteX ? "var(--diagram-label-muted)" : "var(--diagram-label)",
       "font-size": isMini ? "12" : "14",
       "font-weight": "700",
       "text-anchor": "middle",
@@ -221,7 +221,7 @@ export function buildVerticalMatrixSvg(
     if (showMuteX) {
       const xSize = isMini ? 5.5 : 7.5;
       const xY = topPad - (isMini ? 13 : 16);
-      const xColor = isMutedByChord && !isMutedByMatrix ? "#d97706" : "#0f172a";
+      const xColor = isMutedByChord && !isMutedByMatrix ? "var(--diagram-mute-x)" : "var(--diagram-label)";
       svgEl.appendChild(createSvgEl("line", {
         x1: x - xSize, y1: xY - xSize, x2: x + xSize, y2: xY + xSize,
         stroke: xColor, "stroke-width": "2.2",
@@ -243,14 +243,20 @@ export function buildVerticalMatrixSvg(
     const chordNote = activeMap.get(`${dot.s}-${dot.rel}`);
     const isChordDot = Boolean(chordNote);
 
-    let fillColor = "#111827";
-    const textColor = "#ffffff";
+    let fillColor = "var(--diagram-ghost-dot)";
+    let textColor = "var(--diagram-ghost-text)";
 
     if (activeChordData === null) {
-      if (dot.role === "minor_root") fillColor = "#00b4d8";
-      else if (dot.role === "major_root") fillColor = "#f59e0b";
+      if (dot.role === "minor_root") {
+        fillColor = "#26a6c9";
+        textColor = "#ffffff";
+      } else if (dot.role === "major_root") {
+        fillColor = "#d9923b";
+        textColor = "#ffffff";
+      }
     } else if (isChordDot) {
-      fillColor = "#16a34a";
+      fillColor = "#2e9660";
+      textColor = "#ffffff";
     }
 
     const g = createSvgEl("g", {
@@ -263,7 +269,7 @@ export function buildVerticalMatrixSvg(
     g.appendChild(createSvgEl("circle", {
       cx, cy, r: dotRadius,
       fill: fillColor,
-      stroke: isChordDot ? "#14532d" : "none",
+      stroke: isChordDot ? "var(--diagram-dot-stroke)" : "none",
       "stroke-width": isChordDot ? "1.5" : "0",
       class: "note-circle",
     }));
@@ -290,16 +296,18 @@ export function buildVerticalMatrixSvg(
     g.appendChild(txt);
 
     if (!isMini) {
-      g.addEventListener("mouseenter", () => {
+      const updateReadout = (): void => {
         const degHint = chordNote ? ` • Grau no acorde: <strong>${chordNote.chordDeg}</strong>` : "";
         const readout = document.getElementById("mcHoverReadout");
         if (readout) {
           readout.innerHTML =
             `<strong>${NOTES[pc]} (${NOTE_NAMES_PT[NOTES[pc]]})</strong> • Dedo <strong>${dot.finger}</strong>${degHint} • ${STRINGS[dot.s].num}ª corda (${STRINGS[dot.s].name}), casa ${fret}`;
         }
-      });
+      };
+      g.addEventListener("mouseenter", updateReadout);
       g.addEventListener("click", (e) => {
         e.stopPropagation();
+        updateReadout();
         playMidiNote(midi, 0.85);
         g.classList.add("playing");
         setTimeout(() => g.classList.remove("playing"), 450);
@@ -446,20 +454,20 @@ export function buildVerticalTriadSvg(
 
   svgEl.appendChild(createSvgEl("line", {
     x1: leftPad, y1: topPad, x2: width - rightPad, y2: topPad,
-    stroke: "#0f172a", "stroke-width": "4.5",
+    stroke: "var(--diagram-nut)", "stroke-width": "4.5",
   }));
 
   for (let r = 0; r < 4; r++) {
     const yBottom = topPad + (r + 1) * rowStep;
     svgEl.appendChild(createSvgEl("line", {
       x1: leftPad, y1: yBottom, x2: width - rightPad, y2: yBottom,
-      stroke: "#64748b", "stroke-width": "1.3",
+      stroke: "var(--diagram-fret)", "stroke-width": "1.3",
     }));
 
     const fretNumTxt = createSvgEl("text", {
       x: leftPad - 17,
       y: topPad + r * rowStep + rowStep / 2 + 4,
-      fill: r === 0 ? "#0284c7" : "#64748b",
+      fill: r === 0 ? "var(--diagram-fret-accent-cool)" : "var(--diagram-label-muted)",
       "font-size": "10.5",
       "font-weight": r === 0 ? "800" : "600",
       "text-anchor": "middle",
@@ -477,14 +485,14 @@ export function buildVerticalTriadSvg(
 
     svgEl.appendChild(createSvgEl("line", {
       x1: x, y1: topPad, x2: x, y2: topPad + gridH,
-      stroke: isMuted ? "#94a3b8" : "#334155",
+      stroke: isMuted ? "var(--diagram-string-muted)" : "var(--diagram-string)",
       "stroke-dasharray": isMuted ? "3 2" : "none",
       "stroke-width": (1.8 - colIdx * 0.14).toFixed(2),
     }));
 
     const lbl = createSvgEl("text", {
       x, y: height - 9,
-      fill: isMuted ? "#94a3b8" : "#0f172a",
+      fill: isMuted ? "var(--diagram-label-muted)" : "var(--diagram-label)",
       "font-size": "12.5",
       "font-weight": "700",
       "text-anchor": "middle",
@@ -497,11 +505,11 @@ export function buildVerticalTriadSvg(
       const xY = topPad - 14;
       svgEl.appendChild(createSvgEl("line", {
         x1: x - xSize, y1: xY - xSize, x2: x + xSize, y2: xY + xSize,
-        stroke: "#d97706", "stroke-width": "2.2",
+        stroke: "var(--diagram-mute-x)", "stroke-width": "2.2",
       }));
       svgEl.appendChild(createSvgEl("line", {
         x1: x + xSize, y1: xY - xSize, x2: x - xSize, y2: xY + xSize,
-        stroke: "#d97706", "stroke-width": "2.2",
+        stroke: "var(--diagram-mute-x)", "stroke-width": "2.2",
       }));
     }
   });
@@ -511,9 +519,9 @@ export function buildVerticalTriadSvg(
     const cx = getColX(pt.stringIdx);
     const cy = getRowY(rel);
 
-    let fillColor = "#00b4d8";
-    if (pt.isRoot) fillColor = "#ef4444";
-    else if (pt.isThird) fillColor = "#16a34a";
+    let fillColor = "#26a6c9";
+    if (pt.isRoot) fillColor = "#e05246";
+    else if (pt.isThird) fillColor = "#2e9660";
 
     const g = createSvgEl("g", {
       class: "note-group",
@@ -525,8 +533,8 @@ export function buildVerticalTriadSvg(
     g.appendChild(createSvgEl("circle", {
       cx, cy, r: 12.5,
       fill: fillColor,
-      stroke: "#0f172a",
-      "stroke-width": "1.3",
+      stroke: "var(--diagram-dot-stroke)",
+      "stroke-width": "1.5",
       class: "note-circle",
     }));
 
