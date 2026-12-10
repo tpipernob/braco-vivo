@@ -1,8 +1,8 @@
 {
-  "name": "pentatonica",
+  "name": "braco-vivo",
   "version": "1.0.0",
   "private": true,
-  "description": "Estúdio de Guitarra — Pentatônica, Matrizes CAGED, Tríades, Worship Studio e Montador de Cifra (modular em TypeScript com build offline single-file)",
+  "description": "Braço Vivo — Estúdio Interativo de Guitarra (Pentatônica, Matrizes CAGED, Tríades, Worship Studio e Montador de Cifra, 100% offline)",
   "type": "module",
   "scripts": {
     "dev": "vite",

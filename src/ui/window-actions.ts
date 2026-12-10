@@ -102,15 +102,15 @@ export const WINDOW_ACTIONS = {
   playCfAllChords: cf.playCfAllChords,
 } as const;
 
-export type PentatonicaWindowApi = typeof WINDOW_ACTIONS;
+export type BracoVivoWindowApi = typeof WINDOW_ACTIONS;
 
 declare global {
   interface Window {
-    __PENTATONICA_API__?: PentatonicaWindowApi;
+    __BRACO_VIVO_API__?: BracoVivoWindowApi;
   }
 }
 
 export function bindWindowActions(target: Window = window): void {
   Object.assign(target, WINDOW_ACTIONS);
-  target.__PENTATONICA_API__ = WINDOW_ACTIONS;
+  target.__BRACO_VIVO_API__ = WINDOW_ACTIONS;
 }

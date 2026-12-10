@@ -1,0 +1,12 @@
+{"ts":"2026-12-10T16:07:30Z","action":"T001","status":"done","files":["index.html","src/styles/main.css","package.json","package-lock.json","vite.config.ts","src/core/theme.ts","src/ui/window-actions.ts"]}
+{"ts":"2026-12-10T16:07:35Z","action":"T002","status":"done","files":["README.md"]}
+{"ts":"2026-12-10T16:08:15Z","action":"T003","status":"done","files":["tests/branding-and-theme.test.ts"]}
+{"ts":"2026-12-10T16:08:16Z","action":"T004","status":"done","files":["tests/singlefile-bundle.test.ts"]}
+{"ts":"2026-12-10T16:09:10Z","action":"T005","status":"done","files":[".reversa/config.toml",".reversa/state.json",".reversa/setup.json"]}
+{"ts":"2026-12-10T16:09:15Z","action":"T006","status":"done","files":["_reversa_docs/index.html","_reversa_docs/arquitetura.html","_reversa_docs/deck.html","_reversa_docs/glossario.html","_reversa_docs/metricas.html","_reversa_docs/modulos.html","_reversa_docs/topologia.html"]}
+{"ts":"2026-12-10T16:09:18Z","action":"T007","status":"done","files":["_reversa_docs/features/core-audio-theme.html","_reversa_docs/features/matrizes-caged-triades.html","_reversa_docs/features/montador-cifra.html","_reversa_docs/features/pentatonica.html","_reversa_docs/features/worship-studio.html"]}
+{"ts":"2026-12-10T16:09:20Z","action":"T008","status":"done","files":["_reversa_docs/.config.json","_reversa_docs/assets/img/seal.svg","_reversa_docs/assets/img/seal-mini.svg"]}
+{"ts":"2026-12-10T16:09:25Z","action":"T009","status":"done","files":["_reversa_docs/assets/data/features-index.json","_reversa_docs/assets/data/soul.json","_reversa_docs/assets/js/data.js"]}
+{"ts":"2026-12-10T16:09:40Z","action":"T010","status":"done","files":["tests/branding-and-theme.test.ts","tests/node-env.d.ts"]}
+{"ts":"2026-12-10T16:09:45Z","action":"T011","status":"done","files":["dist/braco-vivo.html"]}
+{"ts":"2026-12-10T16:10:15Z","action":"T012","status":"done","files":[".git/","_reversa_forward/003-renomeacao-braco-vivo/legacy-impact.md","_reversa_forward/003-renomeacao-braco-vivo/regression-watch.md"]}

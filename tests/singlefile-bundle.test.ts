@@ -6,7 +6,8 @@ import { WINDOW_ACTIONS } from "../src/ui/window-actions";
 
 describe("Integridade do Bundle Offline Single-File e Ponte UI", () => {
   const root = process.cwd();
-  const distHtmlPath = path.resolve(root, "dist", "pentatonica.html");
+  const distHtmlPath = path.resolve(root, "dist", "braco-vivo.html");
+  const legacyDistHtmlPath = path.resolve(root, "dist", "pentatonica.html");
 
   it("todos os handlers inline de index.html e src/ estão registrados em WINDOW_ACTIONS", () => {
     const filesToScan = [
@@ -42,11 +43,16 @@ describe("Integridade do Bundle Offline Single-File e Ponte UI", () => {
     expect(referencedFns.size).toBeGreaterThanOrEqual(75);
   });
 
-  it("dist/pentatonica.html existe, é autocontido (0 CDNs externas, 0 fetch) e contém CSS + JS inline", () => {
+  it("dist/braco-vivo.html existe, é autocontido (0 CDNs externas, 0 fetch), exibe marca Braço Vivo e não gera dist/pentatonica.html", () => {
     expect(fs.existsSync(distHtmlPath)).toBe(true);
+    expect(fs.existsSync(legacyDistHtmlPath)).toBe(false);
     const html = fs.readFileSync(distHtmlPath, "utf-8");
 
     expect(html.length).toBeGreaterThan(150_000);
+    expect(html).toContain("<title>Braço Vivo — Estúdio Interativo de Guitarra</title>");
+    expect(html).toContain("class=\"nav-brand-name\"");
+    expect(html).toContain("Estúdio Interativo de Guitarra");
+    expect(html).not.toContain("Estúdio de Guitarra — Pentatônica, Matrizes CAGED");
     expect(html).toContain("<style");
     expect(html).toContain("<script");
     expect(html).toContain("id=\"fretboardSvg\"");
@@ -60,14 +66,14 @@ describe("Integridade do Bundle Offline Single-File e Ponte UI", () => {
     expect(html).not.toMatch(/\bfetch\s*\(/);
   });
 
-  it("dist/pentatonica.html inicializa as 4 abas e expõe a ponte UI no runtime", async () => {
+  it("dist/braco-vivo.html inicializa as 4 abas e expõe a ponte UI no runtime", async () => {
     const html = fs.readFileSync(distHtmlPath, "utf-8");
     const scriptMatch = html.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
     expect(scriptMatch).not.toBeNull();
 
     // Executa o HTML compilado em DOM limpo simulando abertura via file://
     const htmlWithoutModuleScript = html.replace(/<script[^>]*>[\s\S]*?<\/script>/i, "");
-    const dom = new JSDOM(htmlWithoutModuleScript, { url: "file:///pentatonica.html", runScripts: "dangerously" });
+    const dom = new JSDOM(htmlWithoutModuleScript, { url: "file:///braco-vivo.html", runScripts: "dangerously" });
     const win = dom.window as unknown as Record<string, unknown>;
 
     dom.window.eval(scriptMatch![1]);
@@ -77,6 +83,18 @@ describe("Integridade do Bundle Offline Single-File e Ponte UI", () => {
         dom.window.document.addEventListener("DOMContentLoaded", () => resolve(), { once: true });
       });
     }
+
+    // Verifica marca visível Braço Vivo e ponte global __BRACO_VIVO_API__
+    expect(dom.window.document.title).toBe("Braço Vivo — Estúdio Interativo de Guitarra");
+    expect(dom.window.document.querySelector(".nav-brand-name")?.textContent?.trim()).toBe("Braço Vivo");
+    expect(dom.window.document.querySelector(".nav-brand-tagline")?.textContent?.trim()).toBe(
+      "Estúdio Interativo de Guitarra"
+    );
+    expect(dom.window.document.querySelector("footer")?.textContent).toContain(
+      "Braço Vivo — Estúdio Interativo de Guitarra"
+    );
+    expect(win.__BRACO_VIVO_API__).toBeDefined();
+    expect(win.__PENTATONICA_API__).toBeUndefined();
 
     // Verifica que todas as 81 funções da ponte UI foram expostas em window
     for (const key of Object.keys(WINDOW_ACTIONS)) {

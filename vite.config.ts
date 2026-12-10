@@ -20,7 +20,7 @@ function renameOutputHtml(targetName: string): Plugin {
 export default defineConfig({
   plugins: [
     viteSingleFile({ removeViteModuleLoader: true }),
-    renameOutputHtml("pentatonica.html"),
+    renameOutputHtml("braco-vivo.html"),
   ],
   build: {
     target: "es2020",

@@ -13,7 +13,7 @@
         "tasks": true
       },
       "title": "Core: Áudio, Tema e Base SVG",
-      "tldr": "Fornece a fundação transversal do Estúdio Pentatonica: constantes musicais da guitarra (12 notas, afinação padrão de 6 cordas, 19 casas), gerenciamento de tema claro/escuro com persistência local, navegação entre as 4 abas principais, motor de síntese de áudio via Web Audio API, renderização base do braço horizontal em SVG e utilitário de tablatura ASCII (🟢 CONFIRMADO)."
+      "tldr": "Fornece a fundação transversal do Estúdio Braço Vivo: constantes musicais da guitarra (12 notas, afinação padrão de 6 cordas, 19 casas), gerenciamento de tema claro/escuro com persistência local, navegação entre as 4 abas principais, motor de síntese de áudio via Web Audio API, renderização base do braço horizontal em SVG e utilitário de tablatura ASCII (🟢 CONFIRMADO)."
     },
     {
       "id": "matrizes-caged-triades",

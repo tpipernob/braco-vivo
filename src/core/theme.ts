@@ -1,6 +1,7 @@
 import type { ThemeMode } from "./types";
 
-const THEME_STORAGE_KEY = "pentatonica_theme";
+const THEME_STORAGE_KEY = "braco_vivo_theme";
+const LEGACY_THEME_STORAGE_KEY = "pentatonica_theme";
 let currentTheme: ThemeMode = "dark";
 
 export function getCurrentTheme(): ThemeMode {
@@ -32,7 +33,10 @@ export function toggleTheme(): void {
 export function loadSavedTheme(): void {
   let savedTheme = "dark";
   try {
-    savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "dark";
+    savedTheme =
+      localStorage.getItem(THEME_STORAGE_KEY) ||
+      localStorage.getItem(LEGACY_THEME_STORAGE_KEY) ||
+      "dark";
   } catch {
     savedTheme = "dark";
   }
