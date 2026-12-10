@@ -53,6 +53,9 @@ describe("Integridade do Bundle Offline Single-File e Ponte UI", () => {
     expect(html).toContain("class=\"nav-brand-name\"");
     expect(html).toContain("Estúdio Interativo de Guitarra");
     expect(html).not.toContain("Estúdio de Guitarra — Pentatônica, Matrizes CAGED");
+    expect(html).not.toContain("Arquivo autônomo HTML5 + Web Audio API");
+    expect(html).not.toContain("Funciona offline em computadores, tablets e smartphones");
+    expect(html).not.toContain('class="stage-desc"');
     expect(html).toContain("<style");
     expect(html).toContain("<script");
     expect(html).toContain("id=\"fretboardSvg\"");
@@ -64,6 +67,26 @@ describe("Integridade do Bundle Offline Single-File e Ponte UI", () => {
     expect(html).not.toMatch(/<script[^>]+src\s*=/i);
     expect(html).not.toMatch(/<link[^>]+href\s*=\s*["']https?:/i);
     expect(html).not.toMatch(/\bfetch\s*\(/);
+
+    // Pacote completo de ícones embutido offline (005-icone-e-favicon)
+    const distEntries = fs.readdirSync(path.resolve(root, "dist")).filter((name) => !name.startsWith("."));
+    expect(distEntries).toEqual(["braco-vivo.html"]);
+
+    const svgIconMatch = html.match(/<link[^>]+rel="icon"[^>]+type="image\/svg\+xml"[^>]+href="([^"]+)"/i);
+    const pngIconMatch = html.match(/<link[^>]+rel="icon"[^>]+type="image\/png"[^>]+sizes="32x32"[^>]+href="([^"]+)"/i);
+    const touchIconMatch = html.match(/<link[^>]+rel="apple-touch-icon"[^>]+sizes="180x180"[^>]+href="([^"]+)"/i);
+
+    expect(svgIconMatch?.[1]).toMatch(/^data:image\/svg\+xml(;charset=utf-8,|;base64,)/);
+    expect(pngIconMatch?.[1]).toMatch(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/);
+    expect(touchIconMatch?.[1]).toMatch(/^data:image\/png;base64,[A-Za-z0-9+/=]+$/);
+
+    // Orçamento de peso dos 3 ícones embutidos <= 25 KB (RNF-01)
+    const encoder = new TextEncoder();
+    const embeddedIconsBytes =
+      encoder.encode(svgIconMatch![1]).byteLength +
+      encoder.encode(pngIconMatch![1]).byteLength +
+      encoder.encode(touchIconMatch![1]).byteLength;
+    expect(embeddedIconsBytes).toBeLessThanOrEqual(25 * 1024);
   });
 
   it("dist/braco-vivo.html inicializa as 4 abas e expõe a ponte UI no runtime", async () => {
@@ -90,9 +113,10 @@ describe("Integridade do Bundle Offline Single-File e Ponte UI", () => {
     expect(dom.window.document.querySelector(".nav-brand-tagline")?.textContent?.trim()).toBe(
       "Estúdio Interativo de Guitarra"
     );
-    expect(dom.window.document.querySelector("footer")?.textContent).toContain(
+    expect(dom.window.document.querySelector("footer")?.textContent?.trim()).toBe(
       "Braço Vivo — Estúdio Interativo de Guitarra"
     );
+    expect(dom.window.document.querySelectorAll(".stage-desc").length).toBe(0);
     expect(win.__BRACO_VIVO_API__).toBeDefined();
     expect(win.__PENTATONICA_API__).toBeUndefined();
 

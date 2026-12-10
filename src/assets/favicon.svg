@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Braço Vivo">
+  <defs>
+    <linearGradient id="bvMedallionBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#251e19" />
+      <stop offset="55%" stop-color="#1b1817" />
+      <stop offset="100%" stop-color="#131519" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" ry="14" fill="url(#bvMedallionBg)" stroke="#4c4138" stroke-width="2" />
+  <g stroke="#8f867c" stroke-width="2.8" stroke-linecap="round" opacity="0.7">
+    <line x1="23" y1="12" x2="23" y2="52" />
+    <line x1="41" y1="12" x2="41" y2="52" />
+  </g>
+  <g stroke="#f4f1ea" stroke-linecap="round" opacity="0.92">
+    <line x1="12" y1="18" x2="52" y2="18" stroke-width="3" />
+    <line x1="12" y1="32" x2="52" y2="32" stroke-width="3.5" />
+    <line x1="12" y1="46" x2="52" y2="46" stroke-width="4" />
+  </g>
+  <circle cx="32" cy="18" r="7.2" fill="#171514" />
+  <circle cx="32" cy="18" r="5.5" fill="#f4f1ea" />
+  <circle cx="32" cy="46" r="8.4" fill="#171514" />
+  <circle cx="32" cy="46" r="6.8" fill="#e05246" />
+  <circle cx="32" cy="46" r="2.2" fill="#f4f1ea" />
+</svg>

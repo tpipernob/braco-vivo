@@ -221,10 +221,16 @@ body {
   width: 32px;
   height: 32px;
   flex-shrink: 0;
-  border-radius: 9px;
-  background: var(--bg-panel);
-  border: 1px solid var(--border-strong);
-  color: var(--accent-worship);
+  border-radius: 7px;
+  background: transparent;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.nav-brand-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .nav-brand-text {
@@ -544,12 +550,6 @@ body {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-}
-
-.stage-desc {
-  display: none;
-  font-size: 0.82rem;
-  color: var(--text-muted);
 }
 
 .title-badge {
@@ -1783,10 +1783,6 @@ footer {
 
   .stage-title-wrap h1 {
     font-size: 1.2rem;
-  }
-
-  .stage-desc {
-    display: block;
   }
 
   .settings-toggle-btn {

@@ -1,9 +1,9 @@
 {
   "schema-version": 1,
-  "feature-dir": "_reversa_forward/004-redesign-mobile-first",
-  "feature-id": "004",
-  "short-name": "redesign-mobile-first",
-  "started-at": "2026-12-10T16:37:00Z",
+  "feature-dir": "_reversa_forward/006-limpeza-textos-excessivos",
+  "feature-id": "006",
+  "short-name": "limpeza-textos-excessivos",
+  "started-at": "2026-12-10T18:20:00Z",
   "current-stage": "requirements",
   "stages-completed": [],
   "paused-features": []
